@@ -27,7 +27,7 @@
   --t-2:clamp(1.75rem,1.379rem + 1.524vw,2.75rem);
   --t-3:clamp(1.375rem,1.282rem + .381vw,1.625rem);
   --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
-  --t-petit:.875rem;
+  --t-petit:clamp(.875rem,.82rem + .225vw,1rem);
   --marge:12vw;--fil:38vw;--ecart:64px;
   --courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
 }
@@ -38,7 +38,8 @@ h1,h2,h3,p,dl,dd,ul,table,figure{margin:0;padding:0;font-weight:400}
 ul{list-style:none}
 .titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
 .titre span{display:inline-block}
-.titre span::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+/* Une seule grande lettre, au premier mot du titre */
+.titre>span:first-child::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
 .titre .v{--k:-.09em}.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
 .titre .bord{margin-left:.05em}
 .t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}.t3{font-size:var(--t-3)}
@@ -76,7 +77,7 @@ section{position:relative;padding-block:100px}
 .bande{position:relative;background:var(--f);color:var(--e)}
 .teinte{position:relative;margin-left:calc(var(--fil) + var(--ecart));margin-right:var(--marge);min-height:200px;padding-block:44px;display:grid;grid-template-columns:1fr 218px;column-gap:36px;align-items:center}
 .teinte p{max-width:24em;margin-top:2px}
-.teinte dl{font-size:.9375rem;line-height:1.75;white-space:nowrap}
+.teinte dl{font-size:1rem;line-height:1.75;white-space:nowrap}
 .bande .fil{background:var(--c)}
 .plein{position:absolute;left:calc(-1*var(--ecart) - 7px);top:50%;margin-top:-90px;fill:var(--c)}
 
@@ -101,7 +102,7 @@ section{position:relative;padding-block:100px}
 .haut{position:relative}.haut .fil{top:-100px}
 .trace{position:relative;margin-left:var(--fil);margin-right:var(--marge)}
 .trace svg{display:block;width:100%;overflow:visible;fill:none}
-.trace text{font:500 14px var(--texte);letter-spacing:.02em;fill:var(--nuit)}
+.trace text{font:500 var(--t-petit) var(--texte);letter-spacing:.02em;fill:var(--nuit)}
 table{border-collapse:collapse;width:100%;max-width:560px}
 th{font-weight:500;text-align:right;padding:0 0 10px}td{text-align:right;padding:6px 0}
 th:first-child,td:first-child{text-align:left}
@@ -180,7 +181,7 @@ td i{display:inline-block;width:44px;height:3px;margin-right:16px;vertical-align
   .lettre::before{left:26px}.lettre svg{left:52px;top:36px;outline:0}.lettre div{left:52px;right:26px;top:160px}
   .paires li{display:block}.paires .petit{padding:18px 26px 8px 52px;text-align:left}.paires div{padding-inline:52px 26px}
   .fonds{grid-template-columns:1fr}.fonds>div{height:340px}.fonds svg{top:64px;height:160px;width:127.8px;margin-left:0;left:52px}
-  .fonds p,.court .petit{left:52px;margin-left:0;bottom:32px}.fonds .court{height:200px}.sig{left:52px;top:52px;--h:min(48px,calc((100vw - 78px)/6.1))}
+  .fonds p,.court .petit{left:52px;margin-left:0;bottom:32px}.fonds .court{height:200px}.sig{left:52px;top:52px;--h:min(48px,calc((100vw - 78px)/5.9))}
   .sig svg{height:var(--h);width:calc(var(--h)*.7986)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -320,7 +321,7 @@ td i{display:inline-block;width:44px;height:3px;margin-right:16px;vertical-align
   <p class="texte" style="margin-top:20px">Le fil passe sur la première carte, sous la seconde. Simulation à l’écran, sans essai d’imprimeur.</p></div>
   <div class="objets">
     <div class="objet"><div class="carte recto"><svg role="img" aria-label="Le signe"><use href="#logo"/></svg></div><p class="petit">Recto. Nuit en encre préparée, signe laissé dans le blanc du papier, fil doré à chaud.</p></div>
-    <div class="objet"><div class="carte verso dessus"><p class="titre"><span>Les</span> <span>cents</span><br><span>billions</span></p><p class="petit">Sites web, plans 3D,<br>automatisation, visuels</p></div><p class="petit">Verso. Papier blanc froid, une seule encre, aucun cuivre.</p></div>
+    <div class="objet"><div class="carte verso dessus"><p class="titre"><span class="l">Les</span> cents<br>billions</p><p class="petit">Sites web, plans 3D,<br>automatisation, visuels</p></div><p class="petit">Verso. Papier blanc froid, une seule encre, aucun cuivre.</p></div>
     <div class="objet"><div class="carte lettre dessus"><svg role="img" aria-label="Le signe"><use href="#logo"/></svg><div><p>Madame, Monsieur,</p><p>Vous avez un site, des tableaux et des plans. Il leur manque un lien&nbsp;: un même chiffre y est encore recopié à la main.</p><p>Vous trouverez dans les pages suivantes l’ordre des travaux, ce que chacun change pour vous, et ce que vous gardez tel quel.</p></div></div><p class="petit">Lettre. La version en une couleur&nbsp;: le signe, le texte et le fil sont en Nuit.</p></div>
   </div>
 </section>
@@ -342,8 +343,8 @@ td i{display:inline-block;width:44px;height:3px;margin-right:16px;vertical-align
   <div style="background:var(--nuit);color:var(--givre)"><svg role="img" aria-label="Le signe en Givre"><use href="#logo"/></svg><p class="petit">Givre sur Nuit</p></div>
   <div style="background:var(--givre);color:var(--nuit)"><svg role="img" aria-label="Le signe en Nuit"><use href="#logo"/></svg><p class="petit">Nuit sur Givre</p></div>
   <div style="background:var(--voile);color:var(--nuit)"><svg role="img" aria-label="Le signe en Nuit"><use href="#logo"/></svg><p class="petit">Nuit sur Voile</p></div>
-  <div class="court" style="background:var(--nuit);color:var(--brume)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div><p class="petit">Discret&nbsp;: Brume sur Nuit</p></div>
-  <div class="court" style="background:var(--givre);color:var(--ardoise)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div><p class="petit">Discret&nbsp;: Ardoise sur Givre</p></div>
+  <div class="court" style="background:var(--nuit);color:var(--brume)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div><p class="petit">Discret&nbsp;: Brume sur Nuit</p></div>
+  <div class="court" style="background:var(--givre);color:var(--ardoise)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div><p class="petit">Discret&nbsp;: Ardoise sur Givre</p></div>
 </div>
 </main>
 
@@ -358,9 +359,7 @@ const SERIE=[['Outremer','#405B9E','#4F79CE'],['Nuit, Givre',P.Nuit,P.Givre],['C
 $('#series').innerHTML=SERIE.map(([n,a,b])=>`<tr><td><i style="background:${a}"></i>${n}</td><td class="montant">${a}</td><td class="montant">${b}</td></tr>`).join('');
 for(const r of document.querySelectorAll('.regards')){
   const s=SERIE.map(x=>x[r.dataset.serie==='clair'?1:2]);
-  r.innerHTML=T.VUES.map(v=>`<figure>${s.map(h=>`<i style="background:${T.vue(h,v)}"></i>`).join('')}<figcaption class="petit">${v==='normale'?'Vue normale':v[0].toUpperCase()+v.slice(1)}<span class="montant">Écart mini ${fr(T.pire(s,[v])[0],1)}</span></figcaption></figure>`).join('');
-  void(r.dataset.serie,T.VUES.concat('gris').map(v=>v+' '+T.pire(s,[v]).map(x=>x.toFixed?x.toFixed(1):x).join('/')).join(' | '),'contraste mini',Math.min(...s.map(h=>T.contraste(h,r.dataset.serie==='clair'?P.Givre:P.Nuit))).toFixed(2));
-}
+  r.innerHTML=T.VUES.map(v=>`<figure>${s.map(h=>`<i style="background:${T.vue(h,v)}"></i>`).join('')}<figcaption class="petit">${v==='normale'?'Vue normale':v[0].toUpperCase()+v.slice(1)}<span class="montant">Écart mini ${fr(T.pire(s,[v])[0],1)}</span></figcaption></figure>`).join('');}
 
 /* Le tracé : le fil de la page tourne et devient la sixième courbe */
 const COURBES=[[0,[250,236,196,206,190,164,122,104]],[1,[128,150,176,146,158,196,178,164]],[3,[196,172,116,92,128,180,232,222]],[2,[62,86,104,186,232,240,266,280]],[4,[288,296,262,254,290,298,326,338]]],FIL=[352,342,326,294,212,120,66,44];
@@ -402,13 +401,6 @@ $('#perd').innerHTML=[['Cuivre foncé','Nuit'],['Ardoise','Nuit'],['Cuivre','Bru
 
 const tout=()=>{trace();toile()};tout();document.fonts.ready.then(tout);
 let att;addEventListener('resize',()=>{clearTimeout(att);att=setTimeout(tout,150)});
-
-/* Contrôle : polices chargées, rien qui déborde */
-document.fonts.ready.then(()=>{
-  void([...document.fonts].filter(f=>!/secours/.test(f.family)).map(f=>`${f.family} ${f.weight} ${f.status}`).join(' | '));
-  void('largeur',document.documentElement.scrollWidth,'fenêtre',innerWidth,'hauteur',document.documentElement.scrollHeight);
-  for(const e of document.querySelectorAll('.titre,.texte,.chapo,.petit,dl,table'))if(e.getBoundingClientRect().right-parseFloat(getComputedStyle(e).paddingRight)>innerWidth-12||e.scrollWidth>e.clientWidth+4&&!e.closest('.sig'))void('déborde :',e.textContent.trim().slice(0,40),Math.round(e.getBoundingClientRect().right));
-});
 </script>
 </body>
 </html>

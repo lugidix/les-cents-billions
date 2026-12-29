@@ -34,14 +34,15 @@ body{margin:0;background:var(--nuit);color:var(--givre);font:400 1.125rem/1.7 va
 h1,h2,p{margin:0;font-weight:400}
 .titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
 .titre span{display:inline-block}
-.titre span::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+/* Une seule grande lettre, au premier mot du titre ; .np la redonne ailleurs */
+.titre>span:first-child::first-letter,.titre .np::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
 .titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
 .titre .bord{margin-left:.05em}
 .titre b{font-weight:400;white-space:nowrap}
 .t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}
 .chapo{font-size:var(--t-chapo);line-height:1.55;letter-spacing:0;max-width:24em;text-wrap:balance}
 .texte{max-width:22.5em;text-wrap:pretty}
-.petit{font-weight:500;font-size:.875rem;line-height:1.55;letter-spacing:.02em}
+.petit{font-weight:500;font-size:clamp(.875rem,.82rem + .225vw,1rem);line-height:1.55;letter-spacing:.02em}
 
 section{position:relative;padding-block:112px 190px;--fond:var(--nuit);--trait:var(--cuivre);--second:var(--brume);background:var(--fond)}
 .claire{--fond:var(--givre);--trait:var(--cuivre-fonce);--second:var(--ardoise);color:var(--nuit)}
@@ -266,7 +267,7 @@ mask .v{stroke:#000;stroke-width:240} /* le vide : même course que le C, décou
       <g mask="url(#g-b)"><use href="#panses"/></g>
       <g mask="url(#g-c)"><use href="#anse"/></g>
     </svg>
-    <p class="titre la"><i><span>Les</span></i></p><p class="titre la"><i><span>cents</span></i></p><p class="titre la"><i><span>billions</span></i></p>
+    <p class="titre la"><i><span class="np l">Les</span></i></p><p class="titre la"><i><span>cents</span></i></p><p class="titre la"><i><span>billions</span></i></p>
   </div>
   <div class="d" style="margin-top:52px">
     <p class="chiffre" id="chiffre">100&nbsp;%</p>

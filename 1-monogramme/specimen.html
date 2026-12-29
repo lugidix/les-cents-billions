@@ -20,7 +20,7 @@
 @font-face{font-family:"Apfel secours";src:local("Segoe UI");size-adjust:96.6%;ascent-override:96.5%;descent-override:29%;line-gap-override:0%}
 
 :root{
-  --nuit:#0A1730;--givre:#E6EBF5;--brume:#8FA0BF;--ardoise:#50628A;--cuivre:#C9875F;--cuivre-fonce:#8A4B2B;
+  --nuit:#0A1730;--givre:#E6EBF5;--brume:#8FA0BF;--ardoise:#3F557F;--cuivre:#D48257;--cuivre-fonce:#8D481F;
   --titres:"Ortica Linear","Ortica secours","Palatino Linotype",Georgia,serif;
   --texte:"Apfel Grotezk","Apfel secours","Segoe UI",Arial,sans-serif;
   --montants:"Ronzino","Apfel secours","Segoe UI",Arial,sans-serif;
@@ -30,7 +30,7 @@
   --t-3:clamp(1.375rem,1.282rem + .381vw,1.625rem);
   --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
   --t-texte:1.125rem;
-  --t-petit:.875rem;
+  --t-petit:clamp(.875rem,.82rem + .225vw,1rem);
   --marge:12vw;--fil:38vw;--ecart:64px;
   --courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
 }
@@ -39,10 +39,10 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--nuit);color:var(--givre);font:400 var(--t-texte)/1.7 var(--texte);letter-spacing:.01em;font-kerning:normal;font-synthesis:none}
 h1,h2,h3,p,dl,dd,table{margin:0;font-weight:400}
 
-/* Titres : capitales à deux tailles. Chaque mot de trois lettres et plus est dans un span. */
+/* Titres : capitales à deux tailles. Une seule grande lettre, au premier mot du titre ; .np la redonne à un nom propre ou à un sigle. */
 .titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
 .titre span{display:inline-block}
-.titre span::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+.titre>span:first-child::first-letter,.titre .np::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
 .titre .v{--k:-.09em}.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
 .titre b{font-weight:400;white-space:nowrap}
 .titre .bord{margin-left:.05em} /* A, V, W, Y en début de ligne : l'empattement ne sort plus de la marge */
@@ -110,8 +110,8 @@ th:first-child,td:first-child{text-align:left}
 .ligne{--c:.3794;--e:.333}.ligne .titre{top:calc(var(--h)*.6806)}
 .pile{--c:.19;--e:.25}.pile .titre:nth-of-type(1){top:calc(var(--h)*.3232)}.pile .titre:nth-of-type(2){top:calc(var(--h)*.5887)}.pile .titre:nth-of-type(3){top:calc(var(--h)*.8542)}
 
-/* Une signature sur une ligne est 6,04 fois plus large que haute */
-.grand{--h:min(112px,calc((50vw - 64px)/6.1));margin:76px 0 100px}.pile{--h:168px}.bas{--h:56px}
+/* Une signature sur une ligne est 5,82 fois plus large que haute */
+.grand{--h:min(112px,calc((50vw - 64px)/5.9));margin:76px 0 100px}.pile{--h:168px}.bas{--h:56px}
 footer{padding-block:88px}
 
 @media(max-width:1160px){.une .d{margin-right:3vw}}
@@ -119,7 +119,7 @@ footer{padding-block:88px}
   :root{--marge:26px;--fil:26px;--ecart:26px}
   section{padding-block:76px}
   .tresse{padding-block:160px 0}.suite{padding-block:150px 76px}.suite>.fil{top:119px}
-  .grand,.bas{--h:min(56px,calc((100vw - 78px)/6.1))}.grand{margin:56px 0 72px}.pile{--h:132px}
+  .grand,.bas{--h:min(56px,calc((100vw - 78px)/5.9))}.grand{margin:56px 0 72px}.pile{--h:132px}
   .une{min-height:760px;padding-block:64px 150px}
   .une .signe{height:112px;width:89.4px;margin-left:26px}
   .une .fil{top:316px}
@@ -150,8 +150,8 @@ footer{padding-block:88px}
   <svg class="signe" role="img" aria-label="Les cents billions"><use href="#logo"/></svg>
   <svg class="detour" viewBox="0 0 38 120" aria-hidden="true"><path d="M37.7 0C37.7 56 .5 60 .5 120"/></svg>
   <div class="d">
-    <h1 class="titre t1"><span>Deux</span> <span class="p">polices,</span><br>un <span>seul</span> <span class="p">fil</span></h1>
-    <p class="chapo">Ortica annonce, Apfel explique&nbsp;: vous savez toujours où vous en êtes.</p>
+    <h1 class="titre t1"><span class="t">Trois</span> <span>polices,</span><br>un <span>seul</span> <span>fil</span></h1>
+    <p class="chapo">Ortica annonce, Apfel explique, Ronzino range les montants. Chacune garde son rôle.</p>
     <a class="lien" href="#ortica">Lire le système
       <svg class="large" width="260" height="250" aria-hidden="true"><rect x="0" y="0" width="5" height="250"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 24 81.5 62 81.5H190C232 81.5 236 112 196 124C110 150 2.5 158 2.5 250"/></svg>
       <svg class="etroit" width="220" height="220" aria-hidden="true"><rect x="0" y="0" width="5" height="220"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 12 81.5 34 81.5H152C190 81.5 194 108 158 119C84 141 2.5 148 2.5 220"/></svg>
@@ -189,7 +189,7 @@ footer{padding-block:88px}
     <dt class="petit">Titre 3<span>22 à 26 px</span></dt><dd class="titre t3"><span>Sites,</span> <span class="p">plans,</span> <span class="t">tableaux,</span> <span class="v">visuels</span></dd>
     <dt class="petit">Chapô<span>20 à 24 px</span></dt><dd class="chapo">Vous décrivez ce qui coince, un expert du domaine prend la suite, et toute l’équipe veille au résultat.</dd>
     <dt class="petit">Texte<span>18 px</span></dt><dd class="texte">Apfel Grotezk reste ronde et ouverte. Elle se tient en retrait, pour que vous lisiez la phrase avant de voir la lettre.</dd>
-    <dt class="petit">Petit texte<span>14 px</span></dt><dd class="petit">Une légende, une date, l’aide d’un champ.</dd>
+    <dt class="petit">Petit texte<span>14 à 16 px</span></dt><dd class="petit">Une légende, une date, l’aide d’un champ.</dd>
   </dl>
 </section>
 
@@ -212,7 +212,7 @@ footer{padding-block:88px}
   <div class="d">
     <h2 class="titre t2" id="chiffres"><span>Des</span> <span>chiffres</span><br><span>bien</span> <span>rangés</span></h2>
     <p class="chiffre" style="margin-top:56px">1,38</p>
-    <p class="texte" style="margin-top:24px">L’initiale d’un titre mesure 1,38&nbsp;fois le reste du mot. Elle est plus maigre, en 300 contre 400&nbsp;: à l’œil, le trait garde la même épaisseur.</p>
+    <p class="texte" style="margin-top:24px">La première lettre d’un titre mesure 1,38&nbsp;fois les autres. Elle est plus maigre, en 300 contre 400&nbsp;: à l’œil, le trait garde la même épaisseur.</p>
     <table>
       <thead><tr class="petit"><th scope="col">Taille, en rem</th><th scope="col">Téléphone</th><th scope="col">Bureau</th></tr></thead>
       <tbody>
@@ -222,7 +222,7 @@ footer{padding-block:88px}
         <tr><td>Titre 3</td><td class="montant">1,375</td><td class="montant">1,625</td></tr>
         <tr><td>Chapô</td><td class="montant">1,250</td><td class="montant">1,500</td></tr>
         <tr><td>Texte</td><td class="montant">1,125</td><td class="montant">1,125</td></tr>
-        <tr><td>Petit texte</td><td class="montant">0,875</td><td class="montant">0,875</td></tr>
+        <tr><td>Petit texte</td><td class="montant">0,875</td><td class="montant">1,000</td></tr>
       </tbody>
     </table>
   </div>
@@ -231,10 +231,10 @@ footer{padding-block:88px}
 <section>
   <div class="fil"></div>
   <div class="d">
-    <h2 class="titre t2" id="nom"><span class="l">Le</span> <span>nom</span> <b><span>suit</span> le <span>B</span></b></h2>
+    <h2 class="titre t2" id="nom"><span class="l">Le</span> <span>nom</span> <b>suit le <span class="np">B</span></b></h2>
     <p class="texte" style="margin-top:20px">À côté du signe, le nom prend la hauteur du B et se pose sur la même ligne. Sur trois lignes, il prend la hauteur du C.</p>
-    <div class="sig ligne grand" role="img" aria-label="Les cents billions, signature sur une ligne"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div>
-    <div class="sig pile" role="img" aria-label="Les cents billions, signature sur trois lignes"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span></p><p class="titre"><span>cents</span></p><p class="titre"><span>billions</span></p></div>
+    <div class="sig ligne grand" role="img" aria-label="Les cents billions, signature sur une ligne"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div>
+    <div class="sig pile" role="img" aria-label="Les cents billions, signature sur trois lignes"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span></p><p class="titre">cents</p><p class="titre">billions</p></div>
   </div>
 </section>
 </main>
@@ -242,20 +242,9 @@ footer{padding-block:88px}
 <footer class="claire">
   <div class="fil"></div>
   <div class="d">
-    <div class="sig ligne bas" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div>
+    <div class="sig ligne bas" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span class="l">Les</span> cents billions</p></div>
     <p class="petit" style="margin-top:36px;max-width:34em;color:var(--ardoise)">Ortica Linear, de Benedetta Bovani. Apfel Grotezk, de Luigi Gorlero. Ronzino, de Luigi Gorlero et Nunzio Mazzaferro. Fonderie Collletttivo, licence SIL Open Font.</p>
   </div>
 </footer>
-<script>
-/* Contrôle : chaque police est-elle vraiment utilisée ? On compare sa largeur à celle du secours. */
-document.fonts.ready.then(()=>{
-  const c=document.createElement('canvas').getContext('2d'),l=f=>{c.font=f;return c.measureText('Réunir çà et là 0123').width};
-  void([...document.fonts].filter(f=>!/secours/.test(f.family)).map(f=>`${f.family} ${f.weight} ${f.style} ${f.status}`).join(' | '));
-  for(const f of ['300 100px "Ortica Linear"','400 100px "Ortica Linear"','400 100px "Apfel Grotezk"','500 100px "Apfel Grotezk"','400 100px "Ronzino"','500 100px "Ronzino"','italic 400 100px "Ronzino"'])
-    void(f,Math.round(l(f+',monospace')),'secours',Math.round(l(f.replace(/"[^"]+"/,'monospace'))));
-  void('largeur de page',document.documentElement.scrollWidth,'fenêtre',innerWidth,'hauteur',document.documentElement.scrollHeight);
-  for(const e of document.querySelectorAll('.titre,.texte,.chapo,.sig'))if(e.getBoundingClientRect().right>innerWidth-20||e.scrollWidth>e.clientWidth+4&&!e.closest('.sig'))void('déborde :',e.textContent.trim().slice(0,40),Math.round(e.getBoundingClientRect().right),e.scrollWidth,e.clientWidth);
-});
-</script>
 </body>
 </html>
