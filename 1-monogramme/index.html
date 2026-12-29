@@ -1,0 +1,1483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : la charte</title>
+<meta name="description" content="La charte de l’identité « Les cents billions » : le signe, les lettres, les couleurs, les gestes, la voix et les supports.">
+<meta name="theme-color" content="#0A1730">
+<link rel="icon" href="petit.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+/* Ortica Linear, Apfel Grotezk, Ronzino : © Collletttivo, SIL Open Font License 1.1 */
+@font-face{font-family:"Ortica Linear";font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica Linear";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:400;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:500;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:400;font-style:italic;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Ortica secours";src:local("Palatino Linotype"),local("Palatino"),local("Georgia");size-adjust:103%;ascent-override:99%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:"Apfel secours";src:local("Segoe UI");size-adjust:96.6%;ascent-override:96.5%;descent-override:29%;line-gap-override:0%}
+
+/* 1 % de la largeur réelle de la page, barre de défilement déduite */
+@property --u{syntax:"<length>";inherits:true;initial-value:1px}
+
+:root{
+  --nuit:#0A1730;--nuit-claire:#192C54;--ardoise:#3F557F;--brume:#8FA0BF;--voile:#CBD5E7;--givre:#E6EBF5;
+  --cuivre:#D48257;--cuivre-fonce:#8D481F;
+  --titres:"Ortica Linear","Ortica secours","Palatino Linotype",Georgia,serif;
+  --texte:"Apfel Grotezk","Apfel secours","Segoe UI",Arial,sans-serif;
+  --montants:"Ronzino","Apfel secours","Segoe UI",Arial,sans-serif;
+  --t-chiffre:clamp(4rem,2.886rem + 4.571vw,7rem);
+  --t-1:clamp(2.5rem,1.625rem + 3.592vw,5.25rem);
+  --t-2:clamp(1.75rem,1.379rem + 1.524vw,2.75rem);
+  --t-3:clamp(1.375rem,1.282rem + .381vw,1.625rem);
+  --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
+  --t-petit:.875rem;
+  --rayon:2px;--courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--nuit);color-scheme:dark}
+body{margin:0;color:var(--givre);font:400 1.125rem/1.7 var(--texte);letter-spacing:.01em;font-kerning:normal;font-synthesis:none}
+h1,h2,h3,h4,p,dl,dd,ul,ol,table,figure,fieldset,legend{margin:0;padding:0;font-weight:400;border:0}
+ul,ol{list-style:none}
+i{font-style:normal}
+.page{container-type:inline-size}
+.page>*{--u:1cqw;--marge:calc(12*var(--u));--fil:calc(38*var(--u));--ecart:64px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---------- Lettres ---------- */
+.titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance}
+.titre span{display:inline-block}
+.titre span::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+.titre .v{--k:-.09em}.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
+.titre .bord{margin-left:.05em}
+.titre b{font-weight:400;white-space:nowrap}
+.titre b.sigle{font-size:1.38em;font-weight:300;line-height:0;letter-spacing:.05em;font-feature-settings:"lnum"}
+.t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}.t3{font-size:var(--t-3)}
+.chapo{font-size:var(--t-chapo);line-height:1.55;letter-spacing:0;max-width:24em;text-wrap:balance}
+.texte{max-width:22.5em;text-wrap:pretty}
+.petit{font-weight:500;font-size:var(--t-petit);line-height:1.55;letter-spacing:.02em}
+.montant{font-family:var(--montants);font-variant-numeric:tabular-nums;letter-spacing:0}
+.chiffre{font:400 var(--t-chiffre)/1 var(--titres);font-feature-settings:"lnum";letter-spacing:0;margin-left:-.02em}
+em{font-family:var(--montants);font-style:italic;letter-spacing:0}
+.titre+.texte,.titre+.chapo{margin-top:20px}
+.chapo+.texte{margin-top:1.6em}.texte+.texte{margin-top:1.2em}
+a{color:inherit;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:.32em;text-decoration-color:var(--second);transition:text-decoration-color var(--court) var(--courbe)}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:1px solid currentColor;outline-offset:6px;border-radius:var(--rayon)}
+
+/* ---------- La page : un fil à 38 %, les mots à sa droite ---------- */
+.nuit,section{--fond:var(--nuit);--panneau:var(--nuit-claire);--encre:var(--givre);--second:var(--brume);--trait:var(--cuivre)}
+.claire{--fond:var(--givre);--panneau:var(--voile);--encre:var(--nuit);--second:var(--ardoise);--trait:var(--cuivre-fonce)}
+.table{--fond:var(--nuit-claire);--panneau:var(--nuit);--second:var(--voile)}
+section{position:relative;padding-block:100px;background:var(--fond);color:var(--encre);--sol:var(--fond)}
+.fil{position:absolute;left:var(--fil);top:0;bottom:0;width:1px;background:var(--trait)}
+.d{margin-left:calc(var(--fil) + var(--ecart));margin-right:var(--marge)}
+.duo{display:grid;grid-template-columns:calc(var(--fil) - var(--marge) - 40px) 1fr;column-gap:calc(40px + var(--ecart));margin-inline:var(--marge);align-items:baseline}
+.note{text-align:right;color:var(--second);text-wrap:balance}
+.note b{font-weight:500;color:var(--encre);display:block}
+.leg{color:var(--second);max-width:32em;text-wrap:pretty}
+.haut-xl{margin-top:200px}.haut-l{margin-top:120px}.haut-m{margin-top:72px}.haut-s{margin-top:44px}.haut-xs{margin-top:24px}
+
+/* Le mot qui ouvre un chapitre, tressé avec le fil */
+.mot{position:relative;z-index:1;margin-inline:var(--marge);background:var(--fond);font:300 var(--t-1)/1.1 var(--titres);text-transform:uppercase;letter-spacing:.02em}
+.mot svg{display:block;width:100%;height:auto;overflow:visible}
+.mot text,.mot-sup text{font:300 100px var(--titres)}
+.ouvre{padding-block:200px 100px}
+.ouvre>.d,.ouvre>.duo{margin-top:84px}
+
+/* Le détour, au téléphone : le fil quitte la marge, traverse, puis revient */
+.pont{display:none}
+
+/* Le signe */
+.signe{display:block;fill:currentColor;overflow:visible;height:var(--h);width:calc(var(--h)*.79861);flex:none}
+.signe.menu{width:calc(var(--h)*.875)}
+.axe{margin-left:calc(var(--fil) - var(--h)*.3368)}
+.sig{position:relative;height:var(--h);width:calc(var(--h)*6.04);fill:currentColor}
+.sig svg{display:block;height:var(--h);width:calc(var(--h)*.7986)}
+.sig .titre{position:absolute;white-space:nowrap;line-height:0;left:calc(var(--h)*1.1316);top:calc(var(--h)*.6806);font-size:calc(var(--h)*.3794);transform:translateY(-.492em);margin:0}
+.pile{width:calc(var(--h)*2.2)}
+.pile .titre{left:calc(var(--h)*1.0486);font-size:calc(var(--h)*.19)}
+.pile .titre:nth-of-type(1){top:calc(var(--h)*.3232)}.pile .titre:nth-of-type(2){top:calc(var(--h)*.5887)}.pile .titre:nth-of-type(3){top:calc(var(--h)*.8542)}
+
+/* Le bouton : le texte seul, souligné par le fil */
+.lien{position:relative;display:inline-block;margin-top:40px;padding:7px 0;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:none;background:none;border:0;cursor:pointer}
+.lien svg{position:absolute;left:calc(-1*var(--ecart) - 2px);top:-40px;width:5px;height:250px;overflow:visible;fill:none;stroke:var(--trait);pointer-events:none}
+.lien rect{fill:var(--fond);stroke:none}
+.lien path{d:var(--repos);transition:d var(--court) var(--courbe)}
+.lien:is(:hover,:focus-visible) path{d:var(--survol)}
+.lien:focus-visible{outline-offset:10px}
+
+/* Retour au sommaire : visible quand on remonte la page ou au clavier */
+.retour{position:fixed;z-index:20;left:20px;bottom:20px;padding:12px 16px;min-height:44px;background:var(--nuit-claire);color:var(--givre);border-radius:var(--rayon);text-decoration:none;visibility:hidden;clip-path:inset(0 100% 0 0);transition:clip-path var(--court) var(--courbe),visibility 0s var(--court)}
+.retour.la,.retour:focus-visible{visibility:visible;clip-path:inset(-12px);transition:clip-path var(--court) var(--courbe),visibility 0s}
+.saut{position:absolute;left:20px;top:-80px;z-index:30;padding:12px 16px;background:var(--nuit-claire);color:var(--givre)}
+.saut:focus{top:20px}
+
+/* ---------- Couverture et sommaire ---------- */
+.une{--h:264px;padding-block:88px 190px;min-height:900px}
+.une .fil{top:calc(88px + var(--h)*1.111)}
+.une h1{margin-top:64px}
+.som{padding-block:60px 140px}
+.som ol{margin-top:56px}
+.som li+li{margin-top:36px}
+.som li>a{display:inline-block;padding-block:3px;text-decoration:none}
+footer .petit a{display:inline-block;padding-block:8px}
+.som li>a:hover .titre{text-decoration:underline 1px;text-underline-offset:.3em}
+.som .petit{color:var(--second);display:flex;flex-wrap:wrap;column-gap:22px;margin-top:2px}
+.som .petit a{padding-block:6px}
+
+/* ---------- 1. L'idée ---------- */
+.image-tresse{overflow-x:clip;background:var(--nuit)}
+.plein{position:relative;z-index:1;display:block;width:100%;height:auto}
+.quatre{display:grid;grid-template-columns:1fr 1fr;gap:44px 36px;max-width:36em}
+.quatre .texte{font-size:1rem;margin-top:4px}
+.reponses>*{padding-block:15px}
+
+/* ---------- 2. Le signe ---------- */
+.lecture{display:grid;grid-template-columns:calc(var(--fil) - var(--marge) - 40px) 1fr 1fr;column-gap:calc(40px + var(--ecart));margin-inline:var(--marge)}
+.lecture>*+*+*{margin-left:-68px}
+.lecture .signe{--h:min(250px,calc(19*var(--u)))}
+.lecture>:first-child .signe{margin-left:auto}
+.lecture>:first-child{text-align:right}
+.lecture p{margin-top:26px;max-width:16em}.lecture>:first-child p{margin-left:auto}
+.lecture g{fill:color-mix(in oklab,var(--ardoise) 26%,var(--givre))}.lecture .vif-l{fill:var(--nuit)}
+.versions{display:grid;grid-template-columns:minmax(0,1fr);gap:72px}
+.versions .petit{margin-top:22px}
+.libre{position:relative;z-index:1;background:var(--voile);padding:80px;width:max-content;border-radius:var(--rayon)}
+.tailles{display:flex;align-items:flex-end;flex-wrap:wrap;gap:36px 44px}
+.tailles .petit{margin-top:14px;color:var(--second);white-space:nowrap}
+.fonds{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);background:var(--fond)}
+.fonds>div{position:relative;padding:56px 0 28px 38%;min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.fonds .signe{--h:132px;margin-left:-44px}
+.fonds p{margin-left:-44px}
+.jamais{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 36px;margin-inline:var(--marge);background:var(--sol);box-shadow:0 0 0 9px var(--sol)}
+.jamais>li>div{position:relative;height:216px;background:var(--panneau);border-radius:var(--rayon);display:grid;place-items:center;overflow:hidden}
+.jamais>li>div>svg:not(.signe){max-width:100%}
+.jamais p{display:flex;gap:10px;align-items:baseline;margin-top:20px}
+.jamais p svg{flex:none;width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.5}
+.jamais .signe{--h:128px}
+
+/* ---------- 3. Les lettres ---------- */
+.fonte{margin-top:16px}
+.casse{letter-spacing:.14em;max-width:18em}
+.ech{display:grid;grid-template-columns:calc(var(--fil) - var(--marge) - 40px) 1fr;column-gap:calc(40px + var(--ecart));row-gap:48px;margin-inline:var(--marge);align-items:baseline}
+.ech dt{text-align:right}.ech dt span{display:block;color:var(--second)}
+table{border-collapse:collapse;width:100%}
+th{font-weight:500;text-align:right;padding:0 0 10px;vertical-align:bottom}td{text-align:right;padding:7px 0;vertical-align:baseline}
+th:first-child,td:first-child{text-align:left}
+td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
+
+/* ---------- 4. Les couleurs ---------- */
+.bande{position:relative;background:var(--f);color:var(--e);padding:0;--trait:var(--c)}
+.teinte{position:relative;margin-left:calc(var(--fil) + var(--ecart));margin-right:var(--marge);min-height:var(--n,176px);display:grid;grid-template-columns:1fr 190px;column-gap:36px;align-content:center;align-items:center}
+.teinte p{max-width:22em;margin-top:2px;text-wrap:balance}
+.code{display:block;width:100%;padding:8px 0;min-height:44px;color:inherit;background:none;border:0;text-align:left;cursor:pointer;font-size:.9375rem;line-height:1.75}
+.code b{font-weight:400;text-decoration:underline 1px;text-underline-offset:.3em}
+.code span{display:block}
+.ventre{position:absolute;z-index:1;left:calc(-1*var(--ecart) - 7px);top:50%;margin-top:-88px;width:15px;height:176px;fill:var(--c)}
+.paires li{display:grid;grid-template-columns:var(--fil) 1fr;align-items:stretch}
+.paires .petit{padding-right:40px;align-self:center;text-align:right}
+.paires .petit span{color:var(--second)}
+.paires div{position:relative;z-index:1;padding:17px var(--ecart)}
+.pastille{display:inline-block;width:44px;height:3px;margin-right:16px;vertical-align:.28em}
+
+/* ---------- 5. La matière ---------- */
+.formes{display:grid;grid-template-columns:1fr 1fr;gap:72px 36px}
+.formes svg{display:block;height:120px;overflow:visible;fill:none;stroke:currentColor}
+.formes p{margin-top:20px;max-width:15em}
+.champ{margin-top:36px;max-width:480px}
+.champ label.petit,.champ legend{display:block}.champ legend{padding-bottom:8px}
+.champ :is(input[type=email],textarea){appearance:none;display:block;width:100%;margin-top:8px;padding:13px 18px;font:inherit;letter-spacing:inherit;color:var(--givre);background:var(--nuit-claire);border:0;border-bottom:1px solid var(--brume);border-radius:var(--rayon) var(--rayon) 0 0;resize:none;outline:0;field-sizing:content;min-height:52px}
+.champ textarea{min-height:84px}
+.champ :is(input,textarea):autofill{-webkit-text-fill-color:var(--givre);box-shadow:inset 0 0 0 99px var(--nuit-claire)}
+.champ :is(input[type=email],textarea):hover{border-bottom-color:var(--givre)}
+.champ :is(input[type=email],textarea):focus-visible{box-shadow:inset 0 -2px var(--givre);outline:0}
+.champ ::placeholder{color:var(--brume);opacity:1}
+.choix{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:8px 18px 8px 0;border-bottom:1px solid var(--brume);cursor:pointer;transition:padding var(--court) var(--courbe),background-color var(--court) var(--courbe)}
+.choix input{position:absolute;opacity:0}
+.choix svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-dasharray:1 2;stroke-dashoffset:1;transition:stroke-dashoffset var(--court) var(--courbe)}
+.choix:hover{border-bottom-color:var(--givre)}
+.choix:has(:checked){padding-left:18px;background:var(--nuit-claire)}.choix:has(:checked) svg{stroke-dashoffset:0}
+.choix:has(:focus-visible){outline:1px solid var(--givre);outline-offset:3px;border-radius:var(--rayon)}
+.erreur{display:flex;gap:10px;align-items:center;margin-top:10px}.erreur[hidden]{display:none}
+.erreur svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+
+/* ---------- 6. Le geste ---------- */
+/* Chaque lettre est découverte le long de son axe par un trait de masque. Le trait ne se voit jamais. */
+.brins-m :is(path,use){fill:none;stroke:#fff;stroke-dasharray:1 3;stroke-linejoin:round}
+.brins-m .v{stroke:#000;stroke-width:240}
+@keyframes tirer{from{stroke-dashoffset:1.001}to{stroke-dashoffset:0}}
+@keyframes ouvrir{from{stroke-dashoffset:.985}to{stroke-dashoffset:-.016}}
+@keyframes montrer{from{visibility:hidden}to{visibility:visible}}
+@keyframes cacher{from{visibility:visible}to{visibility:hidden}}
+.entree .brins{visibility:hidden}
+.entree.joue .brins{animation:cacher 1ms 1400ms both}
+.entree.joue .exact{animation:montrer 1ms 1400ms both}
+.entree.joue .l{animation:tirer 1120ms var(--courbe) both}
+.entree.joue .c{animation:tirer 1260ms 140ms var(--courbe) both}
+.entree.joue .v{animation:ouvrir 1260ms 140ms var(--courbe) both}
+.entree.joue .b{animation:tirer 980ms 420ms var(--courbe) both}
+.entree.joue .t{animation:tirer 520ms 810ms var(--courbe) both}
+.scene{padding-bottom:210px}
+/* Le changement d'écran */
+.passage{display:grid;padding:0;overflow:hidden;min-height:clamp(680px,100svh,900px)}
+.ecran{grid-area:1/1;position:relative;padding-block:112px 230px;background:var(--fond);color:var(--encre)}
+.passage[data-ecran=nuit] #ecran-givre,.passage[data-ecran=givre] #ecran-nuit{visibility:hidden}
+.tresse{position:absolute;z-index:2;top:50%;left:38%;height:122%;aspect-ratio:805/1008;transform:translate(-42.17%,-50%);overflow:visible;visibility:hidden}
+.passage[data-ecran=nuit] .tresse{fill:var(--givre);--ancien:var(--nuit)}.passage[data-ecran=givre] .tresse{fill:var(--nuit);--ancien:var(--givre)}
+.tresse .cache{fill:var(--ancien)}
+.passage.va .tresse{visibility:visible}
+.passage.va[data-ecran=nuit] #ecran-givre,.passage.va[data-ecran=givre] #ecran-nuit{visibility:visible;z-index:3;clip-path:url(#dos)}
+@keyframes couvrir{from{transform:translateX(1px)}to{transform:translateX(-.16px)}}
+.passage.va .l{animation:tirer 980ms var(--courbe) both}
+.passage.va .c{animation:tirer 1120ms 140ms var(--courbe) both}
+.passage.va .v{animation:ouvrir 1120ms 140ms var(--courbe) both}
+.passage.va ~ svg #dos path{animation:couvrir 840ms 560ms var(--courbe) both}
+/* L'attente : le C part, revient un pas plus tard, puis se repose */
+@keyframes partir{0%{stroke-dashoffset:0;animation-timing-function:cubic-bezier(.62,.04,.24,1)}71.43%,100%{stroke-dashoffset:-1.001}}
+@keyframes revenir{0%,7.143%{stroke-dashoffset:1.001;animation-timing-function:cubic-bezier(.62,.04,.24,1)}78.572%,100%{stroke-dashoffset:0}}
+@keyframes partir-v{0%{stroke-dashoffset:.014;animation-timing-function:cubic-bezier(.62,.04,.24,1)}71.43%,100%{stroke-dashoffset:-.987}}
+@keyframes revenir-v{0%,7.143%{stroke-dashoffset:.987;animation-timing-function:cubic-bezier(.62,.04,.24,1)}78.572%,100%{stroke-dashoffset:-.014}}
+.attend .pa{animation:partir 1960ms infinite}
+.attend .re{animation:revenir 1960ms infinite;stroke-dashoffset:1.001}
+.attend .v.pa{animation-name:partir-v}.attend .v.re{animation-name:revenir-v}
+.attend.pause :is(.pa,.re){animation-play-state:paused}
+/* Le chargement */
+.charge{position:relative}
+.charge::before{content:"";position:absolute;left:calc(var(--fil) - 2px);width:5px;top:calc(var(--h)*-.111);height:calc(var(--h)*1.222);background:var(--fond)}
+.charge svg{position:relative}
+#rejouer{margin-top:76px}
+.fantome{fill:var(--nuit-claire)}
+.charge .titre{position:absolute;white-space:nowrap;line-height:0;left:calc(var(--h)*(.7986 + .25) - var(--h)*.3368 + var(--fil));font-size:calc(var(--h)*.19)}
+.charge .titre:nth-of-type(1){top:calc(var(--h)*.3232)}.charge .titre:nth-of-type(2){top:calc(var(--h)*.5887)}.charge .titre:nth-of-type(3){top:calc(var(--h)*.8542)}
+.charge .titre i{display:block;line-height:1.5;transform:translateY(-1.02em);overflow:hidden;padding-right:.1em}
+.charge .titre span{transition:transform 840ms var(--courbe)}
+.charge .titre:not(.la) span{transform:translateX(-106%)}
+#chiffre span{display:inline-block;width:.6em;text-align:center}
+#chiffre span:first-child{width:auto;min-width:.44em;text-align:left}
+.calme{display:none}
+
+/* ---------- 7. La voix : à gauche du fil ce qu'on évite, à droite ce qu'on dit ---------- */
+.dire{row-gap:0}
+.dire>*{padding-block:26px}
+.dire .note{max-width:17em;justify-self:end}
+.dire .chapo{max-width:21em;text-wrap:pretty}
+
+/* ---------- 8. Les supports ----------
+   Chaque support est posé pour que son axe, à 38 %, tombe sur le fil de la page.
+   --d est sa largeur de dessin : --p vaut un pixel de ce dessin, à toutes les tailles. */
+.sup{position:relative;z-index:1;--w:calc(70*var(--u));--p:calc(100cqw/var(--d));width:var(--w);margin-left:calc(var(--fil) - .38*var(--w));container-type:inline-size;background:var(--fond);color:var(--encre);letter-spacing:.01em;min-height:0;overflow:clip}
+.sup .brin{position:absolute;left:38%;top:0;bottom:0;width:1px;background:var(--trait);z-index:2}
+.sous{box-shadow:0 0 0 9px var(--sol)}
+.o{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p));font-size:calc(var(--s)*var(--p));max-width:none;margin:0!important}
+.o[style*="--l:"]{width:calc(var(--l)*var(--p))}
+.o.dr{left:auto;right:calc(var(--x)*var(--p));text-align:right}
+.o.titre{text-wrap:nowrap}
+.o.ap{line-height:1.55;letter-spacing:0;text-wrap:balance}
+.o.me{font-weight:500;line-height:1.55}
+.sup .second{color:var(--second)}
+.sup .fond{position:absolute;left:0;top:0;width:100%;display:block}
+.sup .trame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--trait);z-index:2;pointer-events:none}
+.trame *{vector-effect:non-scaling-stroke}
+.cote{display:flex;align-items:flex-end;gap:44px;margin-right:var(--marge)}
+.cote>.sup{flex:none}
+.cote>:last-child{flex:1;min-width:0}
+.rien{width:100%;margin-left:0}
+.tel{margin-left:calc(var(--fil) - .0667*var(--w))}
+.glisse{position:relative;z-index:1}
+.indice{display:none}
+.devis table{font-size:calc(14.6*var(--p))}
+.devis td,.devis th{padding:calc(8*var(--p)) 0;line-height:1.5}
+.devis th{font-size:calc(12*var(--p));padding-top:0}
+.devis td+td,.devis th+th{padding-left:calc(16*var(--p));white-space:nowrap}
+
+.f-nappe svg{display:block;width:100%;height:max(calc(44*var(--p)*12.8),400px)}
+.mot-sup{position:absolute;z-index:3;left:12%;width:76%;top:21%;background:var(--fond)}
+.mot-sup svg{display:block;width:100%;height:auto}
+
+/* ---------- 9. À retenir ---------- */
+.regles{counter-reset:r}
+.regles li{counter-increment:r;padding-block:14px}
+.regles li::before{content:counter(r);font:400 var(--t-3)/1 var(--titres);font-feature-settings:"lnum";text-align:right;color:var(--second)}
+.fichiers li{padding-block:9px}
+.fichiers a{display:inline-block;padding-block:5px}
+footer{--h:56px}
+
+/* ---------- Petits écrans ---------- */
+@media(max-width:1100px){
+  .une .d{margin-right:3vw}
+  .teinte{grid-template-columns:1fr;padding-block:30px;row-gap:10px}
+  .jamais{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:860px){
+  .page>*{--marge:26px;--fil:26px;--ecart:26px}
+  section{padding-block:76px}
+  .ouvre{padding-block:150px 76px}.ouvre>.d,.ouvre>.duo{margin-top:0}
+  .haut-xl{margin-top:140px}.haut-l{margin-top:92px}
+  .duo,.ech{display:block;margin-inline:calc(var(--fil) + var(--ecart)) var(--marge)}
+  .note,.ech dt{text-align:left}.ech dt span{display:inline;margin-left:.6em}.ech dt{margin-top:40px}
+  .reponses>dt{padding-block:24px 0}.reponses>dt:first-child{padding-top:0}.reponses>dd{padding-block:4px 0}
+  /* Le détour */
+  .pont{display:block;position:relative;z-index:1;height:96px;background:var(--fond);--vers:calc(round(38*var(--u),1px) + .5px)}
+  .pont.m{--vers:calc(round(26px + .342105*(100*var(--u) - 52px),1px) + .5px)}
+  .pont svg{position:absolute;left:calc(var(--fil) + .5px);top:0;width:calc(var(--vers) - var(--fil) - .5px);height:96px;overflow:visible;fill:none;stroke:var(--trait)}
+  .pont path{vector-effect:non-scaling-stroke}.pont.p{display:none}
+  /* Couverture : le signe rentre dans la marge */
+  .une{--h:180px;padding-block:56px 170px;min-height:760px}
+  .une .axe{margin-left:26px}
+  .une .fil{top:calc(56px + var(--h)*1.111 + 120px)}
+  .une h1{margin-top:112px}.une .d{margin-right:var(--marge)}
+  .detour{position:absolute;left:26px;top:calc(56px + var(--h)*1.111);width:calc(var(--h)*.3368);height:120px;overflow:visible;fill:none;stroke:var(--trait)}
+  .detour path{vector-effect:non-scaling-stroke}
+  .quatre,.formes{grid-template-columns:1fr;gap:32px}
+  .lecture{display:block;margin-inline:52px 26px}.lecture>:first-child{text-align:left}.lecture>*+*{margin-top:56px}.lecture>*+*+*{margin-left:0}
+  .lecture .signe{--h:210px}.lecture>:first-child :is(.signe,p){margin-left:0}
+  .versions .sig:not(.pile){--h:min(56px,calc((100*var(--u) - 78px)/6.1))!important}
+  .libre{--t:min(180px,calc((100*var(--u) - 78px)/1.47));padding:calc(var(--t)/3)}.libre .signe{--h:var(--t)!important}
+  .fonds{grid-template-columns:1fr 1fr}.fonds>div{min-height:232px;padding:36px 12px 20px 26px}.fonds :is(.signe,p){margin-left:0}.fonds .signe{--h:104px}
+  .jamais{margin-inline:52px 26px;gap:36px 26px}.jamais>li>div{height:164px}.jamais .signe{--h:96px}
+  .teinte{min-height:0;padding-block:34px}
+  .paires li{display:block}.paires .petit{padding:16px 26px 8px 52px;text-align:left}.paires div{padding-inline:52px 26px}
+  table{font-size:1rem}td+td,th+th{padding-left:12px}.pastille{width:20px;margin-right:10px}
+  .scene{padding-bottom:180px}
+  .ecran{padding-block:76px 200px}
+  .ecran .note{margin:0 26px 14px 52px}
+  .tailles.att{gap:36px}
+  #geste-entree .axe,.charge .axe{margin-left:52px}
+  .charge::before{display:none}.charge{--h:min(132px,calc((100*var(--u) - 78px)/2.25))!important}
+  .charge .titre{left:calc(var(--h)*1.0486 + 52px)}
+  .dire .note{max-width:none;justify-self:auto;padding-block:26px 0}.dire .chapo{padding-block:8px 14px}
+  /* Les supports prennent toute la largeur */
+  .sup{--w:calc(100*var(--u))!important;margin-left:0}
+  .sup.tel{--w:min(80*var(--u),330px)!important;margin-left:calc(26px - .0667*var(--w))}
+  .cote{display:block;margin-right:0}
+  .cote>:last-child{margin:36px 26px 0 52px}
+  .pont+figcaption{position:relative;z-index:2;margin-top:-12px!important}
+  .rien{--w:calc(100*var(--u) - 78px)!important}
+  .glisse{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-color:var(--brume) transparent;margin-block:9px;box-shadow:0 0 0 9px var(--sol)}
+  .glisse .sup{--w:var(--mini)!important;box-shadow:none}
+  .glisse.file{margin-block:0;box-shadow:none}
+  .indice{display:block}
+  .regles li{display:grid;grid-template-columns:2.2em 1fr;margin-inline:26px;align-items:baseline}
+  .regles li::before{text-align:left;padding-left:26px;margin-left:0}
+}
+@media(min-width:861px){.detour{display:none}}
+/* Sous 390 px, les titres se règlent sur le mot le plus long */
+@media(max-width:390px){:root{--t-1:min(2.5rem,calc((100vw - 78px)/6.65));--t-2:min(1.75rem,calc((100vw - 78px)/11.35));--t-3:min(1.375rem,calc((100vw - 78px)/11.4))}}
+
+/* ---------- Mouvement réduit ---------- */
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .vif{display:none}.calme{display:block}
+}
+
+/* ---------- Impression : papier blanc, encre Nuit, supports en couleur ---------- */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  html{background:#fff;color-scheme:light}
+  body{font-size:10.5pt}
+  *{animation:none!important;transition:none!important}
+  section:not(.garde){--fond:#fff;--panneau:var(--voile);--encre:var(--nuit);--second:var(--ardoise);--trait:var(--cuivre-fonce)}
+  section{padding-block:40px}.pont.p{display:block}
+  .une,.ouvre{break-before:page;padding-block:40px 28px}.une{break-before:auto;min-height:0;padding-bottom:0}
+  .haut-xl{margin-top:72px}.haut-l{margin-top:56px}
+  .retour,.saut,.lien,.indice,.passage,.detour,.vif{display:none!important}.calme{display:block}
+  .sup,.bande,.jamais>li,.fonds>div,.libre,.paires div,.fantome,.pastille,.plein{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  figure,.sup,.jamais>li,.fonds>div,.bande,li,tr,.lecture>*,.tailles>*,.formes>*{break-inside:avoid}
+  h2,h3,h4{break-after:avoid}
+  .glisse{overflow:visible}.glisse .sup{--w:calc(100*var(--u))!important}
+  .champ :is(input[type=email],textarea){background:#fff;color:var(--nuit);border:1px solid var(--ardoise)}
+  .champ ::placeholder{color:var(--ardoise)}
+  .choix:has(:checked){background:var(--voile)}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- logo.svg et petit.svg, sans aucun changement -->
+  <g id="logo" fill-rule="evenodd"><path d="M203 0H476V21C417.2 21 392 33.6 392 84V315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H392V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/><path d="M392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><path d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55Z"/><path d="M742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/></g>
+  <g id="petit" fill-rule="evenodd"><path d="M189 0H441V63C401.94 63 378 65.56 378 79V252H478C571 252 628 298.83 628 375.25C628 413.2 613.94 443.86 588.39 465.1C632.86 485.49 658 521.8 658 569.75C658 646.16 594.16 693 490 693H378V753.56C363.96 749.86 350.19 745.17 336.81 739.45C304.97 725.83 276.27 706.8 252 683.35V79C252 65.56 228.06 63 189 63ZM470 304H378V446.5H470C520.84 446.5 552 419.43 552 375.25C552 331.07 520.84 304 470 304ZM482 498.5H378V641H482C541.52 641 578 613.92 578 569.75C578 525.58 541.52 498.5 482 498.5Z"/><path d="M378 912.17V945H732C789 945 812 920 818 880H882L874 1008H189V945C228.06 945 252 942.44 252 929V882.97C279.97 893.05 308.8 900.79 338.04 906.21C351.28 908.67 364.62 910.65 378 912.17Z"/><path d="M208 277.36C156.76 331.05 126 405.13 126 488C126 667.2 269.62 808 460 808C618.08 808 732 711.88 764 630H848C820 755.84 667.1 872 446 872C194.01 872 0 705.68 0 494C0 355.02 82.31 236.12 208 173.43Z"/><path d="M806 186L814 372H740C710.29 263.08 557.04 190.43 422 189.02V126.01C534.81 126.57 723.48 142.78 806 186Z"/></g>
+  <!-- Les mêmes pièces, B détaché de la barre, pour les faire bouger -->
+  <path id="lettre-l" d="M203 0H476V21C417.2 21 392 33.6 392 84V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V84C287 33.6 261.8 21 203 21Z"/>
+  <path id="panses" fill-rule="evenodd" d="M380 315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H380ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/>
+  <path id="anse" d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55ZM742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/>
+  <!-- Le croisement agrandi : la barre et le C, sans le B -->
+  <g id="croisement"><path d="M287 -900H392V771.63C355.16 765.24 319.57 753.09 287 734.93ZM392 887.91V1900H287V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><use href="#anse"/></g>
+  <clipPath id="coupe"><path d="M267 723.78L287 734.93C319.57 753.09 355.16 765.24 392 771.63L412 775.1V889.16L392 887.91C356.51 885.69 321.26 880.07 287 870.91L267 865.56Z"/></clipPath>
+  <path id="axe-l" pathLength="1" d="M339.5 0V820C339.5 910 400 945 500 945H830"/>
+  <path id="axe-c" pathLength="1" d="M800 393L731.5 301C675.5 225.5 562.5 154 413 154C210.5 154 56 303.4 56 493.5C56 683.6 222.6 833 441 833C606.3 833 719 730.3 749 630L766 573"/>
+  <path id="axe-b" pathLength="1" d="M386 325.5H453C505 325.5 542.5 359 542.5 406C542.5 440 516 455 512 484C510 500 567 520 567 581C567 636 523 675.5 463.5 675.5H330"/>
+  <path id="axe-t" pathLength="1" d="M520 486.5H350"/>
+</defs></svg>
+
+<a class="saut petit" href="#idee">Aller au premier chapitre</a>
+<a class="retour petit" href="#sommaire">Sommaire</a>
+
+<div class="page">
+<main>
+
+<!-- ==================== COUVERTURE ==================== -->
+<section class="une garde" id="haut">
+  <div class="fil"></div>
+  <svg id="signe-une" class="signe axe entree joue" viewBox="0 0 805 1008" role="img" aria-label="Les cents billions">
+    <mask class="brins-m" id="u-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="l" href="#axe-l" stroke-width="400"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+    <mask class="brins-m" id="u-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+    <mask class="brins-m" id="u-b" maskUnits="userSpaceOnUse" x="370" y="300" width="250" height="400"><use class="b" href="#axe-b" stroke-width="112"/><use class="t" href="#axe-t" stroke-width="60"/></mask>
+    <g class="brins"><g mask="url(#u-l)"><use href="#lettre-l"/></g><g mask="url(#u-b)"><use href="#panses"/></g><g mask="url(#u-c)"><use href="#anse"/></g></g>
+    <use class="exact" href="#logo"/>
+  </svg>
+  <svg class="detour" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true"><path d="M99.2 0C99.2 56 .7 60 .7 120"/></svg>
+  <div class="d">
+    <h1 class="titre t1"><span class="t">Tout</span> <span class="t">tient</span><br><span>ensemble</span></h1>
+    <p class="chapo">La charte de l’identité «&nbsp;Les cents billions&nbsp;», et la façon de vous en servir.</p>
+    <a class="lien" href="#sommaire">Ouvrir le sommaire</a>
+  </div>
+</section>
+
+<section class="som garde" id="sommaire">
+  <div class="fil"></div>
+  <nav class="d" aria-labelledby="t-som">
+    <h2 class="titre t2" id="t-som">Neuf chapitres</h2>
+    <ol>
+      <li><a href="#idee"><span class="titre t3">L’idée</span></a><p class="petit"><a href="#quatre-brins">Quatre brins</a><a href="#correspondances">Ce que dit l’identité</a></p></li>
+      <li><a href="#signe"><span class="titre t3">Le signe</span></a><p class="petit"><a href="#versions">Versions</a><a href="#zone-libre">Zone libre</a><a href="#tailles">Tailles</a><a href="#interdits">Interdits</a></p></li>
+      <li><a href="#lettres"><span class="titre t3">Les lettres</span></a><p class="petit"><a href="#echelle">Échelle</a><a href="#composer">Composer un titre</a><a href="#francais">Règles du français</a></p></li>
+      <li><a href="#couleurs"><span class="titre t3">Les couleurs</span></a><p class="petit"><a href="#contrastes">Contrastes</a><a href="#series">Graphiques</a><a href="#impression">Impression</a></p></li>
+      <li><a href="#matiere"><span class="titre t3">La matière</span></a><p class="petit"><a href="#formes">Formes</a><a href="#images">Images</a><a href="#champs">Boutons et champs</a></p></li>
+      <li><a href="#geste"><span class="titre t3">Le geste</span></a><p class="petit"><a href="#geste-entree">Entrée</a><a href="#transition">Changement d’écran</a><a href="#attente">Attente</a><a href="#chargement">Chargement</a></p></li>
+      <li><a href="#voix"><span class="titre t3">La voix</span></a><p class="petit"><a href="#dire">À dire, à éviter</a></p></li>
+      <li><a href="#supports"><span class="titre t3">Les supports</span></a><p class="petit"><a href="#formats">Publications</a><a href="#site">Site</a><a href="#rapport">Power BI</a><a href="#carte">Carte</a><a href="#devis">Devis</a><a href="#presentation">Présentation</a></p></li>
+      <li><a href="#retenir"><span class="titre t3">À retenir</span></a><p class="petit"><a href="#fichiers">Fichiers</a><a href="#verifier">Reste à vérifier</a></p></li>
+    </ol>
+  </nav>
+</section>
+
+<!-- ==================== 1. L'IDÉE ==================== -->
+<section class="ouvre" id="idee">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Tresser" data-vise="2 .62" data-sur=".34-.62">L’idée&nbsp;: tresser</h2>
+  <div class="d">
+    <p class="chapo">Un site, un plan et un tableau ne servent à rien s’ils s’ignorent. L’agence les fait tenir ensemble.</p>
+    <p class="texte">Les cents billions travaille à distance et résout des problèmes informatiques. Vous décrivez ce qui coince. Un expert du domaine prend la suite, et toute l’équipe veille au résultat.</p>
+    <p class="texte">Le signe raconte la même chose. Un L traverse un C et forme ¢, le signe cent. Un B s’appuie sur la même barre. En haut, le C passe dessous&nbsp;; en bas, il passe dessus.</p>
+  </div>
+</section>
+
+<section id="quatre-brins" style="padding-block:0 100px">
+  <div class="fil"></div>
+  <div class="image-tresse plein" data-image="tresse" role="img" aria-label="Quatre écheveaux de fibres arrivent séparés par la gauche, puis se tressent en un seul cordon vers la droite. Le fil de cuivre passe sur le premier, sous le deuxième, sur le troisième et sous le dernier."></div>
+  <div class="d haut-m">
+    <h3 class="titre t2">Quatre brins, une tresse</h3>
+    <p class="texte">Chaque domaine garde son expert, comme chaque brin garde sa couleur. Une fois croisés, vous n’en voyez plus qu’un.</p>
+    <dl class="quatre haut-s">
+      <div><dt class="titre t3">Sites web</dt><dd class="texte">De la première maquette à la mise en ligne</dd></div>
+      <div><dt class="titre t3">Plans 3D</dt><dd class="texte">Un lieu ou un objet, vu avant d’exister</dd></div>
+      <div><dt class="titre t3">Automatisation et Power BI</dt><dd class="texte">Les tâches répétées confiées à la machine, les chiffres réunis</dd></div>
+      <div><dt class="titre t3">Visuels</dt><dd class="texte">Du logo à la publication</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="claire" id="correspondances">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Ce que l’identité dit de l’agence</h3>
+  <dl class="duo reponses haut-s">
+    <dt class="note petit"><b>Un expert par domaine</b></dt><dd class="texte">Chaque lettre du signe garde sa taille et son dessin.</dd>
+    <dt class="note petit"><b>Une seule équipe</b></dt><dd class="texte">Les trois lettres partagent une barre. Retirez-la, tout tombe.</dd>
+    <dt class="note petit"><b>À distance</b></dt><dd class="texte">Un fil relie les pages, du premier écran au dernier devis.</dd>
+    <dt class="note petit"><b>Une ambition immense</b></dt><dd class="texte">Beaucoup de vide et peu de gestes. Ce qui est sûr de soi parle bas.</dd>
+  </dl>
+</section>
+
+<!-- ==================== 2. LE SIGNE ==================== -->
+<section class="ouvre claire" id="signe">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Signe" data-vise="2 .5" data-sur="0-.2">Le signe</h2>
+  <div class="d">
+    <p class="chapo">Une barre, trois lettres. Vous voyez d’abord le signe cent, puis le L, puis le B.</p>
+  </div>
+  <div class="lecture haut-l">
+    <div><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo" style="fill:color-mix(in oklab,var(--ardoise) 26%,var(--givre))"/><g class="vif-l"><path d="M203 0H476V21C417.2 21 392 33.6 392 84V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><use href="#anse"/></g></svg><p class="petit"><b style="font-weight:500">Le signe cent.</b> Le C passe derrière la barre en haut, devant en bas.</p></div>
+    <div><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo" style="fill:color-mix(in oklab,var(--ardoise) 26%,var(--givre))"/><path class="vif-l" d="M203 0H476V21C417.2 21 392 33.6 392 84V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/></svg><p class="petit"><b style="font-weight:500">Le L.</b> La plus haute des trois lettres porte les deux autres.</p></div>
+    <div><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo" style="fill:color-mix(in oklab,var(--ardoise) 26%,var(--givre))"/><path class="vif-l" fill-rule="evenodd" d="M287 315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H287ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/></svg><p class="petit"><b style="font-weight:500">Le B.</b> Plus petit, il se lit en dernier.</p></div>
+  </div>
+</section>
+
+<section class="claire" id="versions">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Quatre versions</h3>
+    <p class="texte">Choisissez selon la place, jamais selon l’envie. Le nom s’écrit toujours en Ortica, capitales à deux tailles.</p>
+    <div class="versions haut-m">
+      <div><svg class="signe" style="--h:200px" viewBox="0 0 805 1008" role="img" aria-label="Le signe seul"><use href="#logo"/></svg><p class="petit">Le signe seul, quand le nom est déjà écrit à côté ou dans la page</p></div>
+      <div><div class="sig" style="--h:min(94px,calc(8*var(--u)))" role="img" aria-label="Signature sur une ligne"><svg viewBox="0 0 805 1008"><use href="#logo"/></svg><p class="titre" data-brut><span>Les</span> <span>cents</span> <span>billions</span></p></div><p class="petit">Sur une ligne, en tête de page. Le nom prend la hauteur du B et sa ligne de base</p></div>
+      <div><div class="sig pile" style="--h:min(168px,calc((100*var(--u) - 78px)/2.2))" role="img" aria-label="Signature sur trois lignes"><svg viewBox="0 0 805 1008"><use href="#logo"/></svg><p class="titre" data-brut><span>Les</span></p><p class="titre" data-brut><span>cents</span></p><p class="titre" data-brut><span>billions</span></p></div><p class="petit">Sur trois lignes, quand la place manque en largeur. Le nom prend la hauteur du C</p></div>
+      <div><svg class="signe menu" style="--h:32px" viewBox="0 0 882 1008" role="img" aria-label="Le petit signe, à 32 pixels"><use href="#petit"/></svg><p class="petit">Le petit signe, aux traits plus forts, pour un onglet ou une icône</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="claire" id="zone-libre">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">De l’air autour</h3>
+    <p class="texte">Le vide fait partie du signe. Gardez de chaque côté un tiers de sa hauteur&nbsp;: rien n’entre dans la zone bleue, ni mot, ni bord, ni image.</p>
+    <div class="libre haut-s" role="img" aria-label="Le signe au milieu de sa zone libre, large d’un tiers de sa hauteur"><svg class="signe" style="--h:240px" viewBox="0 0 805 1008"><use href="#logo"/></svg></div>
+    <p class="petit leg haut-xs">Deux exceptions, jusqu’à un neuvième de la hauteur&nbsp;: une icône d’application, et le fil qui part sous la barre.</p>
+  </div>
+</section>
+
+<section id="tailles">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">De l’enseigne à l’onglet</h3>
+    <p class="texte">À 48&nbsp;px et plus, prenez le signe. À 32&nbsp;px et moins, le petit signe prend le relais&nbsp;: ses blancs restent ouverts.</p>
+    <div class="tailles haut-m">
+      <div><svg class="signe" style="--h:160px" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">160 px</p></div>
+      <div><svg class="signe" style="--h:96px" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">96 px</p></div>
+      <div><svg class="signe" style="--h:48px" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">48 px</p></div>
+      <div><svg class="signe menu" style="--h:32px" viewBox="0 0 882 1008" aria-hidden="true"><use href="#petit"/></svg><p class="petit">32 px</p></div>
+      <div><svg class="signe menu" style="--h:24px" viewBox="0 0 882 1008" aria-hidden="true"><use href="#petit"/></svg><p class="petit">24 px</p></div>
+      <div><svg class="signe menu" style="--h:16px" viewBox="0 0 882 1008" aria-hidden="true"><use href="#petit"/></svg><p class="petit">16 px</p></div>
+    </div>
+    <table class="haut-m">
+      <thead><tr class="petit"><th scope="col">Plus petite taille</th><th scope="col">Écran</th><th scope="col">Papier</th></tr></thead>
+      <tbody>
+        <tr><td>Signe</td><td class="montant">48 px</td><td class="montant">20 mm</td></tr>
+        <tr><td>Nom sur une ligne, largeur</td><td class="montant">290 px</td><td class="montant">120 mm</td></tr>
+        <tr><td>Petit signe</td><td class="montant">16 px</td><td class="montant">6 mm</td></tr>
+      </tbody>
+    </table>
+    <p class="petit leg haut-xs">Hauteurs, sauf mention contraire. Les tailles sur papier sont calculées, aucun essai n’a été imprimé.</p>
+  </div>
+</section>
+
+<section id="fonds-signe" style="padding-bottom:0">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Un signe, une couleur</h3>
+  <p class="texte">Givre sur les bleus sombres, Nuit sur les bleus clairs. Brume et Ardoise servent aux présences discrètes&nbsp;: pied de page, liste de partenaires.</p></div>
+  <div class="fonds haut-m">
+    <div style="background:var(--nuit);color:var(--givre)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Givre sur Nuit</p></div>
+    <div style="background:var(--nuit-claire);color:var(--givre)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Givre sur Nuit claire</p></div>
+    <div style="background:var(--nuit);color:var(--brume)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Brume sur Nuit, discret</p></div>
+    <div style="background:var(--givre);color:var(--nuit)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Nuit sur Givre</p></div>
+    <div style="background:var(--voile);color:var(--nuit)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Nuit sur Voile</p></div>
+    <div style="background:var(--givre);color:var(--ardoise)"><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg><p class="petit">Ardoise sur Givre, discret</p></div>
+  </div>
+</section>
+
+<section id="interdits">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Ce qu’il ne supporte pas</h3>
+  <p class="texte">Le signe est fini. Il n’a besoin ni d’un décor, ni d’un contour, ni d’un effet. Le cercle est exclu aussi&nbsp;: il en ferait une pièce de monnaie.</p></div>
+  <ul class="jamais haut-m">
+    <li><div><svg viewBox="0 0 220 200" width="220" height="200" aria-hidden="true"><path d="M110 8C142 22 172 26 196 26V104C196 150 160 178 110 194C60 178 24 150 24 104V26C48 26 78 22 110 8Z" fill="none" stroke="currentColor" stroke-width="5"/><svg x="68" y="44" width="84" height="105" viewBox="0 0 805 1008" fill="currentColor"><use href="#logo"/></svg></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>Dans un écusson</p></li>
+    <li><div><svg class="signe" style="fill:var(--cuivre)" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>En cuivre</p></li>
+    <li><div><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/><use href="#anse" fill="#4F79CE"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>En deux couleurs</p></li>
+    <li><div><svg class="signe" viewBox="0 0 805 1008" aria-hidden="true"><defs><linearGradient id="g-non" x2="0" y2="1"><stop stop-color="#E6EBF5"/><stop offset=".5" stop-color="#8FA0BF"/><stop offset=".52" stop-color="#CBD5E7"/><stop offset="1" stop-color="#3F557F"/></linearGradient></defs><use href="#logo" x="34" y="38" fill="#0A1730"/><use href="#logo" fill="url(#g-non)"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>En dégradé, avec une ombre</p></li>
+    <li><div><svg class="signe" style="transform:scale(1.5,.74)" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>Étiré ou tassé</p></li>
+    <li><div><svg class="signe" style="transform:rotate(-14deg)" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>Penché</p></li>
+    <li><div><svg viewBox="0 0 220 200" width="220" height="200" aria-hidden="true"><text x="95" y="142" text-anchor="middle" fill="currentColor" style="font:400 118px var(--titres);letter-spacing:-30px">LCB</text></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>Recomposé avec une police</p></li>
+    <li><div id="trop-charge"><svg class="signe" style="position:relative" viewBox="0 0 805 1008" aria-hidden="true"><use href="#logo"/></svg></div><p class="petit"><svg viewBox="0 0 11 11" aria-hidden="true"><path d="M1 1L10 10M10 1L1 10"/></svg>Sur une image chargée</p></li>
+  </ul>
+</section>
+
+<!-- ==================== 3. LES LETTRES ==================== -->
+<section class="ouvre" id="lettres">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Lettres" data-vise="3 .15" data-sur="">Les lettres</h2>
+  <div class="d">
+    <p class="chapo">Ortica annonce, Apfel explique, Ronzino range les montants. Chacune garde son rôle.</p>
+    <div class="haut-l">
+      <h3 class="titre t2">Ortica Linear</h3>
+      <p class="texte">Pointes fines, courbes pleines&nbsp;: la famille du signe. Elle porte les titres, le nom et les grands chiffres. Toujours en capitales, jamais en gras.</p>
+      <p class="titre t3 casse haut-s" data-brut>ABCDEFGHIJKLM<wbr>NOPQRSTUVWXYZ<br>À Ç É È Ê Î Ô Œ Ù « » ’ € ¢<br>0123456789</p>
+    </div>
+    <div class="haut-l">
+      <h3 class="fonte" style="font-size:var(--t-2);line-height:1.4;letter-spacing:0">Apfel Grotezk</h3>
+      <p class="texte haut-xs">Ronde et ouverte, elle se tient en retrait&nbsp;: vous lisez la phrase avant de voir la lettre. En 400 pour le texte, en 500 pour les petites tailles.</p>
+      <p class="haut-s" style="letter-spacing:.06em;max-width:21em">abcdefghijklm<wbr>nopqrstuvwxyz<br>à ç é è ê î ô œ ù « » ’ € ¢</p>
+    </div>
+    <div class="haut-l">
+      <h3 class="montant" style="font-size:var(--t-2);line-height:1.4">Ronzino</h3>
+      <p class="texte haut-xs">Ses chiffres ont tous la même largeur, donc vos colonnes tombent droit. Elle prête aussi son italique au titre d’un document, comme <em>Suivi des ventes</em>.</p>
+      <table class="haut-s" style="max-width:380px">
+        <thead><tr class="petit"><th scope="col">Exemple</th><th scope="col">Montant</th></tr></thead>
+        <tbody><tr><td>Maquette</td><td class="montant">1 111,00 €</td></tr><tr><td>Mise en ligne</td><td class="montant">808,50 €</td></tr><tr><td style="font-weight:500">Total</td><td class="montant" style="font-weight:500">1 919,50 €</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="echelle">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Sept tailles, pas une de plus</h3>
+  <dl class="ech haut-m">
+    <dt class="petit">Chiffre<span>64 à 112 px</span></dt><dd class="chiffre">1,38</dd>
+    <dt class="petit">Titre 1<span>40 à 84 px</span></dt><dd class="titre t1">Un stock<br>à jour</dd>
+    <dt class="petit">Titre 2<span>28 à 44 px</span></dt><dd class="titre t2">Un plan avant les murs</dd>
+    <dt class="petit">Titre 3<span>22 à 26 px</span></dt><dd class="titre t3">Trois pages, un seul menu</dd>
+    <dt class="petit">Chapô<span>20 à 24 px</span></dt><dd class="chapo">Votre site affiche ce que votre réserve contient, et le tableau du matin dit la même chose.</dd>
+    <dt class="petit">Texte<span>18 px</span></dt><dd class="texte">Cinquante-deux signes par ligne au plus, un interligne de 1,7. L’œil retrouve le début de la ligne sans la chercher.</dd>
+    <dt class="petit">Petit texte<span>14 px</span></dt><dd class="petit">Une légende, une date, l’aide d’un champ</dd>
+  </dl>
+</section>
+
+<section id="composer">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Composer un titre</h3>
+  <dl class="duo reponses haut-s">
+    <dt class="note petit"><b>Deux tailles</b></dt><dd class="texte">L’initiale mesure 1,38&nbsp;fois le reste du mot. Elle est plus maigre, en 300 contre 400&nbsp;: à l’œil, le trait garde la même épaisseur.</dd>
+    <dt class="note petit"><b>Petits mots</b></dt><dd class="texte">«&nbsp;Un&nbsp;», «&nbsp;de&nbsp;», «&nbsp;à&nbsp;» et les élisions restent petits, sauf au début du titre.</dd>
+    <dt class="note petit"><b>De l’espace</b></dt><dd class="texte">Interlettrage de 0,08&nbsp;em, interligne de 1,5 pour laisser passer les accents. V, T, P, F, L et A se resserrent à la main.</dd>
+    <dt class="note petit"><b>À gauche</b></dt><dd class="texte">Un titre commence à droite du fil et s’aligne à gauche. Jamais centré, jamais en minuscules, jamais en gras.</dd>
+  </dl>
+</section>
+
+<section class="claire" id="francais">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Les règles du français</h3>
+  <dl class="duo reponses haut-s">
+    <dt class="note petit"><b>Accents</b></dt><dd class="texte">Les capitales les gardent&nbsp;: À, Ç, É, Œ.</dd>
+    <dt class="note petit"><b>Ponctuation</b></dt><dd class="texte">Une espace insécable avant «&nbsp;:&nbsp;;&nbsp;?&nbsp;!&nbsp;» et l’euro, comme à l’intérieur des guillemets.</dd>
+    <dt class="note petit"><b>Nombres</b></dt><dd class="texte">Une espace pour les milliers, une virgule pour les décimales&nbsp;: 1&nbsp;234,50&nbsp;€.</dd>
+    <dt class="note petit"><b>Le nom</b></dt><dd class="texte">Dans une phrase, il s’écrit «&nbsp;Les cents billions&nbsp;», sans gras ni capitales. En signature, il passe en Ortica.</dd>
+    <dt class="note petit"><b>Word et Power BI</b></dt><dd class="texte">Sans ces polices, Palatino Linotype remplace Ortica, et Segoe UI remplace les deux autres. À un client, envoyez un PDF.</dd>
+  </dl>
+  <p class="petit leg d haut-m">Les trois polices viennent de la fonderie Collletttivo, sous <a href="https://openfontlicense.org/ofl-faq/">licence SIL Open Font</a>&nbsp;: usage commercial et logo permis, revente de la police seule interdite.</p>
+</section>
+
+<!-- ==================== 4. LES COULEURS ==================== -->
+<section class="ouvre" id="couleurs">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Couleurs" data-vise="2 .5" data-sur="0-.2">Les couleurs</h2>
+  <div class="d">
+    <p class="chapo">Six bleus d’une même teinte tiennent la page. Un cuivre y passe une seule fois, en fil.</p>
+    <p class="texte">Suivez le fil dans la palette&nbsp;: il passe sur les bleus où il se lit, et sous ceux où il se perdrait. Touchez un code pour le copier.</p>
+  </div>
+</section>
+
+<div class="bandes" id="palette">
+  <div class="bande" style="--f:var(--nuit);--e:var(--givre);--c:var(--cuivre)">
+    <div class="fil"></div>
+    <div class="teinte" style="--n:260px"><div><h3 class="titre t2">Nuit</h3><p class="petit">Le fond de tout ce qui ouvre. Elle couvre presque tout l’écran</p></div>
+      <button class="code montant" type="button" data-code="#0A1730"><b>#0A1730</b><span>10, 23, 48</span></button></div>
+    <div class="teinte" style="--n:200px"><svg class="ventre" viewBox="0 0 15 180" preserveAspectRatio="none" aria-hidden="true"><path d="M7 0C7 46 0 54 0 90S7 134 7 180H8C8 134 15 126 15 90S8 46 8 0Z"/></svg><div><h3 class="titre t2">Cuivre</h3><p class="petit">Le fil, sur les bleus sombres. Grossi ici, et ici seulement, pour montrer sa couleur</p></div>
+      <button class="code montant" type="button" data-code="#D48257"><b>#D48257</b><span>212, 130, 87</span></button></div>
+  </div>
+  <div class="bande" style="--f:var(--nuit-claire);--e:var(--givre);--c:var(--cuivre)">
+    <div class="fil" style="bottom:9px"></div>
+    <div class="teinte"><div><h3 class="titre t2">Nuit claire</h3><p class="petit">Un panneau, un champ, la table où se posent les papiers</p></div>
+      <button class="code montant" type="button" data-code="#192C54"><b>#192C54</b><span>25, 44, 84</span></button></div>
+  </div>
+  <div class="bande" style="--f:var(--ardoise);--e:var(--givre)">
+    <div class="teinte"><div><h3 class="titre t2">Ardoise</h3><p class="petit">Le texte secondaire sur fond clair</p></div>
+      <button class="code montant" type="button" data-code="#3F557F"><b>#3F557F</b><span>63, 85, 127</span></button></div>
+  </div>
+  <div class="bande" style="--f:var(--brume);--e:var(--nuit)">
+    <div class="teinte"><div><h3 class="titre t2">Brume</h3><p class="petit">Le texte secondaire sur fond sombre, et le trait des champs</p></div>
+      <button class="code montant" type="button" data-code="#8FA0BF"><b>#8FA0BF</b><span>143, 160, 191</span></button></div>
+  </div>
+  <div class="bande" style="--f:var(--voile);--e:var(--nuit);--c:var(--cuivre-fonce)">
+    <div class="fil" style="top:9px"></div>
+    <div class="teinte"><div><h3 class="titre t2">Voile</h3><p class="petit">Un encadré sur fond clair, le quadrillage d’un graphique</p></div>
+      <button class="code montant" type="button" data-code="#CBD5E7"><b>#CBD5E7</b><span>203, 213, 231</span></button></div>
+  </div>
+  <div class="bande" style="--f:var(--givre);--e:var(--nuit);--c:var(--cuivre-fonce)">
+    <div class="fil"></div>
+    <div class="teinte" style="--n:240px"><div><h3 class="titre t2">Givre</h3><p class="petit">Les mots sur la nuit, et le fond de tout ce qui se lit longtemps</p></div>
+      <button class="code montant" type="button" data-code="#E6EBF5"><b>#E6EBF5</b><span>230, 235, 245</span></button></div>
+    <div class="teinte" style="--n:200px"><svg class="ventre" viewBox="0 0 15 180" preserveAspectRatio="none" aria-hidden="true"><path d="M7 0C7 46 0 54 0 90S7 134 7 180H8C8 134 15 126 15 90S8 46 8 0Z"/></svg><div><h3 class="titre t2">Cuivre foncé</h3><p class="petit">Le même fil, sur les bleus clairs</p></div>
+      <button class="code montant" type="button" data-code="#8D481F"><b>#8D481F</b><span>141, 72, 31</span></button></div>
+  </div>
+</div>
+<p class="lu" role="status" id="copie"></p>
+
+<section class="claire" id="contrastes">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Ce qui se lit</h3>
+  <p class="texte">Un texte demande un contraste de 4,5 au moins. Ces paires le dépassent toutes.</p></div>
+  <ul class="paires haut-s" id="lit"></ul>
+  <div class="d haut-l"><h3 class="titre t2">Ce qui se perd</h3>
+  <p class="texte">Le contraste mesuré, puis le résultat. Aucune de ces paires ne porte un texte.</p></div>
+  <ul class="paires haut-s" id="perd"></ul>
+</section>
+
+<section class="claire" id="series">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Six couleurs pour compter</h3>
+    <p class="texte">Dans un graphique, cinq bleus comparent et le cuivre désigne la seule courbe à suivre. Écrivez le nom de chaque série au bout de sa ligne&nbsp;: en noir et blanc, deux couleurs se confondent.</p>
+    <table class="haut-s">
+      <thead><tr class="petit"><th scope="col">Série</th><th scope="col">Sur Givre</th><th scope="col">Sur Nuit</th></tr></thead>
+      <tbody id="serie"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="claire" id="impression">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Sur le papier</h3>
+    <p class="texte">Imprimez Nuit avec une encre préparée, choisie sur un nuancier réel. En quadrichromie, elle risque de virer au bleu terne.</p>
+    <p class="texte">Le fil se fait en dorure à chaud cuivre, satinée, à partir de 0,25&nbsp;mm. Sans dorure, prenez une seconde encre, jamais une trame.</p>
+    <p class="texte">Givre ne s’imprime pas&nbsp;: choisissez un papier blanc froid, mat, sans grain marqué. Ni crème, ni brillant.</p>
+    <table class="haut-s">
+      <thead><tr class="petit"><th scope="col">Point de départ</th><th scope="col">C</th><th scope="col">M</th><th scope="col">J</th><th scope="col">N</th></tr></thead>
+      <tbody class="montants">
+        <tr><td>Nuit</td><td class="montant">79</td><td class="montant">52</td><td class="montant">0</td><td class="montant">81</td></tr>
+        <tr><td>Nuit claire</td><td class="montant">70</td><td class="montant">48</td><td class="montant">0</td><td class="montant">67</td></tr>
+        <tr><td>Ardoise</td><td class="montant">50</td><td class="montant">33</td><td class="montant">0</td><td class="montant">50</td></tr>
+        <tr><td>Brume</td><td class="montant">25</td><td class="montant">16</td><td class="montant">0</td><td class="montant">25</td></tr>
+        <tr><td>Cuivre</td><td class="montant">0</td><td class="montant">39</td><td class="montant">59</td><td class="montant">17</td></tr>
+        <tr><td>Cuivre foncé</td><td class="montant">0</td><td class="montant">49</td><td class="montant">78</td><td class="montant">45</td></tr>
+      </tbody>
+    </table>
+    <p class="petit leg haut-xs">Valeurs théoriques, calculées sans profil d’imprimeur. Demandez une épreuve avant tout tirage.</p>
+    <p class="texte haut-m">Une seule encre suffit aussi&nbsp;: tout en Nuit sur blanc, ou tout en blanc sur sombre. Le fil reste, sans son cuivre.</p>
+  </div>
+</section>
+
+<!-- ==================== 5. LA MATIÈRE ==================== -->
+<section class="ouvre" id="matiere">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Matière" data-vise="2 .15" data-sur="">La matière</h2>
+  <div class="d">
+    <p class="chapo">Des fils et des tissages, la nuit, éclairés par la gauche. Rien de raide, rien de métallique.</p>
+  </div>
+</section>
+
+<section id="images" style="padding-top:0">
+  <div class="fil"></div>
+  <div class="sup nuit f-nappe" style="--w:calc(100*var(--u));--d:1280" role="img" aria-label="Une nappe de fils de soie tendus qui ondule. La lumière vient de la gauche. Le fil de cuivre passe dessus." data-pont>
+    <div class="image-nappe" data-image="nappe"></div><i class="brin"></i>
+  </div>
+  <div class="d haut-l">
+    <h3 class="titre t2">Trois images, une lumière</h3>
+    <p class="texte">La nappe ouvre un écran. La tresse explique l’équipe. La toile, vue de très près, remplit un détail.</p>
+  </div>
+  <div class="toile-pose haut-m">
+    <div class="sup nuit sous" style="--w:calc(58*var(--u));--d:760" role="img" aria-label="Une toile vue de très près : quatre écheveaux verticaux et trois horizontaux passent tour à tour dessous et dessus."><div data-image="toile"></div></div>
+  </div>
+  <dl class="duo reponses haut-m">
+    <dt class="note petit"><b>Une lumière</b></dt><dd class="texte">Elle vient de la gauche. La droite s’éteint peu à peu.</dd>
+    <dt class="note petit"><b>Deux tons</b></dt><dd class="texte">Nuit pour l’ombre, Givre pour l’éclat. Aucune autre couleur dans l’image.</dd>
+    <dt class="note petit"><b>Du souple</b></dt><dd class="texte">Les fibres se courbent toujours. Droites et brillantes, elles deviendraient des tiges de métal.</dd>
+    <dt class="note petit"><b>Une vraie photo</b></dt><dd class="texte">Soie, tissage ou fibre optique, prise de près et passée en deux tons. Aucune image fabriquée par une IA, aucun portrait d’emprunt.</dd>
+  </dl>
+  <p class="petit leg d haut-s">Ces trois images sont dessinées trait par trait par le code de la page. Ce ne sont pas des photos.</p>
+</section>
+
+<section class="claire" id="formes">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Quatre formes suffisent</h3>
+    <div class="formes haut-m">
+      <div><svg viewBox="0 0 240 120" width="240" aria-hidden="true"><path d="M.5 0C.5 84 239.5 36 239.5 120"/></svg><p class="texte">La longue courbe. Elle part droit, traverse sans se presser et repart droit.</p></div>
+      <div><svg viewBox="0 0 240 120" width="240" aria-hidden="true"><path d="M0 60.5H98M142 60.5H240"/><path d="M111 0H129V120H111Z" fill="currentColor" stroke="none"/></svg><p class="texte">Le croisement. Un vide net de chaque côté, jamais d’ombre.</p></div>
+      <div><svg viewBox="0 0 240 120" width="240" aria-hidden="true"><rect width="200" height="120" rx="2" fill="var(--voile)" stroke="none"/></svg><p class="texte">Le panneau. Un aplat, un rayon de 2&nbsp;px, aucun contour.</p></div>
+      <div><svg viewBox="0 0 240 120" width="240" aria-hidden="true"><path d="M.5 0V120"/></svg><p class="texte">Le fil. Un pixel, à 38&nbsp;% de la largeur. Au téléphone, il suit la marge.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="champs">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Un bouton, un champ, un choix</h3>
+    <p class="texte">Le bouton est un texte souligné par le fil. Au survol, le fil passe dessus. Essayez le formulaire&nbsp;: rien n’est envoyé.</p>
+    <form id="essai" novalidate>
+      <fieldset class="champ"><legend class="petit">Votre sujet</legend>
+        <label class="choix"><input type="radio" name="sujet" value="site" checked>Un site web<svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M1.5 8.5L6 13L14.5 3"/></svg></label>
+        <label class="choix"><input type="radio" name="sujet" value="plan">Un plan 3D<svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M1.5 8.5L6 13L14.5 3"/></svg></label>
+        <label class="choix"><input type="radio" name="sujet" value="auto">Une tâche à automatiser, un rapport<svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M1.5 8.5L6 13L14.5 3"/></svg></label>
+        <label class="choix"><input type="radio" name="sujet" value="visuel">Un visuel<svg viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M1.5 8.5L6 13L14.5 3"/></svg></label>
+      </fieldset>
+      <div class="champ"><label class="petit" for="besoin">Ce qui vous ralentit</label><textarea id="besoin" rows="2" placeholder="Je recopie mon stock chaque soir" aria-describedby="manque"></textarea>
+        <p class="erreur petit" id="manque" role="alert" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2L16.5 15.5H1.5ZM9 7V11M9 12.8V13.6"/></svg><span>Il manque une phrase pour vous répondre.</span></p></div>
+      <button class="lien" type="submit" id="envoyer">Envoyer votre demande</button>
+      <p class="lu" role="status" id="recu"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ==================== 6. LE GESTE ==================== -->
+<section class="ouvre" id="geste">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Geste" data-vise="1 .62" data-sur=".34-.62">Le geste</h2>
+  <div class="d">
+    <p class="chapo">Un brin passe dessous, puis dessus. Rien n’apparaît en fondu, rien ne se presse.</p>
+    <p class="texte">Une seule courbe pour tout&nbsp;: un départ lent, un milieu qui file, une arrivée qui se pose. Un geste complet dure 1&nbsp;400&nbsp;ms. Deux brins se suivent à 140&nbsp;ms. Un survol prend 360&nbsp;ms, et rien ne va plus vite.</p>
+    <p class="texte">Quand vous descendez une page, le fil vous suit avec une seconde de retard.</p>
+  </div>
+</section>
+
+<section class="scene" id="geste-entree">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">L’entrée</h3>
+  <p class="texte vif">La barre descend, le C fait le tour, le B se referme. Une fois par visite, à l’ouverture d’un site ou d’un film.</p>
+  <p class="texte calme">Votre appareil demande peu de mouvement&nbsp;: le signe est déjà en place.</p></div>
+  <div class="charge haut-l" style="--h:220px">
+    <svg id="signe-entree" class="signe axe entree" viewBox="0 0 805 1008" role="img" aria-label="Le signe">
+      <mask class="brins-m" id="e-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="l" href="#axe-l" stroke-width="400"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+      <mask class="brins-m" id="e-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+      <mask class="brins-m" id="e-b" maskUnits="userSpaceOnUse" x="370" y="300" width="250" height="400"><use class="b" href="#axe-b" stroke-width="112"/><use class="t" href="#axe-t" stroke-width="60"/></mask>
+      <g class="brins"><g mask="url(#e-l)"><use href="#lettre-l"/></g><g mask="url(#e-b)"><use href="#panses"/></g><g mask="url(#e-c)"><use href="#anse"/></g></g>
+      <use class="exact" href="#logo"/>
+    </svg>
+  </div>
+  <div class="d vif"><button class="lien" id="rejouer" type="button">Rejouer l’entrée</button></div>
+</section>
+
+<section class="passage" id="transition" data-ecran="nuit">
+  <div class="ecran nuit" id="ecran-nuit">
+    <div class="fil"></div>
+    <div class="d">
+      <h3 class="titre t2">Le changement d’écran</h3>
+      <p class="texte vif">Deux brins géants se croisent sur l’ancien écran, puis le nouveau le recouvre. Pour un grand passage, jamais pour chaque lien.</p>
+      <p class="texte calme">Votre appareil demande peu de mouvement&nbsp;: le nouvel écran s’affiche aussitôt.</p>
+      <button class="lien" id="vers-givre" type="button">Passer à la page claire</button>
+    </div>
+  </div>
+  <svg class="tresse" viewBox="0 0 805 1008" aria-hidden="true">
+    <mask class="brins-m" id="t-f" maskUnits="userSpaceOnUse" x="270" y="-500" width="140" height="2000"><path class="l" pathLength="1" d="M339.5 -300V1300" stroke-width="140"/></mask>
+    <mask class="brins-m" id="t-l" maskUnits="userSpaceOnUse" x="270" y="-500" width="140" height="2000"><path class="l" pathLength="1" d="M339.5 -300V1300" stroke-width="140"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+    <mask class="brins-m" id="t-c" maskUnits="userSpaceOnUse" x="-10" y="100" width="830" height="800"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+    <g mask="url(#t-f)"><path class="cache" d="M332 700H347V910H332Z"/></g>
+    <g mask="url(#t-l)"><path d="M287 -500H392V1500H287Z"/></g>
+    <g mask="url(#t-c)"><use href="#anse"/></g>
+  </svg>
+  <div class="ecran claire" id="ecran-givre" inert>
+    <div class="fil"></div>
+    <div class="d">
+      <p class="titre t2">La même place</p>
+      <p class="texte">Le fil et les mots n’ont pas bougé. Vous savez où reprendre votre lecture.</p>
+      <button class="lien" id="vers-nuit" type="button">Revenir à la page sombre</button>
+    </div>
+  </div>
+</section>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="dos" clipPathUnits="objectBoundingBox"><path d="M.15-.02C.05 .16 0 .32 0 .5S.05 .84 .15 1.02H2V-.02Z"/></clipPath></svg>
+
+<section class="claire scene" id="attente">
+  <svg id="defs-attente" class="attend" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <mask class="brins-m" id="a-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="pa" href="#axe-c" stroke-width="190"/><use class="re" href="#axe-c" stroke-width="190"/></mask>
+    <mask class="brins-m" id="a-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><rect x="-10" y="-10" width="830" height="1030" fill="#fff"/><g clip-path="url(#coupe)"><use class="v pa" href="#axe-c"/><use class="v re" href="#axe-c"/></g></mask>
+    <g id="attente-grand"><g mask="url(#a-l)"><use href="#lettre-l"/></g><use href="#panses"/><g mask="url(#a-c)"><use href="#anse"/></g></g>
+    <path id="axe-cp" pathLength="1" d="M838 366L773 279C716 202 541 157.5 417 157.5C216 157.5 63 304.5 63 491C63 686 232 840 453 840C642 840 776 734 806 630L823 571"/>
+    <mask class="brins-m" id="p-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="910" height="1030"><use class="pa" href="#axe-cp" stroke-width="240"/><use class="re" href="#axe-cp" stroke-width="240"/></mask>
+    <clipPath id="coupe-p"><path d="M232 664L252 683.35C276.27 706.8 304.97 725.83 336.81 739.45C350.19 745.17 363.96 749.86 378 753.56L398 758.8V914.4L378 912.17C364.62 910.65 351.28 908.67 338.04 906.21C308.8 900.79 279.97 893.05 252 882.97L232 875.8Z"/></clipPath>
+    <mask class="brins-m" id="p-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="910" height="1030"><rect x="-10" y="-10" width="910" height="1030" fill="#fff"/><g clip-path="url(#coupe-p)"><use class="v pa" href="#axe-cp" style="stroke-width:300"/><use class="v re" href="#axe-cp" style="stroke-width:300"/></g></mask>
+    <g id="attente-petit" fill-rule="evenodd"><g mask="url(#p-l)"><path d="M189 0H441V63C401.94 63 378 65.56 378 79V945H732C789 945 812 920 818 880H882L874 1008H189V945C228.06 945 252 942.44 252 929V79C252 65.56 228.06 63 189 63Z"/></g><path d="M366 252H478C571 252 628 298.83 628 375.25C628 413.2 613.94 443.86 588.39 465.1C632.86 485.49 658 521.8 658 569.75C658 646.16 594.16 693 490 693H366ZM470 304H378V446.5H470C520.84 446.5 552 419.43 552 375.25C552 331.07 520.84 304 470 304ZM482 498.5H378V641H482C541.52 641 578 613.92 578 569.75C578 525.58 541.52 498.5 482 498.5Z"/><g mask="url(#p-c)"><path d="M208 277.36C156.76 331.05 126 405.13 126 488C126 667.2 269.62 808 460 808C618.08 808 732 711.88 764 630H848C820 755.84 667.1 872 446 872C194.01 872 0 705.68 0 494C0 355.02 82.31 236.12 208 173.43Z"/><path d="M806 186L814 372H740C710.29 263.08 557.04 190.43 422 189.02V126.01C534.81 126.57 723.48 142.78 806 186Z"/></g></g>
+  </defs></svg>
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">L’attente</h3>
+    <p class="texte vif">Le C glisse autour de la barre, dessous puis dessus, en 1&nbsp;960&nbsp;ms. La barre et le B restent immobiles&nbsp;: le signe se reconnaît toujours.</p>
+    <p class="texte calme">Votre appareil demande peu de mouvement&nbsp;: le signe reste immobile, avec les mots «&nbsp;Un instant&nbsp;».</p>
+    <div class="tailles att haut-m" style="column-gap:72px">
+      <div><svg class="signe" style="--h:168px" viewBox="0 0 805 1008" role="img" aria-label="Signe d’attente"><use href="#attente-grand"/></svg><p class="petit calme" style="color:var(--encre)">Un instant</p><p class="petit">168 px</p></div>
+      <div><svg class="signe" style="--h:56px" viewBox="0 0 805 1008" aria-hidden="true"><use href="#attente-grand"/></svg><p class="petit">56 px</p></div>
+      <div><svg class="signe menu" style="--h:24px" viewBox="0 0 882 1008" aria-hidden="true"><use href="#attente-petit"/></svg><p class="petit">24 px</p></div>
+    </div>
+    <button class="lien vif" id="suspendre" type="button">Suspendre l’attente</button>
+  </div>
+</section>
+
+<section class="scene" id="chargement">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Le chargement</h3>
+    <p class="texte">Chaque lettre apporte son mot. Quand le B se referme, la page est prête. À garder pour une attente mesurable.</p>
+  </div>
+  <div class="charge haut-l" id="barre" style="--h:220px" role="progressbar" aria-label="Chargement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+    <svg class="signe axe" viewBox="0 0 805 1008" aria-hidden="true">
+      <mask class="brins-m" id="g-l" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="l" href="#axe-l" stroke-width="400"/><g clip-path="url(#coupe)"><use class="v" href="#axe-c"/></g></mask>
+      <mask class="brins-m" id="g-c" maskUnits="userSpaceOnUse" x="-10" y="-10" width="830" height="1030"><use class="c" href="#axe-c" stroke-width="190"/></mask>
+      <mask class="brins-m" id="g-b" maskUnits="userSpaceOnUse" x="370" y="300" width="250" height="400"><use class="b" href="#axe-b" stroke-width="112"/><use class="t" href="#axe-t" stroke-width="60"/></mask>
+      <use class="fantome" href="#logo"/>
+      <g mask="url(#g-l)"><use href="#lettre-l"/></g><g mask="url(#g-b)"><use href="#panses"/></g><g mask="url(#g-c)"><use href="#anse"/></g>
+    </svg>
+    <p class="titre la" data-brut><i><span>Les</span></i></p><p class="titre la" data-brut><i><span>cents</span></i></p><p class="titre la" data-brut><i><span>billions</span></i></p>
+  </div>
+  <div class="d haut-m">
+    <p class="chiffre" id="chiffre">100&nbsp;%</p>
+    <button class="lien" id="relancer" type="button">Relancer le chargement</button>
+  </div>
+</section>
+
+<!-- ==================== 7. LA VOIX ==================== -->
+<section class="ouvre claire" id="voix">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Voix" data-vise="1 .5" data-sur="0-.2">La voix</h2>
+  <div class="d">
+    <p class="chapo">Chaque texte parle au client de lui, au «&nbsp;vous&nbsp;», en phrases longues et posées.</p>
+    <p class="texte">Le mot du client passe avant le mot du métier. Aucun superlatif, aucun point d’exclamation, aucune promesse que personne ne peut vérifier.</p>
+  </div>
+</section>
+
+<section class="claire" id="dire" style="padding-top:0">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Ce qui s’évite, ce qui se dit</h3>
+  <dl class="duo dire haut-s">
+    <dt class="note petit"><b>Ouvrir une page</b>Évitez «&nbsp;Boostez votre activité grâce à nos solutions innovantes&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez un site, des tableaux et des plans. Il leur manque un lien.&nbsp;»</dd>
+    <dt class="note petit"><b>Remettre un devis</b>Évitez «&nbsp;Veuillez trouver ci&#8288;-&#8288;joint notre meilleure offre.&nbsp;»</dt><dd class="chapo">«&nbsp;Vous trouverez ici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.&nbsp;»</dd>
+    <dt class="note petit"><b>Annoncer un retard</b>Évitez «&nbsp;Suite à un aléa indépendant de notre volonté…&nbsp;»</dt><dd class="chapo">«&nbsp;Votre rapport arrivera jeudi, et non mardi. Un fichier de stock était incomplet, il est maintenant corrigé.&nbsp;»</dd>
+    <dt class="note petit"><b>Dire non</b>Évitez «&nbsp;Cela sort de notre périmètre.&nbsp;»</dt><dd class="chapo">«&nbsp;Aucun expert de l’équipe ne fait ce métier. Vous serez mieux servi par un spécialiste du réseau.&nbsp;»</dd>
+    <dt class="note petit"><b>Signaler une erreur</b>Évitez «&nbsp;Champ invalide.&nbsp;»</dt><dd class="chapo">«&nbsp;Il manque une phrase pour vous répondre.&nbsp;»</dd>
+    <dt class="note petit"><b>Finir un projet</b>Évitez «&nbsp;N’hésitez pas à revenir vers nous&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez les accès, le mode d’emploi, et le nom de la personne à appeler.&nbsp;»</dd>
+  </dl>
+</section>
+
+<!-- ==================== 8. LES SUPPORTS ==================== -->
+<section class="ouvre claire" id="supports">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Supports" data-vise="3 .55" data-sur="0-.2">Les supports</h2>
+  <div class="d">
+    <p class="chapo">Chaque support se pose sur le fil. Il le traverse au même endroit, à 38&nbsp;% de sa largeur.</p>
+    <p class="texte">Le fil passe sur certains et sous d’autres. Tous les noms, prix et chiffres qui suivent sont des exemples.</p>
+  </div>
+</section>
+
+<section class="claire" id="formats" style="padding-top:0">
+  <div class="fil"></div>
+  <figure class="cote">
+    <div class="sup nuit" style="--w:calc(36*var(--u));--d:1080;aspect-ratio:9/16" data-pont role="img" aria-label="Publication verticale 9:16. En haut, quatre écheveaux se rejoignent. En bas : Quatre métiers, une équipe. Vous écrivez une fois, le bon expert répond.">
+      <div class="fond" data-image="recit"></div><i class="brin" style="top:55.2%"></i>
+      <p class="o titre" style="--x:474;--y:1130;--s:62">Quatre<br>métiers,<br>une équipe</p>
+      <p class="o ap" style="--x:474;--y:1448;--s:37;--l:530">Vous écrivez une fois, le bon expert répond.</p>
+      <svg class="o signe" style="--x:474;--y:1640;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <div>
+      <div class="sup nuit rien" style="--w:100%;--d:1080;aspect-ratio:1" role="img" aria-label="Publication carrée 1:1. Le croisement du signe, agrandi ton sur ton, et le titre : Vos outils se tiennent.">
+        <svg class="fond" style="height:100%" viewBox="96 396 560 560" preserveAspectRatio="xMidYMid slice"><use href="#croisement" fill="#192C54"/></svg>
+        <p class="o titre" style="--x:84;--y:84;--s:74">Vos outils<br>se tiennent</p>
+      </div>
+      <figcaption class="petit leg haut-s"><b style="font-weight:500;color:var(--encre)">Vertical 9:16, carré 1:1.</b> Le vertical porte l’image et le fil. Le carré agrandit le croisement, seule coupe permise dans le signe&nbsp;: la barre et le C, sans le B, ton sur ton. Un fil, ou rien.</figcaption>
+    </div>
+  </figure>
+</section>
+
+<section id="formats-2">
+  <div class="fil"></div>
+  <figure class="cote">
+    <div class="sup claire" style="--w:calc(46*var(--u));--d:1080;aspect-ratio:4/5" data-pont role="img" aria-label="Publication 4:5. Le nombre 1 248 est écrit quatre fois, de plus en plus net. Titre : Quatre fois le même chiffre. Écrivez-le une fois, vos fichiers le liront.">
+      <i class="brin"></i>
+      <p class="o chiffre" style="--x:470;--y:84;--s:196;color:var(--voile)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:470;--y:272;--s:196;color:var(--brume)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:470;--y:460;--s:196;color:var(--ardoise)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:470;--y:648;--s:196">1&nbsp;248</p>
+      <p class="o titre" style="--x:470;--y:898;--s:48">Quatre fois<br>le même chiffre</p>
+      <p class="o ap" style="--x:470;--y:1080;--s:36;--l:540">Écrivez-le une fois. Vos fichiers le liront.</p>
+      <svg class="o signe" style="--x:112;--y:1120;--h:calc(140*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <figcaption class="petit leg"><b style="font-weight:500;color:var(--encre)">Portrait 4:5.</b> Sans image, un seul nombre suffit. Il s’assombrit à chaque recopie&nbsp;: le propos se comprend avant d’être lu.</figcaption>
+  </figure>
+  <figure class="haut-l">
+    <div class="sup claire" style="--w:calc(76*var(--u));--d:1920;aspect-ratio:16/9" data-pont role="img" aria-label="Couverture 16:9. À gauche, une nappe de fils. À droite du fil : Un tableau qui se lit seul. Vos ventes, votre stock et vos délais sur la même page.">
+      <svg class="fond" style="width:33.4%;height:100%;background:var(--nuit)" viewBox="0 0 640 1080" preserveAspectRatio="xMidYMid slice"><use href="#g-nappe" transform="scale(2)"/></svg><i class="brin"></i>
+      <p class="o titre" style="--x:826;--y:286;--s:92">Un tableau<br>qui se lit seul</p>
+      <p class="o ap" style="--x:826;--y:600;--s:42;--l:760">Vos ventes, votre stock et vos délais sur la même page.</p>
+      <svg class="o signe" style="--x:826;--y:800;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <figcaption class="petit leg d haut-s"><b style="font-weight:500;color:var(--encre)">Paysage 16:9.</b> Pour une couverture de profil ou l’ouverture d’une vidéo. L’image reste à gauche du fil, les mots à droite.</figcaption>
+  </figure>
+</section>
+
+<section class="claire" id="site">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Le site</h3>
+  <p class="texte">Le premier écran tient en quatre choses&nbsp;: le signe, un titre de cinq mots au plus, une phrase, un lien. Le reste attend dessous.</p></div>
+  <figure class="haut-m">
+    <p class="petit leg d indice" style="margin-bottom:20px">Faites glisser la page pour la voir en entier</p>
+    <div class="glisse file" role="region" aria-label="Page d’accueil d’exemple">
+    <div class="sup nuit" style="--w:calc(80*var(--u));--d:1280;--mini:700px;aspect-ratio:1280/2230" role="img" aria-label="Page d’accueil complète sur ordinateur. Titre : Vos outils, enfin reliés. Puis l’image de la tresse, les quatre métiers, la marche à suivre et la demande.">
+      <!-- 1. premier écran -->
+      <svg class="o signe" style="--x:451;--y:52;--h:calc(104*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+      <p class="o me dr second" style="--x:154;--y:64;--s:16;word-spacing:1.6em">Métiers Méthode Écrire</p>
+      <p class="o titre" style="--x:550;--y:262;--s:62">Vos outils,<br>enfin reliés</p>
+      <p class="o ap" style="--x:550;--y:474;--s:24;--l:470">Vous décrivez ce qui coince. Un expert du domaine prend la suite.</p>
+      <p class="o" style="--x:550;--y:588;--s:18">Décrire votre problème</p>
+      <svg class="trame" viewBox="0 0 1280 2230"><path d="M486.5 168V588C486.5 612 508 625.5 546 625.5H742C784 625.5 788 656 748 668C654 694 486.5 702 486.5 794V820"/><path d="M486.5 1240V1648"/><path d="M486.5 1648V2230" style="stroke:var(--cuivre-fonce)"/></svg>
+      <!-- 2. l'image -->
+      <svg id="image-site" style="position:absolute;left:0;top:30.94%;width:100%" viewBox="0 0 1280 680"><use href="#g-tresse"/><svg id="fil-site" y="130" width="1280" height="420" viewBox="0 130 1280 420"></svg></svg>
+      <!-- 3. les métiers -->
+      <p class="o titre" style="--x:550;--y:1300;--s:26">Sites web</p><p class="o" style="--x:860;--y:1308;--s:17">De la maquette à la mise en ligne</p>
+      <p class="o titre" style="--x:550;--y:1370;--s:26">Plans 3D</p><p class="o" style="--x:860;--y:1378;--s:17">Le lieu, avant les travaux</p>
+      <p class="o titre" style="--x:550;--y:1440;--s:26">Automatisation</p><p class="o" style="--x:860;--y:1448;--s:17">Les tâches répétées, les rapports</p>
+      <p class="o titre" style="--x:550;--y:1510;--s:26">Visuels</p><p class="o" style="--x:860;--y:1518;--s:17">Du logo à la publication</p>
+      <!-- 4. la méthode, sur Givre -->
+      <div class="claire" style="position:absolute;left:0;right:0;top:calc(1648*var(--p));bottom:0;background:var(--fond);color:var(--encre)">
+        <p class="o titre" style="--x:550;--y:88;--s:36">Vous écrivez une fois</p>
+        <p class="o me dr second" style="--x:846;--y:186;--s:14">Vous décrivez</p><p class="o" style="--x:550;--y:180;--s:18;--l:500">Une phrase suffit pour commencer.</p>
+        <p class="o me dr second" style="--x:846;--y:242;--s:14">Un expert répond</p><p class="o" style="--x:550;--y:236;--s:18;--l:500">Il vous dit ce qui est possible, et ce qui ne l’est pas.</p>
+        <p class="o me dr second" style="--x:846;--y:298;--s:14">L’équipe relit</p><p class="o" style="--x:550;--y:292;--s:18;--l:500">Le site, le plan et le tableau disent la même chose.</p>
+        <svg class="o signe" style="--x:550;--y:420;--h:calc(64*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+        <p class="o me second" style="--x:640;--y:446;--s:14">bonjour@exemple.fr</p>
+      </div>
+    </div></div>
+    <figcaption class="petit leg d haut-s"><b style="font-weight:500;color:var(--encre)">Accueil, 1&nbsp;280&nbsp;px de large.</b> Le fil souligne le lien, traverse l’image, puis fonce en arrivant sur la partie claire.</figcaption>
+  </figure>
+  <figure class="cote tel-pose haut-l">
+    <div class="sup nuit tel" style="--w:calc(24.4*var(--u));--d:390;aspect-ratio:390/844" role="img" aria-label="Le même accueil sur téléphone. Le fil passe à gauche des mots.">
+      <svg class="o signe" style="--x:26;--y:44;--h:calc(108*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+      <p class="o titre" style="--x:52;--y:268;--s:38">Vos outils,<br>enfin<br>reliés</p>
+      <p class="o ap" style="--x:52;--y:462;--s:20;--l:300">Vous décrivez ce qui coince. Un expert du domaine prend la suite.</p>
+      <p class="o" style="--x:52;--y:596;--s:18">Décrire votre problème</p>
+      <svg class="trame" viewBox="0 0 390 844"><path d="M55 164C55 214 26.5 214 26.5 270V594C26.5 622 38 633.5 58 633.5H262C300 633.5 304 660 268 671C190 693 26.5 700 26.5 772V844"/></svg>
+    </div>
+    <figcaption class="petit leg"><b style="font-weight:500;color:var(--encre)">Téléphone, 390 × 844.</b> Une seule colonne. Le fil part de la barre du signe, rejoint la marge et y reste.</figcaption>
+  </figure>
+</section>
+
+<section class="table" id="rapport">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Le rapport Power BI</h3>
+  <p class="texte">Le fil passe sous le rapport et reparaît dans la courbe à suivre. Le reste est bleu, et chaque ligne porte son nom.</p></div>
+  <figure class="haut-m">
+    <p class="petit leg d indice" style="margin-bottom:20px">Faites glisser le rapport pour le lire en entier</p>
+    <div class="glisse" role="region" aria-label="Rapport d’exemple">
+      <div class="sup claire sous" style="--w:calc(88*var(--u));--d:1280;--mini:880px;aspect-ratio:16/9" id="tableau-bord" role="img" aria-label="Rapport d’exemple, suivi des ventes de décembre. Ventes : 48 320 euros, en hausse de 2,4 % sur novembre. 755 commandes, panier moyen de 64 euros. La courbe du site monte de 9 200 à 19 430 euros et passe devant la boutique en août."></div>
+    </div>
+    <figcaption class="petit leg d haut-s"><b style="font-weight:500;color:var(--encre)">Page de rapport, 1&nbsp;280 × 720.</b> Polices de secours, car Power BI ne garantit pas celles de la charte chez le lecteur&nbsp;: Palatino Linotype et Segoe UI. Une hausse se dit avec une flèche et un mot, jamais avec du vert ou du rouge.</figcaption>
+  </figure>
+</section>
+
+<section class="table" id="carte">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">La carte</h3>
+  <p class="texte">85 × 55&nbsp;mm. Le fil passe sur le recto, en dorure cuivre. Il passe sous le verso&nbsp;: une seule encre, aucun cuivre.</p></div>
+  <figure class="haut-m">
+    <div class="sup nuit papier" style="--w:calc(42*var(--u));--d:850;aspect-ratio:85/55" data-pont role="img" aria-label="Recto de la carte : le signe en blanc sur Nuit, le fil de cuivre à sa gauche"><i class="brin"></i>
+      <svg class="o signe" style="--x:432;--y:262;--h:calc(202*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <div class="sup claire sous papier haut-m" style="--w:calc(42*var(--u));--d:850;aspect-ratio:85/55" role="img" aria-label="Verso de la carte : Prénom Nom, plans 3D, adresse et site d’exemple">
+      <p class="o titre" style="--x:432;--y:80;--s:44">Prénom<br>Nom</p>
+      <p class="o me" style="--x:432;--y:316;--s:25;line-height:1.6">Plans 3D<br>prenom@exemple.fr<br>exemple.fr</p>
+      <p class="o me" style="--x:86;--y:396;--s:25">Exemple</p>
+    </div>
+    <figcaption class="petit leg d haut-s">Papier blanc froid, mat, épais. Une dorure ou une tranche cuivre, jamais les deux.</figcaption>
+  </figure>
+</section>
+
+<section class="table" id="devis">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">Le devis</h3>
+  <p class="texte">À gauche du fil, ce qui identifie le document. À&nbsp;droite, ce que vous décidez. Les montants sont en Ronzino, le total en 500.</p></div>
+  <figure class="haut-m">
+    <p class="petit leg d indice" style="margin-bottom:20px">Faites glisser le devis pour le lire en entier</p>
+    <div class="glisse file" role="region" aria-label="Devis d’exemple">
+    <div class="sup claire devis" style="--w:calc(62*var(--u));--d:794;--mini:650px;aspect-ratio:210/297" role="img" aria-label="Devis d’exemple. Quatre lignes : site de cinq pages 2 400 euros, stock relié au site 750 euros, plan 3D du local 900 euros, rapport Power BI 1 100 euros. Total hors taxes : 5 150 euros. Acompte de 30 % : 1 545 euros."><i class="brin"></i>
+      <svg class="o signe" style="--x:60;--y:60;--h:calc(84*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+      <p class="o titre" style="--x:342;--y:56;--s:29">Votre site<br>et votre stock</p>
+      <p class="o" style="--x:342;--y:168;--s:14.6;--l:392;line-height:1.65">Vous vendez en boutique, et vous voulez vendre en ligne sans ressaisir votre stock chaque soir. Voici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.</p>
+      <p class="o me dr" style="--x:528;--y:172;--s:12;line-height:1.7"><span class="second">Devis</span><br>Exemple 01<br><br><span class="second">Remis le</span><br>12 janvier 2027<br><br><span class="second">Valable jusqu’au</span><br>12 février 2027<br><br><span class="second">Pour</span><br>Prénom Nom<br>Boutique d’exemple</p>
+      <div class="o" style="--x:342;--y:330;--s:14.6;--l:392">
+        <table><thead><tr><th>Travaux</th><th>Hors taxes</th></tr></thead><tbody>
+          <tr><td>Site de cinq pages, du dessin à la mise en ligne</td><td class="montant">2 400,00 €</td></tr>
+          <tr><td>Stock relié au site, mis à jour chaque nuit</td><td class="montant">750,00 €</td></tr>
+          <tr><td>Plan 3D du local, quatre vues</td><td class="montant">900,00 €</td></tr>
+          <tr><td>Rapport Power BI de deux pages</td><td class="montant">1 100,00 €</td></tr>
+          <tr style="font-weight:500"><td style="padding-top:calc(24*var(--p))">Total hors taxes</td><td class="montant" style="padding-top:calc(24*var(--p))">5 150,00 €</td></tr>
+          <tr><td>Acompte de 30 % à la commande</td><td class="montant">1 545,00 €</td></tr>
+          <tr><td>Solde à la livraison</td><td class="montant">3 605,00 €</td></tr>
+        </tbody></table>
+      </div>
+      <p class="o me dr second" style="--x:528;--y:756;--s:12">Ce que vous gardez</p>
+      <p class="o" style="--x:342;--y:752;--s:14.6;--l:392;line-height:1.65">Votre logiciel de caisse, vos photos et votre nom de domaine. Les accès au site sont à vous dès le premier jour.</p>
+      <p class="o me dr second" style="--x:528;--y:872;--s:12">Bon pour accord</p>
+      <div class="o" style="--x:342;--y:866;--s:12;--l:392;height:calc(104*var(--p));background:var(--panneau);border-radius:2px;padding:calc(12*var(--p)) calc(16*var(--p))">Date et signature</div>
+      <p class="o me second" style="--x:342;--y:1034;--s:12;line-height:1.6">Les cents billions<br>bonjour@exemple.fr</p>
+    </div></div>
+    <figcaption class="petit leg d haut-s"><b style="font-weight:500;color:var(--encre)">A4, fond clair.</b> Le texte est en 11 points, les notes en 9. La TVA et les mentions légales dépendent du pays&nbsp;: à compléter avant le premier envoi.</figcaption>
+  </figure>
+</section>
+
+<section id="presentation">
+  <div class="fil"></div>
+  <div class="d"><h3 class="titre t2">La présentation</h3>
+  <p class="texte">Les pages s’enfilent sur le fil. Une idée par page, et trois lignes de texte au plus.</p></div>
+  <div class="pages haut-m">
+    <figure><div class="sup claire" style="--w:calc(68*var(--u));--d:1280;aspect-ratio:16/9" data-pont role="img" aria-label="Première page : Votre site et votre stock. Présentation d’exemple.">
+      <svg class="o signe" style="--x:439;--y:72;--h:calc(140*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg><i class="brin" style="top:33%"></i>
+      <p class="o titre" style="--x:550;--y:300;--s:62">Votre site<br>et votre stock</p>
+      <p class="o ap second" style="--x:550;--y:516;--s:32">Présentation, exemple</p></div>
+      <figcaption class="petit leg d haut-xs">Ouverture</figcaption></figure>
+    <figure class="haut-m"><div class="sup nuit f-constat" style="--w:calc(68*var(--u));--d:1280;aspect-ratio:16/9;--sol:var(--nuit);box-shadow:0 0 0 1px var(--nuit-claire)" data-pont role="img" aria-label="Page de chapitre : le mot constat, tressé avec le fil.">
+      <i class="brin" id="constat-fil"></i><div class="mot-sup" data-mot="Constat" data-vise="2 .5" data-sur=".34-.62"></div>
+      <p class="o ap" style="--x:550;--y:500;--s:32;--l:600">Le même stock est saisi quatre fois par jour, dans quatre fichiers.</p></div>
+      <figcaption class="petit leg d haut-xs">Chapitre</figcaption></figure>
+    <figure class="haut-m"><div class="sup claire" style="--w:calc(68*var(--u));--d:1280;aspect-ratio:16/9" data-pont role="img" aria-label="Page de contenu. Lundi : vous saisissez. La nuit : le site lit votre fichier. Le matin : le rapport est à jour.">
+      <i class="brin"></i><p class="o titre" style="--x:550;--y:92;--s:46">Une seule saisie</p>
+      <p class="o me dr second" style="--x:833;--y:236;--s:26">Le soir</p><p class="o ap" style="--x:550;--y:232;--s:32;--l:600">Vous saisissez votre stock, comme aujourd’hui.</p>
+      <p class="o me dr second" style="--x:833;--y:376;--s:26">La nuit</p><p class="o ap" style="--x:550;--y:372;--s:32;--l:600">Le site lit votre fichier et met ses pages à jour.</p>
+      <p class="o me dr second" style="--x:833;--y:516;--s:26">Le matin</p><p class="o ap" style="--x:550;--y:512;--s:32;--l:600">Votre rapport affiche les mêmes nombres.</p></div>
+      <figcaption class="petit leg d haut-xs">Contenu</figcaption></figure>
+    <figure class="haut-m"><div class="sup nuit" style="--w:calc(68*var(--u));--d:1280;aspect-ratio:16/9;box-shadow:0 0 0 1px var(--nuit-claire)" data-pont role="img" aria-label="Page de fin, avec la toile à gauche : À vous la suite. Ce qu’il manque pour commencer : l’accès au fichier de stock.">
+      <svg class="fond" style="width:33.2%;height:100%" viewBox="0 0 425 720" preserveAspectRatio="xMidYMid slice"><use href="#g-toile" transform="translate(-20 0) scale(1.67)"/></svg><i class="brin"></i>
+      <p class="o titre" style="--x:550;--y:232;--s:62">À vous la suite</p>
+      <p class="o ap" style="--x:550;--y:368;--s:32;--l:560">Pour commencer, il manque l’accès à votre fichier de stock.</p></div>
+      <figcaption class="petit leg d haut-xs">Fin</figcaption></figure>
+  </div>
+</section>
+
+<!-- ==================== 9. À RETENIR ==================== -->
+<section class="ouvre" id="retenir">
+  <div class="fil"></div>
+  <h2 class="mot" data-mot="Retenir" data-vise="2 .15" data-sur="">À retenir</h2>
+  <div class="d"><p class="chapo">Si vous n’avez qu’une minute, lisez ces dix règles.</p></div>
+  <ol class="regles haut-m">
+    <li class="duo"><p class="texte">Un seul fil par écran, d’un pixel, à 38&nbsp;% de la largeur.</p></li>
+    <li class="duo"><p class="texte">Le fil passe dessous, puis dessus. Un vide net marque le croisement.</p></li>
+    <li class="duo"><p class="texte">Le signe a une seule couleur, et ce n’est jamais le cuivre.</p></li>
+    <li class="duo"><p class="texte">Un tiers de sa hauteur reste vide autour de lui.</p></li>
+    <li class="duo"><p class="texte">À 32&nbsp;px et moins, le petit signe remplace le grand.</p></li>
+    <li class="duo"><p class="texte">Les titres sont en capitales à deux tailles, jamais en gras.</p></li>
+    <li class="duo"><p class="texte">Le texte se pose à droite du fil, jamais au centre.</p></li>
+    <li class="duo"><p class="texte">Nuit pour ouvrir, Givre pour lire longtemps.</p></li>
+    <li class="duo"><p class="texte">Aucun geste ne va plus vite que 360&nbsp;ms.</p></li>
+    <li class="duo"><p class="texte">Les textes disent «&nbsp;vous&nbsp;», sans superlatif.</p></li>
+  </ol>
+</section>
+
+<section id="fichiers">
+  <div class="fil"></div>
+  <div class="d">
+    <h3 class="titre t2">Les fichiers</h3>
+    <p class="texte">Ils se trouvent dans le même dossier que cette charte.</p>
+    <ul class="fichiers haut-s">
+      <li><a href="logo.svg">Le signe</a><p class="petit leg">À partir de 48&nbsp;px</p></li>
+      <li><a href="petit.svg">Le petit signe</a><p class="petit leg">À 32&nbsp;px et moins</p></li>
+      <li><a href="animations.html">Les mouvements</a></li>
+      <li><a href="nuancier.html">Le nuancier</a><p class="petit leg">Toutes les paires, et la vue des daltoniens</p></li>
+      <li><a href="specimen.html">Le spécimen des polices</a><p class="petit leg">Ses couleurs datent d’avant cette charte, qui fait foi</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="claire" id="verifier" style="padding-bottom:180px">
+  <div class="fil"></div>
+  <h3 class="titre t2 d">Reste à vérifier</h3>
+  <dl class="duo reponses haut-s">
+    <dt class="note petit"><b>Droits</b></dt><dd class="texte">Le sigle LCB existe déjà chez d’autres. Une recherche à l’INPI et à l’EUIPO passe avant tout dépôt.</dd>
+    <dt class="note petit"><b>Papier</b></dt><dd class="texte">Aucune encre, aucune dorure n’a été essayée. Une épreuve décidera.</dd>
+    <dt class="note petit"><b>Power BI</b></dt><dd class="texte">Le rapport est dessiné, pas importé. Les thèmes de couleurs restent à charger dans l’outil.</dd>
+    <dt class="note petit"><b>Photos</b></dt><dd class="texte">Les fibres sont dessinées par le code. De vraies photos restent à prendre.</dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+<section style="padding-block:88px 96px">
+  <div class="fil"></div>
+  <div class="d">
+    <div class="sig" style="--h:min(56px,calc((100*var(--u) - 78px)/6.1))" role="img" aria-label="Les cents billions"><svg viewBox="0 0 805 1008"><use href="#logo"/></svg><p class="titre" data-brut><span>Les</span> <span>cents</span> <span>billions</span></p></div>
+    <p class="petit leg haut-s">Ortica Linear, de Benedetta Bovani. Apfel Grotezk, de Luigi Gorlero. Ronzino, de Luigi Gorlero et Nunzio Mazzaferro. Fonderie Collletttivo, licence SIL Open Font.</p>
+    <p class="petit haut-xs"><a href="#haut">Revenir en haut</a></p>
+  </div>
+</section>
+</footer>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="fibres"></defs></svg>
+
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const CALME=matchMedia('(prefers-reduced-motion:reduce)'),page=$('.page');
+let feuille=0;/* largeur utile du papier, en px, pendant une impression */
+const etroit=()=>feuille>0||innerWidth<=860;
+
+/* ---------- Titres : une grande initiale par mot de trois lettres et plus ---------- */
+function habiller(t){
+  let debut=true;
+  const classe=(m,bord)=>{const c=m.replace(/[^\p{L}]/gu,'')[0]?.normalize('NFD')[0].toUpperCase()||'';return[/[VWY]/.test(c)?'v':c==='T'?'t':/[PF]/.test(c)?'p':/[LA]/.test(c)?'l':'',bord&&/[AVWY]/.test(c)?'bord':''].join(' ').trim()};
+  const grand=(m,bord)=>{const s=document.createElement('span'),c=classe(m,bord);if(c)s.className=c;s.textContent=m;return s};
+  for(const n of [...t.childNodes]){
+    if(n.nodeName==='BR'){debut=true;continue}
+    if(n.nodeType!==3)continue;
+    const f=document.createDocumentFragment(),lots=[];let lie=false;
+    for(const m of n.data.trim().split(/[ \n\t]+/)){
+      if(!m)continue;
+      const e=m.match(/^([a-zà-ÿ]{1,2}’)(.+)$/i),sigle=/^[\p{Lu}\d]{2,}$/u.test(m),court=!debut&&!sigle&&!e&&m.replace(/[^\p{L}\d]/gu,'').length<3,q=[];
+      if(sigle){const b=document.createElement('b');b.className='sigle';b.textContent=m;q.push(b)}
+      else if(e)q.push(debut?grand(e[1],true):e[1],grand(e[2]));
+      else q.push(court?m:grand(m,debut));
+      /* un petit mot reste avec le suivant, un sigle avec le précédent */
+      if((lie||sigle)&&lots.length)lots.at(-1).push('\u00A0',...q);else lots.push(q);
+      lie=court||(debut&&m.length<3);debut=false;
+    }
+    lots.forEach((q,i)=>{if(i)f.append(' ');if(q.length>1){const b=document.createElement('b');b.append(...q);f.append(b)}else f.append(...q)});
+    n.replaceWith(f);
+  }
+}
+$$('.titre:not([data-brut]):not(#haut .titre)').forEach(habiller);
+
+/* ---------- Un mot tressé : le fil passe sur les traits listés dans data-sur, sous tous les autres ---------- */
+const regle=document.createElement('canvas').getContext('2d');
+let nMot=0;
+function tisser(h,W,fx){
+  const mot=h.dataset.mot.toUpperCase(),id='m'+(h.dataset.n??=nMot++),[iv,fv]=h.dataset.vise.split(' ').map(Number);
+  regle.font='300 100px "Ortica Linear"';regle.letterSpacing='2px';
+  const m=regle.measureText(mot),g=m.actualBoundingBoxLeft,av=n=>regle.measureText(mot.slice(0,n)).width;
+  /* Le mot part de la marge ; sa taille est réglée pour que le fil tombe sur le trait visé */
+  const k=Math.min(fx/(g+av(iv)+fv*(av(iv+1)-av(iv)-2)),(W>600?1.06:1.03)*W/(g+m.actualBoundingBoxRight)),F=100*k,x=g*k,y=m.actualBoundingBoxAscent*k+1,H=Math.ceil(y+m.actualBoundingBoxDescent*k+1),L=Math.ceil(W*1.1);
+  const v=W>600?6.5:4,sur=h.dataset.sur.split(' ').filter(Boolean).map(s=>s.split('-').map(n=>n*H));
+  const txt=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="font-size:${F.toFixed(2)}px;letter-spacing:${(2*k).toFixed(2)}px"`;
+  h.innerHTML=`<span class="lu">${h.dataset.lu??=h.textContent}</span><svg viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <mask id="${id}a" maskUnits="userSpaceOnUse" x="0" y="0" width="${L}" height="${H}"><path d="M0 0H${L}V${H}H0Z" fill="#fff"/>${txt} fill="#000" stroke="#000" stroke-width="${2*v}">${mot}</text></mask>
+    <mask id="${id}b" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${L+40}" height="${H+40}"><path d="M-20 -20H${L+20}V${H+20}H-20Z" fill="#fff"/>${sur.map(([a,b])=>`<path d="M${fx-v} ${a}H${fx+v}V${b}H${fx-v}Z" fill="#000"/>`).join('')}</mask>
+    ${txt} fill="currentColor" mask="url(#${id}b)">${mot}</text>
+    <g class="f" fill="var(--trait)"><path d="M${fx-.5} 0h1V${H}h-1Z" mask="url(#${id}a)"/>${sur.map(([a,b])=>`<path d="M${fx-.5} ${a}h1V${b}h-1Z"/>`).join('')}</g></svg>`;
+}
+
+/* ---------- Les fibres : chaque trait prend sa clarté selon sa pente et sa place, pour une lumière venue de la gauche ---------- */
+const alea=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const RAMPE=[[0,10,23,48],[.18,25,44,84],[.42,63,85,127],[.68,143,160,191],[.88,203,213,231],[1,230,235,245]],NIV=26;
+const TEINTES=[...Array(NIV+1)].map((_,i)=>{const t=i/NIV;let k=1;while(RAMPE[k][0]<t)k++;const a=RAMPE[k-1],b=RAMPE[k],f=(t-a[0])/(b[0]-a[0]);return'#'+[1,2,3].map(j=>Math.round(a[j]+(b[j]-a[j])*f).toString(16).padStart(2,'0')).join('')});
+const LUM=[-.55,-.5,.67],DEMI=[-.301,-.274];
+const pt=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+const niveau=t=>Math.max(1,Math.min(NIV,Math.round(t*NIV)));
+function encre(){const m=[];return{pose(n,d){(m[n]??=[]).push(d)},rendre:()=>m.map((a,n)=>`<path stroke="${TEINTES[n]}" d="${a.join('')}"/>`).filter(Boolean).join('')}}
+function tirer(e,p,a,b){let n=-1,d='';for(let k=a+1;k<=b;k++){const q=p[k];if(q[2]!==n){if(d)e.pose(n,d);n=q[2];d='M'+pt(p[k-1])}d+='L'+pt(q)}if(d)e.pose(n,d)}
+/* Un écheveau : n fibres autour d'un axe. Renvoie de quoi le dessiner entre deux points de l'axe */
+function echeveau(c,{larg,n,ton=1,g=0,ombre,vide=9}){
+  const T=c.map((_,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y);return[x/l,y/l]}),F=[];
+  for(let i=0;i<n;i++){
+    const r=.7+.46*alea(g+i*1.7),ph=6.28*alea(g+i+.5),fr=.02+.05*alea(g+i*3.1),u0=(i+.5)/n*2-1;
+    F.push(c.map(([x,y],k)=>{
+      const [tx,ty]=T[k],u=Math.max(-1,Math.min(1,u0+.07*Math.sin(k*fr+ph))),nz=Math.sqrt(1-u*u*.97);
+      const jour=Math.max(0,-ty*u*LUM[0]+tx*u*LUM[1]+nz*LUM[2]),h=tx*DEMI[0]+ty*DEMI[1],eclat=(1-h*h)**12;
+      return[x-ty*u*larg/2,y+tx*u*larg/2,niveau(ton*r*(.05+.4*jour+.66*jour*eclat)*ombre(x))];
+    }));
+  }
+  return(a,b,dessus)=>{const e=encre(),z=c.length-1,a1=Math.max(0,a-1),b1=Math.min(z,b+1),h=c.slice(a,b+1);for(const p of F)tirer(e,p,a1,b1);
+    return(dessus&&h.length>1?`<path d="M${h.map(pt).join('L')}" stroke="${TEINTES[0]}" stroke-width="${larg+2*vide}"/>`:'')+`<g stroke-width="${(larg/n*1.2).toFixed(2)}">${e.rendre()}</g>`};
+}
+/* Découpe un axe en tronçons dessous et dessus, puis peint les dessous d'abord */
+function croiser(brins){
+  let bas='',haut='';
+  for(const {trace,etat} of brins){let a=0;for(let k=1;k<=etat.length;k++)if(k===etat.length||etat[k]!==etat[a]){const fin=Math.min(k,etat.length-1);if(etat[a])haut+=trace(a,fin,true);else bas+=trace(a,fin,false);a=k}}
+  return`<g fill="none" stroke-linejoin="round">${bas}${haut}</g>`;
+}
+/* Quatre écheveaux arrivent séparés, puis se tressent : chacun passe tour à tour dessus et dessous */
+function tresse({W,H,xf,x0,A,P,larg,n,xs=0,cy=H*.5,pas=9,vide=9}){
+  const PI=Math.PI,w=2*PI/P,phases=[13,9,1,5].map(k=>k*PI/8),rang=[.13,.38,.63,.87],tons=[1,.84,.94,.74],fil=[],DEL=.86;
+  const ombre=x=>1.27-.6*x/W;let trous='',haut=0;
+  const dessus=t=>{const m=((t%(2*PI))+2*PI)%(2*PI)/PI*8;return m<1||m>15||(m>4&&m<7)||(m>9&&m<12)};
+  /* Le tour de tresse part de l'arrêt et prend son pas en arrivant à x0 : aucun croisement avant l'heure */
+  const tour=x=>x>=x0?DEL+(x-x0)*w:DEL*Math.exp((x-x0)*w/DEL);
+  const brins=phases.map((ph,k)=>{
+    const Y=x=>{const s=Math.max(0,Math.min(1,(x-xs)/(x0-xs))),q=s*s*(3-2*s);return(1-q)*(rang[k]*H+12*Math.sin(x/140+k*1.7)*(1-s))+q*(cy+A*Math.sin(ph+tour(x)))};
+    const c=[],etat=[];for(let x=-24;x<=W+24;x+=pas){c.push([x,Y(x)]);etat.push(dessus(ph+tour(x)+1e-6))}
+    const y=Y(xf),e=larg/2*Math.hypot(1,(Y(xf+2)-Y(xf-2))/4);
+    if(k%2){fil.push([haut,y-e-vide]);haut=y+e+vide}else trous+=`<path d="M${xf-6.5} ${(y-e-6).toFixed(1)}h13v${(2*e+12).toFixed(1)}h-13Z" fill="${TEINTES[0]}"/>`;
+    return{trace:echeveau(c,{larg,n,ton:tons[k],g:k*40,ombre,vide}),etat};
+  });
+  fil.push([haut,H]);
+  return{fibres:croiser(brins)+trous,fil:`<path class="f" d="${fil.map(([a,b])=>`M${xf} ${a.toFixed(1)}V${b.toFixed(1)}`).join('')}" fill="none" stroke="#D48257" vector-effect="non-scaling-stroke"/>`};
+}
+function nappe(W,H){
+  const e=encre(),N=168,K=120;
+  for(let i=0;i<N;i++){
+    const v=i/(N-1),r=.74+.4*alea(i*1.9),p=[],d=11*alea(i*5.3);
+    for(let x=-24+d;x<=W+12;x+=11){
+      const a=x/330+v*3.4,b=x/205-v*3+1,y=(v*1.2-.1)*H+34*Math.sin(a)+15*Math.sin(b),dy=34/330*Math.cos(a)+15/205*Math.cos(b);
+      const hx=(Math.cos(a)/330+.45*Math.cos(b)/205)*K,hy=(3.4*Math.cos(a)-1.35*Math.cos(b))/H*K*.7,l=Math.hypot(hx,hy,1),t=Math.hypot(1,dy,hx);
+      const jour=Math.max(0,(-hx*LUM[0]-hy*LUM[1]+LUM[2])/l),h=(DEMI[0]+dy*DEMI[1]+hx*.914)/t,eclat=(1-h*h)**6;
+      p.push([x,y,niveau(r*(.09+.34*jour+.7*jour*eclat)*(1.12-.56*x/W)+(alea(i*3.7)-.5)/NIV)]);
+    }
+    tirer(e,p,0,p.length-1);
+  }
+  return`<g fill="none" stroke-width="2.3" stroke-linejoin="round">${e.rendre()}</g>`;
+}
+function toile(W,H){
+  const ombre=x=>1.14-.6*x/W,brins=[],pas=8;
+  for(let j=0;j<4;j++){const c=[],etat=[];for(let y=-24;y<=H+24;y+=pas){c.push([W*(.125+j*.25)+7*Math.sin(y/70+j*2),y]);etat.push((Math.max(0,Math.min(2,Math.floor(y/(H/3))))+j)%2===0)}brins.push({trace:echeveau(c,{larg:W*.19,n:72,ton:1,g:j*90,ombre}),etat})}
+  for(let i=0;i<3;i++){const c=[],etat=[];for(let x=-24;x<=W+24;x+=pas){c.push([x,H*(1/6+i/3)+6*Math.sin(x/90+i*2.4)]);etat.push((Math.max(0,Math.min(3,Math.floor(x/(W/4))))+i)%2===1)}brins.push({trace:echeveau(c,{larg:H*.25,n:58,ton:.9,g:400+i*90,ombre}),etat})}
+  return croiser(brins);
+}
+const GRANDE=tresse({W:1280,H:680,xf:486.5,x0:700,A:150,P:660,larg:62,n:40,cy:340});
+$('#fibres').innerHTML=`<g id="g-tresse">${GRANDE.fibres}</g><g id="g-nappe">${nappe(1280,560)}</g><g id="g-toile">${toile(760,440)}</g>`;
+$('[data-image=nappe]').innerHTML='<svg viewBox="0 0 1280 560" preserveAspectRatio="xMinYMid slice"><use href="#g-nappe"/></svg>';
+$('[data-image=toile]').innerHTML='<svg class="plein" viewBox="0 0 760 434"><use href="#g-toile"/></svg>';
+{const r=tresse({W:1080,H:1060,xf:410.4,x0:610,A:190,P:820,larg:88,n:36,cy:520,pas:14,vide:16});$('[data-image=recit]').innerHTML=`<svg class="plein" viewBox="0 0 1080 1060">${r.fibres}${r.fil}</svg>`}
+$('#fil-site').innerHTML=GRANDE.fil;
+$('#trop-charge').insertAdjacentHTML('afterbegin','<svg style="position:absolute;inset:0;width:100%;height:100%" viewBox="150 60 300 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#g-nappe"/></svg>');
+let large=null;
+function image(){
+  const e=etroit(),L=feuille||page.clientWidth,cle=e?L:0;if(cle===large)return;large=cle;
+  const r=e?tresse({W:L,H:560,xf:26.5,x0:L*.6,A:104,P:360,larg:40,n:28,cy:280,xs:-40,pas:7,vide:7}):GRANDE;
+  $('[data-image=tresse]').innerHTML=`<svg class="plein" viewBox="0 0 ${e?L:1280} ${e?560:680}">${e?r.fibres:'<use href="#g-tresse"/>'}${r.fil}</svg>`;
+}
+
+/* ---------- Au téléphone, le fil quitte la marge, traverse, puis revient ---------- */
+for(const e of $$('[data-pont],.mot,.file')){
+  const c='pont'+(e.classList.contains('mot')?' m':e.classList.contains('file')?' p':''),p=d=>`<div class="${c}" aria-hidden="true"><svg viewBox="0 0 100 96" preserveAspectRatio="none"><path d="${d}"/></svg></div>`;
+  e.insertAdjacentHTML('beforebegin',p('M0 0C0 54 100 38 100 96'));e.insertAdjacentHTML('afterend',p('M100 0C100 58 0 42 0 96'));
+}
+
+/* ---------- Contrastes et séries ---------- */
+const TONS={Nuit:'#0A1730','Nuit claire':'#192C54',Ardoise:'#3F557F',Brume:'#8FA0BF',Voile:'#CBD5E7',Givre:'#E6EBF5',Cuivre:'#D48257','Cuivre foncé':'#8D481F'};
+const clarte=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+const contraste=(a,b)=>{const[x,y]=[clarte(a),clarte(b)].sort((p,q)=>q-p);return(Math.floor((x+.05)/(y+.05)*100+1e-9)/100).toFixed(2).replace('.',',')};
+const paire=([t,f])=>`<li><p class="petit">${t} sur ${f} <span class="montant">${contraste(TONS[t],TONS[f])}</span></p><div style="color:${TONS[t]};background:${TONS[f]}">Votre stock est à jour chaque matin.</div></li>`;
+$('#lit').innerHTML=[['Givre','Nuit'],['Givre','Nuit claire'],['Brume','Nuit'],['Givre','Ardoise'],['Nuit','Brume'],['Ardoise','Voile'],['Nuit','Voile'],['Ardoise','Givre'],['Nuit','Givre']].map(paire).join('');
+$('#perd').innerHTML=[['Ardoise','Nuit'],['Cuivre foncé','Nuit'],['Cuivre','Brume'],['Brume','Givre'],['Cuivre','Givre']].map(paire).join('');
+$('#serie').innerHTML=[['Outremer','#405B9E','#4F79CE'],['Nuit ou Givre','#0A1730','#E6EBF5'],['Cendre','#6F7585','#8D94A4'],['Azur','#6983CE','#9EBBFF'],['Fumée','#404755','#5F6575'],['Cuivre, à suivre','#8D481F','#D48257']].map(([n,a,b])=>`<tr><td><i class="pastille" style="background:${a}"></i>${n}</td><td class="montant">${a}</td><td class="montant">${b}</td></tr>`).join('');
+
+/* ---------- Le rapport : tous les totaux se recoupent ---------- */
+function rapport(){
+  const S="'Segoe UI',Arial,sans-serif",P="'Palatino Linotype',Palatino,Georgia,serif",fr=n=>n.toLocaleString('fr-FR').replace(/\s/g,'\u00A0');
+  const t=(x,y,s,c='')=>`<text x="${x}" y="${y}" ${c}>${s}</text>`,x0=520,x1=1106,X=i=>x0+(x1-x0)*i/11,Y=v=>424-v*11.6;
+  const lisse=p=>p.map(([x,y],i)=>{if(!i)return`M${x} ${y}`;const[a,b]=p[i-1],h=(x-a)/3,d=k=>k<=0||k>=p.length-1?0:(p[k+1][1]-p[k-1][1])/(p[k+1][0]-p[k-1][0]);return`C${a+h} ${b+h*d(i-1)} ${x-h} ${y-h*d(i)} ${x} ${y}`}).join('');
+  const L=[['Boutique','#0A1730',[14.8,14.1,14.6,13.9,14.2,13.6,13.1,12.6,13.8,14.2,14.6,14.21]],['Revendeurs','#405B9E',[7.4,7.9,7.2,8.1,8.6,8.3,7.8,8,8.9,9.2,9.6,9.88]],['Téléphone','#6F7585',[6.9,6.6,6.7,6.2,6,5.8,5.2,4.9,5.3,5.2,5.1,4.8]],['Site','#8D481F',[9.2,9.6,10.1,10,11.2,11.9,12.8,13.9,15.1,16.4,17.9,19.43]]];
+  const canaux=[['Site',19430,304],['Boutique',14210,222],['Revendeurs',9880,154],['Téléphone',4800,75]],rayons=[['Cuisine',15400],['Literie',12900],['Luminaires',9620],['Textile',6900],['Autres',3500]];
+  let s=`<g font-family="${S}" font-size="14" fill="#0A1730">`;
+  s+=t(56,72,'SUIVI DES VENTES',`font-family="${P}" font-size="26" letter-spacing="2.4"`)+t(56,98,'Boutique d’exemple, données inventées','fill="#3F557F"');
+  s+=t(902,72,'Décembre 2026')+t(1064,72,'Tous les canaux')+'<path d="M902 86h122M1064 86h160M1012 63l5 5 5-5M1212 63l5 5 5-5" fill="none" stroke="#3F557F"/>';
+  s+=t(56,160,'Ventes du mois')+t(52,216,fr(48320)+'\u00A0€',`font-family="${P}" font-size="58"`)+'<path d="M58 246l9-9M60 236.500h7.500v7.500" fill="none" stroke="#0A1730" stroke-width="1.500"/>'+t(78,246,'Hausse de 2,4\u00A0% sur novembre');
+  s+=t(56,296,'Commandes')+t(55,330,'755',`font-family="${P}" font-size="32"`)+t(216,296,'Panier moyen')+t(215,330,'64\u00A0€',`font-family="${P}" font-size="32"`);
+  s+=t(56,396,'Ventes par rayon, en euros','font-weight="600"');
+  rayons.forEach(([n,v],i)=>{const y=420+i*50;s+=t(56,y+12,n)+t(420,y+12,fr(v),'text-anchor="end"')+`<path d="M56 ${y+20}h${(v/15400*364).toFixed(1)}v10h-${(v/15400*364).toFixed(1)}Z" fill="${i?'#6983CE':'#405B9E'}"/>`});
+  s+=t(x0,160,'Ventes par canal, en milliers d’euros','font-weight="600"');
+  for(const v of[0,5,10,15,20])s+=`<path d="M${x0} ${Y(v)+.5}H${x1}" stroke="#CBD5E7"/>`+t(x0-14,Y(v)+5,v,'text-anchor="end" fill="#3F557F"');
+  ['janv.','mars','mai','juil.','sept.','nov.'].forEach((m,i)=>s+=t(X(i*2),450,m,`fill="#3F557F" text-anchor="${i?'middle':'start'}"`));
+  for(const[n,c,d]of L){const p=d.map((v,i)=>[+X(i).toFixed(1),+Y(v).toFixed(1)]),f=n==='Site';if(f)s+=`<path d="${lisse(p)}" fill="none" stroke="#E6EBF5" stroke-width="12"/>`;s+=`<path d="${lisse(p)}" fill="none" stroke="${c}" stroke-width="${f?3:2.2}"/>`+t(x1+16,p[11][1]+5,n,f?'font-weight="600"':'')}
+  const cx=[760,930,1106];s+=t(x0,506,'Décembre par canal','font-weight="600"')+['Ventes','Commandes','Panier'].map((n,i)=>t(cx[i],506,n,'text-anchor="end" fill="#3F557F"')).join('');
+  [...canaux,['Total',48320,755]].forEach(([n,v,c],i)=>{const y=540+i*29+(i===4?8:0),g=i===4?'font-weight="600"':'';s+=t(x0,y,n,g)+t(cx[0],y,fr(v)+'\u00A0€','text-anchor="end" '+g)+t(cx[1],y,c,'text-anchor="end" '+g)+t(cx[2],y,(v/c).toFixed(1).replace('.',',')+'\u00A0€','text-anchor="end" '+g)});
+  return`<svg class="fond" viewBox="0 0 1280 720" aria-hidden="true">${s}</g></svg>`;
+}
+$('#tableau-bord').innerHTML=rapport();
+
+/* ---------- Le bouton : le fil quitte sa ligne, souligne le texte, puis revient ---------- */
+function souligner(){
+  const e=etroit();
+  for(const b of $$('.lien')){
+    if(!$('svg',b))b.insertAdjacentHTML('beforeend','<svg aria-hidden="true"><rect width="5"/><path pathLength="1"/></svg>');
+    const r=Math.round(b.getBoundingClientRect().width)+(e?28.5:66.5),h=e?220:250;
+    $('svg',b).style.height=h+'px';$('rect',b).setAttribute('height',h);
+    const fin=e?`${r+42} 108 ${r+6} 119C${r*.53} 141 2.5 148 2.5 220`:`${r+46} 112 ${r+6} 124C${r*.6} 150 2.5 158 2.5 250`,d=e?12:24,g=e?34:62;
+    const repos=`M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 ${d} 81.5 ${g} 81.5H${r}C${r+42} 81.5 ${fin}`;
+    $('path',b).setAttribute('d',repos);
+    b.style.setProperty('--repos',`path("${repos}")`);
+    b.style.setProperty('--survol',`path("M2.5 0C2.5 8 2.5 12 2.5 16C2.5 36 ${d} 43 ${g} 43H${r}C${r+50} 43 ${fin.replace(/^\S+ 1\d\d/,`${r+56} 109`)}")`);
+  }
+}
+
+/* ---------- Le fil suit la lecture, avec une seconde de retard ---------- */
+let zones=[],bout=scrollY>200?1e9:0,marche=0,avant=0;
+const borne=v=>Math.min(1,Math.max(0,v));
+function mesurer(){
+  zones=$$('.fil,.sup .brin,.trame path,.pont svg,.detour,.f,.lien svg').map(e=>{const r=e.getBoundingClientRect(),l=e.parentNode.classList?.contains('lien');return{e:l?e.lastChild:e,l,y:r.top+scrollY,h:r.height||1,p:-1}}).filter(z=>z.h>1);
+}
+function poser(y){
+  for(const z of zones){const p=borne((y-z.y)/z.h);if(p===z.p)continue;z.p=p;
+    /* le tracé du bouton est plus long que haut : il part un peu en avance */
+    if(z.l){const q=(1-p)**1.7;z.e.style.strokeDasharray=p<1?'1 2':'';z.e.style.strokeDashoffset=p<1?q:''}
+    else z.e.style.clipPath=p<1?`inset(0 -60px ${(100-p*100).toFixed(2)}% -60px)`:''}
+}
+const cible=()=>{const f=document.documentElement.scrollHeight-innerHeight,a=f>0?borne(scrollY/f):1;return scrollY+innerHeight*(.8+.2*Math.max(a,1-borne(scrollY/innerHeight)))+(a>.998||scrollY<9?9:0)};
+function avancer(t){
+  const c=cible();bout=Math.min(Math.max(bout,c-innerHeight*1.2),c+innerHeight*3);bout+=(c-bout)*(1-Math.exp(-Math.min(50,t-avant)/330));avant=t;
+  if(Math.abs(c-bout)<1)bout=c;poser(bout);marche=bout===c?0:requestAnimationFrame(avancer);
+}
+const suivre=()=>{if(CALME.matches||papier)return poser(1e9);if(!marche){avant=performance.now();marche=requestAnimationFrame(avancer)}};
+addEventListener('scroll',suivre,{passive:true});CALME.addEventListener('change',suivre);
+addEventListener('beforeprint',()=>{cancelAnimationFrame(marche);marche=0;poser(1e9);placer(1);feuille=703;image();caler()});addEventListener('afterprint',()=>{feuille=0;tout()});
+
+/* ---------- 1. Entrée ---------- */
+const signe=$('#signe-entree');
+function entrer(){signe.classList.remove('joue');void signe.getBoundingClientRect();signe.classList.add('joue')}
+$('#rejouer').onclick=entrer;
+
+/* ---------- 2. Changement d'écran ---------- */
+const scene=$('#transition');
+async function passer(vers){
+  if(scene.classList.contains('va')||scene.dataset.ecran===vers)return;
+  const neuf=$('#ecran-'+vers),vieux=$('#ecran-'+scene.dataset.ecran);
+  if(!CALME.matches){scene.classList.add('va');await Promise.all($('#dos path').getAnimations().map(a=>a.finished))}
+  scene.dataset.ecran=vers;scene.classList.remove('va');
+  neuf.inert=false;$('button',neuf).focus({preventScroll:true});vieux.inert=true;
+}
+$('#vers-givre').onclick=()=>passer('givre');$('#vers-nuit').onclick=()=>passer('nuit');
+
+/* ---------- 3. Attente ---------- */
+const attente=$('#defs-attente');let voulu=true;
+$('#suspendre').onclick=e=>{voulu=!voulu;attente.classList.toggle('pause',!voulu);e.currentTarget.firstChild.data=voulu?'Suspendre l’attente':'Reprendre l’attente';souligner()};
+new IntersectionObserver(([e])=>attente.classList.toggle('pause',!voulu||!e.isIntersecting)).observe($('#attente'));
+
+/* ---------- 4. Chargement : placer(p) reçoit l'avancement réel, de 0 à 1 ---------- */
+const barre=$('#barre'),trait=n=>$('mask .'+n,barre),PARTS={l:[0,.34],c:[.34,.8],b:[.8,1],t:[.9,1]},mots=$$('.titre',barre);
+function placer(p){
+  const part=n=>borne((p-PARTS[n][0])/(PARTS[n][1]-PARTS[n][0]));
+  for(const n in PARTS)trait(n).style.strokeDashoffset=1.001*(1-part(n));
+  trait('v').style.strokeDashoffset=.985-1.001*part('c');
+  ['l','c','b'].forEach((n,i)=>mots[i].classList.toggle('la',part(n)>=.985));
+  const v=Math.floor(p*100+1e-6);
+  if(+barre.getAttribute('aria-valuenow')!==v||!$('#chiffre span')){barre.setAttribute('aria-valuenow',v);$('#chiffre').innerHTML=[...String(v)].map(c=>`<span>${c}</span>`).join('')+'&nbsp;%'}
+}
+const ETAPES=[[0,0],[300,.14],[900,.31],[1700,.4],[2400,.66],[3100,.74],[3900,.9],[4500,1]];
+let tour=0;
+function charger(){
+  const n=++tour;let vu=0,vit=0,t0=0,av=0;placer(0);
+  if(CALME.matches){[.34,.8,1].forEach((p,i)=>setTimeout(()=>n===tour&&placer(p),900*(i+1)));return}
+  requestAnimationFrame(function pas(t){
+    if(n!==tour)return;if(!t0)t0=av=t;
+    const but=ETAPES.filter(e=>e[0]<=t-t0).pop()[1],dt=Math.min(.05,(t-av)/1000);av=t;
+    vit+=((but-vu)*36-vit*12)*dt;vu=Math.min(1,vu+vit*dt);
+    if(but===1&&vu>.9985)return placer(1);
+    placer(vu);requestAnimationFrame(pas);
+  });
+}
+$('#relancer').onclick=charger;placer(1);
+if(!CALME.matches){const une=(cible,quoi)=>new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();quoi()}},{threshold:.55}).observe(cible);une(barre,charger);une(signe,entrer)}
+
+/* ---------- Sommaire, codes, formulaire ---------- */
+const retour=$('.retour');let hier=scrollY;
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-hier)<6)return;retour.classList.toggle('la',y<hier&&y>innerHeight*1.4);hier=y},{passive:true});
+for(const b of $$('.code'))b.onclick=async()=>{const c=b.dataset.code,t=$('b',b);let ok=true;try{await navigator.clipboard.writeText(c)}catch{ok=false}t.textContent=ok?'Copié':c;$('#copie').textContent=ok?`${c} copié`:'La copie est bloquée par le navigateur';setTimeout(()=>t.textContent=c,1400)};
+const besoin=$('#besoin'),manque=$('#manque');
+$('#essai').onsubmit=e=>{e.preventDefault();const vide=!besoin.value.trim();manque.hidden=!vide;besoin.toggleAttribute('aria-invalid',false);if(vide){besoin.setAttribute('aria-invalid','true');besoin.focus();$('#recu').className='lu';$('#recu').textContent=''}else{$('#recu').className='petit leg';$('#recu').style.marginTop='90px';$('#recu').textContent='C’est noté. Rien n’est parti\u00A0: ce formulaire est un exemple.'}mesurer()};
+
+/* ---------- Mise en place ---------- */
+const papier=location.hash==='#papier';/* pour relire la version imprimée à l'écran */
+if(papier)for(const s of document.styleSheets)for(const r of s.cssRules)if(r.media?.mediaText==='print')r.media.mediaText='all';
+if(papier)feuille=page.clientWidth;
+/* Un fil dessiné dans une image tombe sur le même pixel que celui de la page */
+function caler(){
+  const e=etroit(),axe=Math.round(.38*page.clientWidth)+.5;
+  /* Au téléphone, une grande page défile : elle s'ouvre avec son fil posé sur celui de la marge */
+  for(const g of $$('.glisse')){g.tabIndex=e?0:-1;if(g.matches('.file'))g.scrollLeft=e&&!feuille?Math.round(.38*g.firstElementChild.clientWidth)-26:0}
+  const page1=e?26.5:axe;
+  for(const[s,part,cible]of[['[data-image=tresse]>svg',e?0:.380078,axe],['[data-image=recit]>svg',.38,axe],['#site .file .trame',.380078,page1],['#image-site',.380078,page1],['.tel>.trame',.067949,e?26.5:axe]]){
+    const v=$(s);v.style.transform='';if(!part||feuille)continue;const r=v.getBoundingClientRect();v.style.transform=`translateX(${(cible-Math.round(r.left)-part*r.width).toFixed(3)}px)`;
+  }
+}
+function tout(){
+  image();souligner();caler();
+  for(const h of $$('.mot')){const W=Math.round(h.clientWidth);if(W)tisser(h,W,etroit()?Math.round(26+.342105*W)-25.5:Math.round(.38*page.clientWidth)+.5-Math.round(.12*page.clientWidth))}
+  const c=$('.mot-sup');tisser(c,973,973*.342105);
+  mesurer();poser(CALME.matches||papier?1e9:bout);suivre();
+}
+image();souligner();
+Promise.all(['300 100px "Ortica Linear"','400 20px "Ortica Linear"','400 20px "Apfel Grotezk"','500 20px "Apfel Grotezk"','400 20px Ronzino'].map(f=>document.fonts.load(f,'Éà0'))).finally(()=>document.fonts.ready.then(tout));
+/*MESURE*/if(location.hash==='#mesure')setTimeout(()=>{
+  const L=document.documentElement.clientWidth,o=[],nom=e=>e.tagName.toLowerCase()+(e.id?'#'+e.id:'')+(e.getAttribute('class')?'.'+e.getAttribute('class').replace(/ /g,'.'):'')+' « '+(e.textContent||'').trim().slice(0,34)+' »';
+  o.push(`largeur ${L}, scrollWidth ${document.documentElement.scrollWidth}, body ${document.body.scrollWidth}, hauteur ${document.documentElement.scrollHeight}`);
+  for(const e of $$('.page *')){if(e.closest('svg')&&e.tagName!=='svg'||e.closest('.lu')||e.closest('.glisse')&&!e.matches('.glisse')||e.closest('.passage .tresse'))continue;const r=e.getBoundingClientRect();if(r.width&&(r.right>L+.6||r.left<-.6))o.push(`DÉBORDE ${r.left.toFixed(0)}→${r.right.toFixed(0)} ${nom(e)}`);if(r.width&&e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'&&!e.matches('svg'))o.push(`COUPÉ ${e.scrollWidth}>${e.clientWidth} ${nom(e)}`)}
+  for(const s of $$('.sup')){const R=s.getBoundingClientRect(),c=$$('.o',s).map(e=>{const g=document.createRange();g.selectNodeContents(e);const r=e.tagName==='svg'?e.getBoundingClientRect():g.getBoundingClientRect();return{e,r}});
+    for(const{e,r}of c)if(r.left<R.left-1||r.right>R.right+1||r.top<R.top-1||r.bottom>R.bottom+1)o.push(`SORT DU SUPPORT ${nom(e)}`);
+    c.forEach((a,i)=>c.slice(i+1).forEach(b=>{const x=Math.min(a.r.right,b.r.right)-Math.max(a.r.left,b.r.left),y=Math.min(a.r.bottom,b.r.bottom)-Math.max(a.r.top,b.r.top);if(x>1&&y>1&&!a.e.contains(b.e))o.push(`CHEVAUCHE ${x.toFixed(0)}×${y.toFixed(0)} ${nom(a.e)} / ${nom(b.e)}`)}))}
+  for(const a of $$('a[href^="#"]'))if(!document.getElementById(a.hash.slice(1)))o.push('LIEN CASSÉ '+a.hash);
+  const ids=$$('[id]').map(e=>e.id),d=ids.filter((x,i)=>ids.indexOf(x)!==i);if(d.length)o.push('ID EN DOUBLE '+d.join(' '));
+  for(const e of $$('a,button,label.choix')){const r=e.getBoundingClientRect();if(r.width&&r.height<24)o.push(`CIBLE ${r.height.toFixed(0)} px ${nom(e)}`)}
+  o.push('polices '+[...document.fonts].map(f=>f.family+f.weight+f.status).join(', '),'fil mots '+$$('.mot svg').map(s=>s.getBoundingClientRect().height.toFixed(0)).join(' '),'liens '+$$('a[href]').length);
+  document.body.insertAdjacentHTML('beforeend',`<pre style="position:absolute;top:0;left:0;z-index:99;margin:0;padding:16px;background:#fff;color:#000;font:13px/1.45 Consolas,monospace;white-space:pre-wrap;width:${L}px;box-sizing:border-box">${o.join('\n').replace(/</g,'&lt;')}</pre>`);
+},2500);/*FIN*/
+let att,larg0=innerWidth;addEventListener('resize',()=>{if(innerWidth===larg0)return;larg0=innerWidth;clearTimeout(att);att=setTimeout(tout,150)});
+</script>
+</body>
+</html>

@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les cents billions : les couleurs</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<style>
+/* Ortica Linear, Apfel Grotezk, Ronzino : © Collletttivo, SIL Open Font License 1.1 */
+@font-face{font-family:"Ortica Linear";font-weight:300;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica Linear";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ortica-linear@6.0.0/files/ortica-linear-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Apfel Grotezk";font-weight:500;font-display:swap;src:url(https://cdn.jsdelivr.net/npm/@fontsource/apfel-grotezk@6.0.0/files/apfel-grotezk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Ronzino";font-weight:400;font-display:swap;size-adjust:95%;src:url(https://cdn.jsdelivr.net/npm/@fontsource/ronzino@6.0.0/files/ronzino-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Ortica secours";src:local("Palatino Linotype"),local("Palatino"),local("Georgia");size-adjust:103%;ascent-override:99%;descent-override:31%;line-gap-override:0%}
+@font-face{font-family:"Apfel secours";src:local("Segoe UI");size-adjust:96.6%;ascent-override:96.5%;descent-override:29%;line-gap-override:0%}
+
+:root{
+  --nuit:#0A1730;--nuit-claire:#192C54;--ardoise:#3F557F;--brume:#8FA0BF;--voile:#CBD5E7;--givre:#E6EBF5;
+  --cuivre:#D48257;--cuivre-fonce:#8D481F;
+  --titres:"Ortica Linear","Ortica secours","Palatino Linotype",Georgia,serif;
+  --texte:"Apfel Grotezk","Apfel secours","Segoe UI",Arial,sans-serif;
+  --montants:"Ronzino","Apfel secours","Segoe UI",Arial,sans-serif;
+  --t-chiffre:clamp(4rem,2.886rem + 4.571vw,7rem);
+  --t-1:clamp(2.5rem,1.625rem + 3.592vw,5.25rem);
+  --t-2:clamp(1.75rem,1.379rem + 1.524vw,2.75rem);
+  --t-3:clamp(1.375rem,1.282rem + .381vw,1.625rem);
+  --t-chapo:clamp(1.25rem,1.157rem + .381vw,1.5rem);
+  --t-petit:.875rem;
+  --marge:12vw;--fil:38vw;--ecart:64px;
+  --courbe:cubic-bezier(.62,.04,.24,1);--court:360ms;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nuit);color:var(--givre);font:400 1.125rem/1.7 var(--texte);letter-spacing:.01em;font-kerning:normal;font-synthesis:none}
+h1,h2,h3,p,dl,dd,ul,table,figure{margin:0;padding:0;font-weight:400}
+ul{list-style:none}
+.titre{font-family:var(--titres);font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.titre span{display:inline-block}
+.titre span::first-letter{font-size:1.38em;font-weight:300;line-height:0;margin-right:var(--k,0)}
+.titre .v{--k:-.09em}.titre .t{--k:-.075em}.titre .p{--k:-.055em}.titre .l{--k:-.025em}
+.titre .bord{margin-left:.05em}
+.t1{font-size:var(--t-1)}.t2{font-size:var(--t-2)}.t3{font-size:var(--t-3)}
+.chapo{font-size:var(--t-chapo);line-height:1.55;letter-spacing:0;max-width:24em;text-wrap:balance}
+.texte{max-width:22.5em;text-wrap:pretty}
+.petit{font-weight:500;font-size:var(--t-petit);line-height:1.55;letter-spacing:.02em}
+.montant{font-family:var(--montants);font-variant-numeric:tabular-nums;letter-spacing:0}
+
+section{position:relative;padding-block:100px}
+.d{margin-left:calc(var(--fil) + var(--ecart));margin-right:var(--marge)}
+.fil{position:absolute;left:var(--fil);top:0;bottom:0;width:1px;background:var(--cuivre)}
+.claire{background:var(--givre);color:var(--nuit)}
+.claire .fil{background:var(--cuivre-fonce)}
+.duo{display:grid;grid-template-columns:calc(var(--fil) - var(--marge) - 40px) 1fr;column-gap:calc(40px + var(--ecart));margin-inline:var(--marge);align-items:start}
+.note{text-align:right;color:var(--brume)}.claire .note{color:var(--ardoise)}
+.note b{font-weight:500;color:var(--givre)}.claire .note b{color:var(--nuit)}
+
+/* Premier écran */
+.une{min-height:900px;padding-block:96px 190px}
+.une .signe{display:block;fill:currentColor;height:150px;width:119.8px;margin-left:calc(var(--fil) - 50.5px)}
+.une .fil{top:274px}
+.une h1{margin-top:150px}.une p{margin-top:28px}
+.lien{position:relative;display:inline-block;margin-top:40px;padding:7px 0;color:inherit;text-decoration:none;font:inherit;letter-spacing:inherit;background:none;border:0;cursor:pointer}
+.lien svg{position:absolute;left:calc(-1*var(--ecart) - 2px);top:-40px;overflow:visible;fill:none;stroke:var(--cuivre);pointer-events:none}
+.lien rect{fill:var(--nuit);stroke:none}
+.lien path{transition:d var(--court) var(--courbe)}
+.lien:is(:hover,:focus-visible) .large path{d:path("M2.5 0C2.5 8 2.5 12 2.5 16C2.5 36 24 43 62 43H214C264 43 270 109 220 124C130 150 2.5 158 2.5 250")}
+.lien:is(:hover,:focus-visible) .etroit path{d:path("M2.5 0C2.5 8 2.5 12 2.5 16C2.5 36 12 43 34 43H176C220 43 226 106 182 119C100 141 2.5 148 2.5 220")}
+.lien:focus-visible{outline:1px solid var(--givre);outline-offset:10px;border-radius:2px}
+.lien .etroit,.detour{display:none}
+
+/* Les huit couleurs : la toile à gauche, les codes à droite */
+.bandes{padding:0}
+.toile{position:absolute;left:0;top:0;height:100%;width:calc(var(--fil) - var(--ecart))}
+.bande{position:relative;background:var(--f);color:var(--e)}
+.teinte{position:relative;margin-left:calc(var(--fil) + var(--ecart));margin-right:var(--marge);min-height:200px;padding-block:44px;display:grid;grid-template-columns:1fr 218px;column-gap:36px;align-items:center}
+.teinte p{max-width:24em;margin-top:2px}
+.teinte dl{font-size:.9375rem;line-height:1.75;white-space:nowrap}
+.bande .fil{background:var(--c)}
+.plein{position:absolute;left:calc(-1*var(--ecart) - 7px);top:50%;margin-top:-90px;fill:var(--c)}
+
+/* Versions claire et sombre */
+.encadre{background:var(--voile);padding:34px 36px 36px;margin-top:44px;border-radius:2px;max-width:560px}
+.encadre p{margin-top:8px}
+.roles{padding-top:96px}.roles li{padding-block:3px}
+.champ{margin-top:36px;max-width:480px}
+.champ label{display:block}
+.champ input,.champ textarea{display:block;width:100%;margin-top:8px;padding:13px 18px;font:inherit;letter-spacing:inherit;color:var(--givre);background:var(--nuit-claire);border:0;border-bottom:1px solid var(--brume);border-radius:2px 2px 0 0;resize:none;outline:0}
+.champ :is(input,textarea):focus{box-shadow:inset 0 -2px var(--givre)}
+.champ ::placeholder{color:var(--brume);opacity:1}
+.erreur{display:flex;gap:10px;align-items:center;margin-top:10px}
+.erreur svg{flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.sombre{padding-bottom:200px}.sombre .lien{margin-top:44px}
+
+/* Dosage */
+.chiffre{font:400 var(--t-chiffre)/1 var(--titres);font-feature-settings:"lnum";letter-spacing:0;margin-left:-.02em}
+
+/* Graphiques */
+.tableau{padding-bottom:100px}
+.haut{position:relative}.haut .fil{top:-100px}
+.trace{position:relative;margin-left:var(--fil);margin-right:var(--marge)}
+.trace svg{display:block;width:100%;overflow:visible;fill:none}
+.trace text{font:500 14px var(--texte);letter-spacing:.02em;fill:var(--nuit)}
+table{border-collapse:collapse;width:100%;max-width:560px}
+th{font-weight:500;text-align:right;padding:0 0 10px}td{text-align:right;padding:6px 0}
+th:first-child,td:first-child{text-align:left}
+td i{display:inline-block;width:44px;height:3px;margin-right:16px;vertical-align:.28em}
+.regards{display:grid;grid-template-columns:repeat(4,1fr);column-gap:36px}
+.regards i{display:block;height:9px;margin-bottom:8px;border-radius:2px}
+.regards figcaption{margin-top:18px}
+.regards figcaption span{display:block;font-weight:400;color:var(--ardoise)}.nuit .regards figcaption span{color:var(--brume)}
+.nuit{padding-block:88px}
+
+/* Papier */
+.papier{background:var(--nuit-claire);padding-bottom:0;overflow:hidden}
+.objets{position:relative;margin-top:72px}
+.objet{position:relative;display:flex;align-items:center;margin-bottom:72px}
+.objet .petit{margin-left:44px;max-width:22em;color:var(--voile)}
+.carte{position:relative;flex:none;width:476px;height:308px;margin-left:calc(var(--fil) - 181px)}
+.carte svg{position:absolute;fill:currentColor}
+.recto{background:var(--nuit);color:var(--givre)}.recto svg{left:245px;bottom:48px;height:104px;width:83px}
+.recto+p{position:relative}
+.papier .fil{z-index:1}
+.dessus{z-index:2;box-shadow:0 0 0 9px var(--nuit-claire);background:var(--givre);color:var(--nuit)}
+.verso .titre{position:absolute;left:245px;top:56px;font-size:23px}
+.verso .petit{position:absolute;left:245px;bottom:48px;margin:0;color:inherit;max-width:none}
+.lettre{width:546px;height:660px;margin-left:calc(var(--fil) - 207.5px)}
+.lettre::before{content:"";position:absolute;left:207px;top:0;bottom:0;width:1px;background:var(--nuit)}
+.lettre svg{left:177px;top:56px;height:92px;width:73.5px;background:var(--givre);outline:9px solid var(--givre)}
+.lettre div{position:absolute;left:271px;right:36px;top:214px;font-size:15px;line-height:1.7}
+.lettre div p+p{margin-top:1.1em}
+.objet:last-child{margin-bottom:0;align-items:flex-start}.objet:last-child .petit{padding-top:56px}
+
+/* Paires */
+.paires{margin-top:56px}
+.paires li{display:grid;grid-template-columns:var(--fil) 1fr;align-items:stretch}
+.paires .petit{padding-right:40px;align-self:center;text-align:right}
+.paires .petit span{font-weight:400;color:var(--ardoise)}
+.paires div{padding:19px var(--ecart);min-height:69px}
+.perd{margin-top:100px}
+
+/* Le signe */
+.fonds{display:grid;grid-template-columns:1fr 1fr}
+.fonds>div{position:relative;height:460px}
+.fonds svg{position:absolute;left:38%;top:112px;height:200px;width:159.7px;margin-left:-67px;fill:currentColor}
+.fonds p{position:absolute;left:38%;bottom:40px;margin-left:-28px}
+.fonds .court{height:250px}
+.sig{position:absolute;left:24%;top:76px;height:var(--h);--h:56px}
+.sig svg{position:static;margin:0;display:block;height:var(--h);width:calc(var(--h)*.7986)}
+.sig .titre{position:absolute;margin:0;white-space:nowrap;line-height:0;bottom:auto;left:calc(var(--h)*1.1316);font-size:calc(var(--h)*.3794);top:calc(var(--h)*.6806);transform:translateY(-.492em)}
+.court .petit{left:24%;margin-left:0}
+
+@media(max-width:1160px){.une .d{margin-right:3vw}.regards{grid-template-columns:1fr 1fr;row-gap:44px}.teinte{grid-template-columns:1fr}.teinte dl{margin-top:14px}}
+@media(max-width:1060px){.objet{display:block}.objet .petit{margin:24px 0 0 calc(var(--fil) + var(--ecart))}.verso .petit{margin:0}.objet:last-child .petit{padding:0 0 60px}.lettre{height:560px}}
+@media(max-width:860px){
+  :root{--marge:26px;--fil:26px;--ecart:26px}
+  section{padding-block:76px}
+  .une{min-height:760px;padding-block:64px 150px}
+  .une .signe{height:112px;width:89.4px;margin-left:26px}
+  .une .fil{top:316px}
+  .une .detour{display:block;position:absolute;left:26px;top:196px;width:38px;height:120px;fill:none;stroke:var(--cuivre)}
+  .une h1{margin-top:104px}.une .d{margin-right:var(--marge)}
+  .lien .large{display:none}.lien .etroit{display:block}
+  .bandes{padding:0}.toile{display:none}
+  .teinte{padding-block:36px}
+  .duo{display:block;margin-inline:calc(var(--fil) + var(--ecart)) var(--marge)}
+  .note{text-align:left}.roles{padding:0 0 32px}
+  .haut .fil{top:-76px}
+  .encadre{padding:26px 24px 28px}
+  .regards{column-gap:26px;margin-top:28px}
+  table{font-size:1rem}td+td,th+th{padding-left:14px}td i{width:20px;margin-right:10px}td:first-child{white-space:nowrap}
+  .objets{margin-top:52px}
+  .carte{width:auto;height:auto;margin:0 0 0 26px}
+  .recto,.verso{aspect-ratio:85/55;margin-right:26px}
+  .recto{margin-left:0;margin-right:0}
+  .recto svg{left:52px;bottom:26px;height:84px;width:67px}
+  .verso .titre{left:26px;top:30px;font-size:18px}.verso .petit{left:26px;bottom:24px}
+  .lettre{height:600px;margin-left:0}
+  .lettre::before{left:26px}.lettre svg{left:52px;top:36px;outline:0}.lettre div{left:52px;right:26px;top:160px}
+  .paires li{display:block}.paires .petit{padding:18px 26px 8px 52px;text-align:left}.paires div{padding-inline:52px 26px}
+  .fonds{grid-template-columns:1fr}.fonds>div{height:340px}.fonds svg{top:64px;height:160px;width:127.8px;margin-left:0;left:52px}
+  .fonds p,.court .petit{left:52px;margin-left:0;bottom:32px}.fonds .court{height:200px}.sig{left:52px;top:52px;--h:min(48px,calc((100vw - 78px)/6.1))}
+  .sig svg{height:var(--h);width:calc(var(--h)*.7986)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="logo" viewBox="0 0 805 1008"><path fill-rule="evenodd" d="M203 0H476V21C417.2 21 392 33.6 392 84V315H457.52C525.08 315 574 353.22 574 406C574 440.09 553.59 468.1 520.94 483.67C570.01 498.83 602 535.15 602 581C602 641.9 545.55 686 467.6 686H392V771.63C355.16 765.24 319.57 753.09 287 734.93V84C287 33.6 261.8 21 203 21ZM449.52 336H392V476H449.52C485.18 476 511 446.6 511 406C511 365.4 485.18 336 449.52 336ZM459.6 497H392V665H459.6C501.59 665 532 629.72 532 581C532 532.28 501.59 497 459.6 497Z"/><path d="M392 887.91V987H616C725.62 987 763 938 777 875H805L791 1008H196V987C259.7 987 287 974.4 287 924V870.91C321.26 880.07 356.51 885.69 392 887.91Z"/><path d="M259 211.23C169.65 266.52 112 369.66 112 490C112 666.4 259.49 805 455 805C596.96 805 696 710.5 728 630H770C742 750.12 615.65 861 427 861C185.75 861 0 700.84 0 497C0 344.07 105.13 216.21 259 164.55Z"/><path d="M742 217L749 385H721C693.37 281.37 595.6 170.92 420 168.06V140.04C536.92 141.22 659.65 171.9 742 217Z"/></symbol>
+<symbol id="plein" viewBox="0 0 15 180"><path d="M7 0C7 46 0 54 0 90S7 134 7 180H8C8 134 15 126 15 90S8 46 8 0Z"/></symbol>
+</defs></svg>
+
+<main>
+<section class="une">
+  <div class="fil"></div>
+  <svg class="signe" role="img" aria-label="Les cents billions"><use href="#logo"/></svg>
+  <svg class="detour" viewBox="0 0 38 120" aria-hidden="true"><path d="M37.7 0C37.7 56 .5 60 .5 120"/></svg>
+  <div class="d">
+    <h1 class="titre t1"><span>Six</span> <span>bleus,</span><br>un <span>cuivre</span></h1>
+    <p class="chapo">Les bleus tiennent la page. Le cuivre y passe une fois, en un seul fil.</p>
+    <a class="lien" href="#couleurs">Voir les huit couleurs
+      <svg class="large" width="290" height="250" aria-hidden="true"><rect width="5" height="250"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 24 81.5 62 81.5H214C256 81.5 260 112 220 124C130 150 2.5 158 2.5 250"/></svg>
+      <svg class="etroit" width="250" height="220" aria-hidden="true"><rect width="5" height="220"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 12 81.5 34 81.5H176C214 81.5 218 108 182 119C100 141 2.5 148 2.5 220"/></svg>
+    </a>
+  </div>
+</section>
+
+<section class="bandes" id="couleurs" aria-label="Les huit couleurs">
+  <div class="bande" style="--f:var(--nuit);--e:var(--givre);--c:var(--cuivre)">
+    <div class="fil"></div>
+    <div class="teinte"><div><h2 class="titre t2"><span>Nuit</span></h2><p class="petit">Le fond. Elle couvre presque tout l’écran.</p></div>
+      <dl class="montant"><dd>#0A1730</dd><dd>10, 23, 48</dd><dd>oklch(0.209 0.053 262)</dd></dl></div>
+    <div class="teinte"><svg class="plein" width="15" height="180" aria-hidden="true"><use href="#plein"/></svg><div><h2 class="titre t2"><span>Cuivre</span></h2><p class="petit">Le fil, sur les bleus sombres. Grossi ici pour montrer sa couleur.</p></div>
+      <dl class="montant"><dd>#D48257</dd><dd>212, 130, 87</dd><dd>oklch(0.685 0.117 48)</dd></dl></div>
+  </div>
+  <div class="bande" style="--f:var(--nuit-claire);--e:var(--givre);--c:var(--cuivre)">
+    <div class="fil" style="bottom:9px"></div>
+    <div class="teinte"><div><h2 class="titre t2"><span>Nuit</span> <span>claire</span></h2><p class="petit">Un panneau, un champ, une table sous les papiers.</p></div>
+      <dl class="montant"><dd>#192C54</dd><dd>25, 44, 84</dd><dd>oklch(0.300 0.077 263)</dd></dl></div>
+  </div>
+  <div class="bande" style="--f:var(--ardoise);--e:var(--givre)">
+    <div class="teinte"><div><h2 class="titre t2"><span class="l bord">Ardoise</span></h2><p class="petit">Le texte secondaire sur fond clair. Ici, le fil passe dessous&nbsp;: il ne se lirait pas.</p></div>
+      <dl class="montant"><dd>#3F557F</dd><dd>63, 85, 127</dd><dd>oklch(0.451 0.074 263)</dd></dl></div>
+  </div>
+  <div class="bande" style="--f:var(--brume);--e:var(--nuit)">
+    <div class="teinte"><div><h2 class="titre t2"><span>Brume</span></h2><p class="petit">Le texte secondaire sur fond sombre, et le trait des champs.</p></div>
+      <dl class="montant"><dd>#8FA0BF</dd><dd>143, 160, 191</dd><dd>oklch(0.703 0.049 262)</dd></dl></div>
+  </div>
+  <div class="bande" style="--f:var(--voile);--e:var(--nuit);--c:var(--cuivre-fonce)">
+    <div class="fil" style="top:9px"></div>
+    <div class="teinte"><div><h2 class="titre t2"><span class="v bord">Voile</span></h2><p class="petit">Un encadré sur fond clair, le quadrillage d’un graphique.</p></div>
+      <dl class="montant"><dd>#CBD5E7</dd><dd>203, 213, 231</dd><dd>oklch(0.871 0.027 262)</dd></dl></div>
+  </div>
+  <div class="bande" style="--f:var(--givre);--e:var(--nuit);--c:var(--cuivre-fonce)">
+    <div class="fil"></div>
+    <div class="teinte"><div><h2 class="titre t2"><span>Givre</span></h2><p class="petit">Les mots sur la nuit. Le fond de tout ce qui se lit longtemps.</p></div>
+      <dl class="montant"><dd>#E6EBF5</dd><dd>230, 235, 245</dd><dd>oklch(0.939 0.015 264)</dd></dl></div>
+    <div class="teinte"><svg class="plein" width="15" height="180" aria-hidden="true"><use href="#plein"/></svg><div><h2 class="titre t2"><span>Cuivre</span> <span class="p">foncé</span></h2><p class="petit">Le même fil, sur les bleus clairs.</p></div>
+      <dl class="montant"><dd>#8D481F</dd><dd>141, 72, 31</dd><dd>oklch(0.480 0.108 48)</dd></dl></div>
+  </div>
+  <canvas class="toile" role="img" aria-label="Une toile tissée, simulée, dont les fils passent de Nuit à Givre."></canvas>
+</section>
+
+<section class="claire">
+  <div class="fil"></div>
+  <div class="duo">
+    <ul class="note petit roles"><li>Fond <b>Givre</b></li><li>Encadré <b>Voile</b></li><li>Texte <b>Nuit</b></li><li>Notes <b>Ardoise</b></li><li>Fil <b>Cuivre foncé</b></li></ul>
+    <div>
+      <h2 class="titre t2"><span>Sur</span> <span class="p">fond</span> <span>clair</span></h2>
+      <p class="chapo" style="margin-top:20px">Un compte rendu, un devis, un mode d’emploi&nbsp;: ce que vous lisez longtemps est clair.</p>
+      <p class="texte" style="margin-top:1.7em">Le site lit le tableau, le tableau nourrit le plan, et chacun retrouve la même valeur au même endroit. Le texte est en Nuit, jamais en noir.</p>
+      <div class="encadre"><h3 class="titre t3"><span class="l bord">À</span> <span>retenir</span></h3><p>Un seul encadré par page. Voile le détache du fond sans ajouter de couleur.</p></div>
+      <p class="petit" style="margin-top:26px;color:var(--ardoise)">Une note, une date ou une source passe en Ardoise.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sombre">
+  <div class="fil"></div>
+  <div class="duo">
+    <ul class="note petit roles"><li>Fond <b>Nuit</b></li><li>Champ <b>Nuit claire</b></li><li>Texte <b>Givre</b></li><li>Aide et trait <b>Brume</b></li><li>Fil <b>Cuivre</b></li></ul>
+    <div>
+      <h2 class="titre t2"><span>Sur</span> <span class="p">fond</span> <span>sombre</span></h2>
+      <p class="chapo" style="margin-top:20px">Le site, une ouverture, un écran d’accueil&nbsp;: ce que vous voyez en premier est sombre.</p>
+      <form novalidate onsubmit="return false">
+        <div class="champ"><label class="petit" for="adresse">Votre adresse</label><input id="adresse" type="email" autocomplete="off" placeholder="prenom@exemple.fr"></div>
+        <div class="champ"><label class="petit" for="besoin">Ce qui vous ralentit</label><textarea id="besoin" rows="2" aria-invalid="true" aria-describedby="manque"></textarea>
+          <p class="erreur petit" id="manque"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2L16.5 15.5H1.5ZM9 7V11M9 12.8V13.6"/></svg>Il manque une phrase pour vous répondre.</p></div>
+        <button class="lien" type="submit">Envoyer votre demande
+          <svg class="large" width="290" height="250" aria-hidden="true"><rect width="5" height="250"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 24 81.5 62 81.5H214C256 81.5 260 112 220 124C130 150 2.5 158 2.5 250"/></svg>
+          <svg class="etroit" width="250" height="220" aria-hidden="true"><rect width="5" height="220"/><path d="M2.5 0C2.5 20 2.5 30 2.5 40C2.5 68 12 81.5 34 81.5H176C214 81.5 218 108 182 119C100 141 2.5 148 2.5 220"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="fil"></div>
+  <div class="d">
+    <h2 class="titre t2"><span>Un</span> <span class="p">pixel</span> <span>suffit</span></h2>
+    <p class="chiffre" style="margin-top:44px">0,07&nbsp;%</p>
+    <p class="texte" style="margin-top:24px">C’est la part du fil sur un écran de 1&nbsp;440&nbsp;pixels&nbsp;: un seul pixel de large. Rare, il se remarque. Répété, il devient un décor.</p>
+  </div>
+</section>
+
+<section class="claire tableau">
+  <div class="haut">
+    <div class="fil"></div>
+    <div class="d">
+      <h2 class="titre t2"><span class="l">Le</span> <span class="t">tableau</span> de <span>bord</span></h2>
+      <p class="texte" style="margin-top:20px;padding-bottom:36px">Cinq bleus comparent. Le cuivre montre la courbe à suivre, et elle seule.</p>
+    </div>
+  </div>
+  <div class="trace" id="trace" role="img" aria-label="Six courbes d’exemple. Cinq sont bleues ou grises. La sixième, en cuivre foncé, part du bas et finit en haut."></div>
+  <div class="d">
+    <p class="petit" style="margin-top:20px;color:var(--ardoise)">Formes d’exemple, sans données réelles.</p>
+    <table style="margin-top:56px">
+      <thead><tr class="petit"><th scope="col">Série</th><th scope="col">Sur clair</th><th scope="col">Sur sombre</th></tr></thead>
+      <tbody id="series"></tbody>
+    </table>
+  </div>
+  <div class="duo" style="margin-top:88px">
+    <p class="note petit"><b>Les six couleurs vues par quatre regards.</b><br>Plus l’écart est grand, plus elles se séparent.</p>
+    <div class="regards" data-serie="clair"></div>
+  </div>
+</section>
+<section class="nuit">
+  <div class="duo">
+    <p class="note petit"><b>La même série, sur Nuit.</b></p>
+    <div class="regards" data-serie="sombre"></div>
+  </div>
+</section>
+
+<section class="papier">
+  <div class="fil"></div>
+  <div class="d"><h2 class="titre t2"><span>Sur</span> le <span class="p">papier</span></h2>
+  <p class="texte" style="margin-top:20px">Le fil passe sur la première carte, sous la seconde. Simulation à l’écran, sans essai d’imprimeur.</p></div>
+  <div class="objets">
+    <div class="objet"><div class="carte recto"><svg role="img" aria-label="Le signe"><use href="#logo"/></svg></div><p class="petit">Recto. Nuit en encre préparée, signe laissé dans le blanc du papier, fil doré à chaud.</p></div>
+    <div class="objet"><div class="carte verso dessus"><p class="titre"><span>Les</span> <span>cents</span><br><span>billions</span></p><p class="petit">Sites web, plans 3D,<br>automatisation, visuels</p></div><p class="petit">Verso. Papier blanc froid, une seule encre, aucun cuivre.</p></div>
+    <div class="objet"><div class="carte lettre dessus"><svg role="img" aria-label="Le signe"><use href="#logo"/></svg><div><p>Madame, Monsieur,</p><p>Vous avez un site, des tableaux et des plans. Il leur manque un lien&nbsp;: un même chiffre y est encore recopié à la main.</p><p>Vous trouverez dans les pages suivantes l’ordre des travaux, ce que chacun change pour vous, et ce que vous gardez tel quel.</p></div></div><p class="petit">Lettre. La version en une couleur&nbsp;: le signe, le texte et le fil sont en Nuit.</p></div>
+  </div>
+</section>
+
+<section class="claire" style="padding-inline:0">
+  <h2 class="titre t2 d"><span>Ce</span> <span>qui</span> se <span class="l">lit</span></h2>
+  <ul class="paires" id="lit"></ul>
+  <h2 class="titre t2 d perd"><span>Ce</span> <span>qui</span> se <span class="p">perd</span></h2>
+  <ul class="paires" id="perd"></ul>
+</section>
+
+<section style="padding-bottom:88px">
+  <div class="fil" style="bottom:9px"></div>
+  <div class="d"><h2 class="titre t2"><span>Un</span> <span>signe,</span><br><span>une</span> <span>couleur</span></h2>
+  <p class="texte" style="margin-top:20px">Givre sur les bleus sombres, Nuit sur les bleus clairs. Jamais de cuivre dans le signe&nbsp;: il reste dans la page.</p></div>
+</section>
+<div class="fonds">
+  <div style="background:var(--nuit-claire);color:var(--givre)"><svg role="img" aria-label="Le signe en Givre"><use href="#logo"/></svg><p class="petit">Givre sur Nuit claire</p></div>
+  <div style="background:var(--nuit);color:var(--givre)"><svg role="img" aria-label="Le signe en Givre"><use href="#logo"/></svg><p class="petit">Givre sur Nuit</p></div>
+  <div style="background:var(--givre);color:var(--nuit)"><svg role="img" aria-label="Le signe en Nuit"><use href="#logo"/></svg><p class="petit">Nuit sur Givre</p></div>
+  <div style="background:var(--voile);color:var(--nuit)"><svg role="img" aria-label="Le signe en Nuit"><use href="#logo"/></svg><p class="petit">Nuit sur Voile</p></div>
+  <div class="court" style="background:var(--nuit);color:var(--brume)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div><p class="petit">Discret&nbsp;: Brume sur Nuit</p></div>
+  <div class="court" style="background:var(--givre);color:var(--ardoise)"><div class="sig" role="img" aria-label="Les cents billions"><svg><use href="#logo"/></svg><p class="titre"><span>Les</span> <span>cents</span> <span>billions</span></p></div><p class="petit">Discret&nbsp;: Ardoise sur Givre</p></div>
+</div>
+</main>
+
+<script src="construction/couleurs-outils.js"></script>
+<script>
+const $=s=>document.querySelector(s),css=n=>getComputedStyle(document.documentElement).getPropertyValue('--'+n).trim().toUpperCase();
+const P={Nuit:css('nuit'),'Nuit claire':css('nuit-claire'),Ardoise:css('ardoise'),Brume:css('brume'),Voile:css('voile'),Givre:css('givre'),Cuivre:css('cuivre'),'Cuivre foncé':css('cuivre-fonce')};
+const fr=(n,d=2)=>(Math.floor(n*10**d+1e-9)/10**d).toFixed(d).replace('.',',');
+
+/* Séries de graphiques */
+const SERIE=[['Outremer','#405B9E','#4F79CE'],['Nuit, Givre',P.Nuit,P.Givre],['Cendre','#6F7585','#8D94A4'],['Azur','#6983CE','#9EBBFF'],['Fumée','#404755','#5F6575'],['Cuivre',P['Cuivre foncé'],P.Cuivre]];
+$('#series').innerHTML=SERIE.map(([n,a,b])=>`<tr><td><i style="background:${a}"></i>${n}</td><td class="montant">${a}</td><td class="montant">${b}</td></tr>`).join('');
+for(const r of document.querySelectorAll('.regards')){
+  const s=SERIE.map(x=>x[r.dataset.serie==='clair'?1:2]);
+  r.innerHTML=T.VUES.map(v=>`<figure>${s.map(h=>`<i style="background:${T.vue(h,v)}"></i>`).join('')}<figcaption class="petit">${v==='normale'?'Vue normale':v[0].toUpperCase()+v.slice(1)}<span class="montant">Écart mini ${fr(T.pire(s,[v])[0],1)}</span></figcaption></figure>`).join('');
+  void(r.dataset.serie,T.VUES.concat('gris').map(v=>v+' '+T.pire(s,[v]).map(x=>x.toFixed?x.toFixed(1):x).join('/')).join(' | '),'contraste mini',Math.min(...s.map(h=>T.contraste(h,r.dataset.serie==='clair'?P.Givre:P.Nuit))).toFixed(2));
+}
+
+/* Le tracé : le fil de la page tourne et devient la sixième courbe */
+const COURBES=[[0,[250,236,196,206,190,164,122,104]],[1,[128,150,176,146,158,196,178,164]],[3,[196,172,116,92,128,180,232,222]],[2,[62,86,104,186,232,240,266,280]],[4,[288,296,262,254,290,298,326,338]]],FIL=[352,342,326,294,212,120,66,44];
+const FORMES=[(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5"/>`,(x,y)=>`<path d="M${x-4} ${y-4}h8v8h-8Z"/>`,(x,y)=>`<path d="M${x} ${y-6}l5.5 6-5.5 6-5.5-6Z"/>`,(x,y)=>`<path d="M${x} ${y-5.5}l5.5 9.5h-11Z"/>`,(x,y)=>`<path d="M${x} ${y+5.5}l5.5-9.5h-11Z"/>`];
+function trace(){
+  const W=$('#trace').clientWidth,petit=W<560,H=400,x0=petit?26:64,x1=W-(petit?92:120),pas=(x1-x0)/7;
+  const lisse=p=>p.map(([x,y],i)=>{if(!i)return`${x} ${y}`;const [a,b]=p[i-1],h=(x-a)/3,d=k=>k<=0||k>=p.length-1?0:(p[k+1][1]-p[k-1][1])/(p[k+1][0]-p[k-1][0]);return`C${a+h} ${b+h*d(i-1)} ${x-h} ${y-h*d(i)} ${x} ${y}`}).join('');
+  let s=[28,140,252,364].map(y=>`<path d="M${x0} ${y+.5}H${x1}" stroke="${P.Voile}"/>`).join('');
+  for(const [k,ys] of COURBES){const c=SERIE[k][1],p=ys.map((y,i)=>[x0+i*pas,y]);s+=`<path d="M${lisse(p)}" stroke="${c}" stroke-width="2.5"/><g fill="${c}">${p.filter((_,i)=>i%2).map(q=>FORMES[k](...q)).join('')}</g><text x="${x1+18}" y="${ys[7]+5}">${k===1?'Nuit':SERIE[k][0]}</text>`}
+  const f=FIL.map((y,i)=>[x0+i*pas,y]),d=lisse(f);
+  s+=`<path d="M${d}" stroke="${P.Givre}" stroke-width="12"/><path d="M.5 0V${FIL[0]-24}C.5 ${FIL[0]-6} 8 ${FIL[0]} 26 ${FIL[0]}H${x0}" stroke="${P['Cuivre foncé']}"/><path d="M${d}" stroke="${P['Cuivre foncé']}" stroke-width="2.5"/><text x="${x1+18}" y="${FIL[7]+5}">Cuivre</text>`;
+  $('#trace').innerHTML=`<svg height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${s}</svg>`;
+}
+
+/* La toile : un sergé fin éclairé par la gauche. Chaque fil de trame prend la couleur de sa bande ; l'ombre reste bleue. */
+function toile(){
+  const c=$('.toile'),r=Math.min(2,devicePixelRatio||1),W=Math.round(c.clientWidth*r),H=Math.round(c.clientHeight*r);if(!W)return;
+  c.width=W;c.height=H;const x=c.getContext('2d'),im=x.createImageData(W,H),o=im.data,p=6.5*r,TAU=Math.PI*2;
+  const TONS=['Nuit','Nuit claire','Ardoise','Brume','Voile','Givre'].map(n=>T.rgb(P[n]).map(T.lin)),bord=[...document.querySelectorAll('.bande')].map(e=>e.offsetTop*r);
+  const al=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)},seuil=[.5,.17,.83,.33,.67],rang=[];
+  for(let j=0;j*p<H+p;j++){const y=(j+.5)*p;let k=5;while(k&&bord[k]>y)k--;const h=k<5?(bord[k+1]-y)/p:99,b=k?(y-bord[k])/p:99;if(h<9&&.5-h/18>seuil[j%5])k++;else if(b<9&&.5-b/18>1-seuil[j%5])k--;rang.push(TONS[k])}
+  const G=new Float32Array(4097);for(let i=0;i<4097;i++)G[i]=T.gam(i/4096)*255;
+  for(let y=0,n=0;y<H;y++){const j=Math.floor(y/p),fy=y/p-j-.5,c1=rang[j],a=al(j),dos=1-Math.pow(Math.abs(fy*2),3)*.42-fy*.34;
+    for(let X=0;X<W;X++,n+=4){
+      const s=((X/p-j)%4+4)%4/4,flot=Math.pow(Math.max(0,Math.sin(Math.PI*Math.min(1,Math.max(0,(s-.1)/.9)))),.45);
+      let l=dos*(.5+.56*flot)+.14*(.5-s);
+      l+=Math.sin(TAU*(X*.55+y*1.1)/(3.1*r)+a*6)*.05+(a-.5)*.13;
+      l*=1.13-.2*X/W+.05*Math.sin(X/W*4.2+y/H*9);
+      const o1=Math.min(1,Math.max(0,l)),w=1+Math.max(0,l-1)*1.3;
+      for(let k=0;k<3;k++){const q=c1[k]*[.2,.26,.36][k];o[n+k]=G[Math.min(4096,(q+(c1[k]-q)*o1)*w*4096|0)]}
+      o[n+3]=255}}
+  x.putImageData(im,0,0);
+}
+
+/* Paires : le contraste affiché est calculé ici */
+const paire=(t,f)=>`<li><p class="petit">${t} sur ${f}<br><span class="montant">${fr(T.contraste(P[t],P[f]))}</span></p><div style="color:${P[t]};background:${P[f]}">Vous avez un site, des tableaux et des plans.</div></li>`;
+$('#lit').innerHTML=[['Givre','Nuit'],['Givre','Nuit claire'],['Givre','Ardoise'],['Brume','Nuit'],['Nuit','Brume'],['Nuit','Voile'],['Ardoise','Voile'],['Ardoise','Givre'],['Nuit','Givre']].map(x=>paire(...x)).join('');
+$('#perd').innerHTML=[['Cuivre foncé','Nuit'],['Ardoise','Nuit'],['Cuivre','Brume'],['Brume','Givre'],['Cuivre','Givre']].map(x=>paire(...x)).join('');
+
+const tout=()=>{trace();toile()};tout();document.fonts.ready.then(tout);
+let att;addEventListener('resize',()=>{clearTimeout(att);att=setTimeout(tout,150)});
+
+/* Contrôle : polices chargées, rien qui déborde */
+document.fonts.ready.then(()=>{
+  void([...document.fonts].filter(f=>!/secours/.test(f.family)).map(f=>`${f.family} ${f.weight} ${f.status}`).join(' | '));
+  void('largeur',document.documentElement.scrollWidth,'fenêtre',innerWidth,'hauteur',document.documentElement.scrollHeight);
+  for(const e of document.querySelectorAll('.titre,.texte,.chapo,.petit,dl,table'))if(e.getBoundingClientRect().right-parseFloat(getComputedStyle(e).paddingRight)>innerWidth-12||e.scrollWidth>e.clientWidth+4&&!e.closest('.sig'))void('déborde :',e.textContent.trim().slice(0,40),Math.round(e.getBoundingClientRect().right));
+});
+</script>
+</body>
+</html>
