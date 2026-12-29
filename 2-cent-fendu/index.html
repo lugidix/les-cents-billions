@@ -32,7 +32,7 @@
   --t2:clamp(min(2.5rem,10.2vw),1.757rem + 3.05vw,5.25rem);
   --t3:clamp(1.75rem,1.471rem + 1.143vw,2.75rem);
   --chapeau:clamp(1.3125rem,1.196rem + .476vw,1.625rem);
-  --texte:1.0625rem;--petit:.8125rem;
+  --texte:1.0625rem;--petit:.875rem;
   --trancher:cubic-bezier(.86,0,.07,1);
   --vide:6px;--rang:96px;--axe:48px;
   --pile-l:19vw;--cote-l:7.6vw;--pile-v:15.8vw;--cote-v:7vw; /* le logo tient toujours dans sa demi-page */
@@ -91,6 +91,15 @@ a,button{-webkit-tap-highlight-color:transparent}
 .cote .nom{left:0;font-size:calc(var(--h)*.4445)}
 .immense{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 
+/* Trois volumes : le titre crie, le bloc parle, la note murmure */
+.note{--n:1.25;gap:4px}
+.note .t3{font-family:var(--lecture);font-weight:560;font-size:var(--chapeau);line-height:1.35;font-variation-settings:"SHRP" 0;text-transform:none}
+/* Le silence : un seul signe, plus grand que la page, aucun mot. La fente reste sur l’axe */
+.silence{position:relative;height:74vw;overflow:hidden}
+.silence .immense{width:124vw;height:124vw}
+.source{display:inline-grid;place-items:center;min-height:44px;padding:4px 20px;background:var(--malachite);color:var(--poudre);font-weight:560;text-decoration:none;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.source:hover,.source:focus-visible{background:var(--poudre);color:var(--profonde)}
+
 /* Boutons et liens en bloc : la couleur change en 160 ms, rien d’autre */
 .bouton,.commandes button,.code{appearance:none;border:0;border-radius:0;margin:0;cursor:pointer;text-decoration:none;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
 .bouton{display:inline-grid;place-items:center;min-height:72px;padding:0 44px;background:var(--profonde);color:var(--poudre);font:560 var(--texte)/1.2 var(--lecture);text-align:center;clip-path:var(--biseau)}
@@ -126,11 +135,12 @@ a,button{-webkit-tap-highlight-color:transparent}
 .rangs a>span{display:grid;grid-template-columns:1fr auto;align-items:baseline;column-gap:24px;align-content:center;height:var(--rang);padding:0 32px;background:var(--profonde);color:var(--poudre);transition:background-color .16s var(--trancher),color .16s var(--trancher)}
 .rangs li:nth-child(n+7) a>span{grid-template-columns:auto 1fr}
 .rangs li:nth-child(n+7) .quoi{text-align:right;order:2}
-.rangs a:hover>span,.rangs a:focus-visible>span{background:var(--malachite)}
+.rangs a:hover>span{background:var(--malachite)}
+.rangs a:focus-visible>span{background:var(--poudre);color:var(--profonde)}
 .rangs li:last-child a,.rangs li:nth-child(6) a{padding-bottom:0}
 
 /* ---------- 8. Tête de chapitre : le mot est scié sur l’axe ---------- */
-.verbe{position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(3*var(--rang));overflow:hidden}
+.verbe{position:relative;isolation:isolate;display:grid;place-items:center;min-height:calc(4*var(--rang));overflow:hidden}
 .verbe::after{content:"";position:absolute;inset:0 auto 0 calc(50% - 3px);width:var(--vide);background:var(--joint)}
 .volet{position:absolute;inset:0;z-index:2;pointer-events:none}
 
@@ -148,13 +158,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 .alignement .cote{position:relative}
 #construction .bloc{min-height:43vw} /* proportions de la figure : l’emblème n’est jamais rogné */
 .accord .dessous{--h:min(136px,9.4vw)}
-.libre{display:grid;place-items:center;position:relative;background:var(--joint);padding:calc(var(--h)*.25)}
-.libre>div{background:var(--poudre)}
+/* Zone vide : quatre carrés de 8 modules, posés entre le logo et le bord. Aucun cadre ne touche les lettres */
+.libre{display:grid;place-items:center;position:relative;background:var(--joint);color:var(--profonde);padding:calc(var(--h)*.25)}
 .libre .dessous .nom{margin-bottom:-.147em} /* le vide se mesure depuis les lettres, pas depuis la ligne */
-.libre .petit{position:absolute;color:var(--profonde)}
-.libre .petit:nth-of-type(1){top:calc(var(--h)*.125);translate:0 -50%}.libre .petit:nth-of-type(2){bottom:calc(var(--h)*.125);translate:0 50%}
-.libre .petit:nth-of-type(3){left:calc(var(--h)*.125);translate:-50% 0}.libre .petit:nth-of-type(4){right:calc(var(--h)*.125);translate:50% 0}
-#vide .bloc:last-child .petit:nth-of-type(n+3){display:none} /* trop étroit pour l’étiquette */
+.libre .cote svg{margin-left:calc(var(--h)*-.0625)} /* et depuis le dos du C, pas depuis son carré */
+.libre .petit{position:absolute;display:grid;place-items:center;width:calc(var(--h)*.25);height:calc(var(--h)*.25);background:var(--veine);line-height:1}
+.libre .petit:nth-of-type(1){top:0}.libre .petit:nth-of-type(2){bottom:0}
+.libre .petit:nth-of-type(3){left:0}.libre .petit:nth-of-type(4){right:0}
+#vide .bloc:last-child .petit{font-size:0} /* carré trop étroit pour son étiquette : le voisin la porte */
 .faute{padding:28px 16px 22px;align-content:space-between}
 .faute svg:not(.picto){width:148px;height:148px;margin:auto}
 .faute p,.etat{display:flex;align-items:center;justify-content:center;gap:12px;margin:0;font-weight:560;line-height:1.25;text-align:left}
@@ -271,14 +282,14 @@ a,button{-webkit-tap-highlight-color:transparent}
 .s-image{width:100%;height:calc(var(--u)*576)}
 .s-forme{height:calc(var(--u)*576);display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*48)}
 .s-champs{width:100%;display:grid;grid-template-columns:1fr 1fr;justify-items:center}
-.s-champs>div{width:calc(var(--u)*480);display:grid;gap:calc(var(--u)*10);font-size:calc(var(--u)*14);font-weight:560}
+.s-champs>div{width:calc(var(--u)*480);display:grid;gap:calc(var(--u)*10);font-size:calc(var(--u)*17);font-weight:560}
 .s-champs i,.t-champ i{display:grid;align-items:center;height:calc(var(--u)*72);padding:0 calc(var(--u)*24);background:var(--poudre);color:var(--malachite);font-style:normal;font-weight:350;font-size:calc(var(--u)*17)}
 .tel{width:min(390px,100%)}
 .tel .toile{display:grid;grid-template-rows:calc(var(--u)*72) 1fr;grid-auto-rows:calc(var(--u)*120);gap:calc(var(--u)*6);font-size:calc(var(--u)*17);line-height:1.5}
 .t-barre{display:flex;justify-content:space-between;align-items:center;padding:0 calc(var(--u)*24);font-weight:560}
 .t-tete{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*40)}
 .t-bloc{display:grid;justify-items:center;align-content:center;gap:calc(var(--u)*4)}
-.t-champ{width:calc(100% - var(--u)*48);display:grid;gap:calc(var(--u)*8);font-size:calc(var(--u)*13);font-weight:560}
+.t-champ{width:calc(100% - var(--u)*48);display:grid;gap:calc(var(--u)*8);font-size:calc(var(--u)*16);font-weight:560}
 .t-champ i{background:var(--malachite);color:var(--poudre);height:calc(var(--u)*64)}
 
 /* Formulaire réel */
@@ -328,8 +339,8 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 .r-table th,.r-table td{padding:0 calc(var(--u)*24);text-align:right;font-size:calc(var(--u)*15)}
 .r-table th:first-child{text-align:left}
 .r-table tbody th{font-weight:400}
-.r-table thead th{background:var(--joint)}
-.r-table tbody tr:nth-child(even){background:var(--joint)}
+.r-table thead th{background:var(--veine)}
+.r-table tbody tr:nth-child(odd){background:var(--joint)} /* la dernière ligne reste claire : elle ne se confond pas avec le vide */
 
 /* Carte : 85 × 55 mm */
 .carte{width:min(510px,100% - 8px)}.tranche{display:block;width:min(510px,100% - 8px);height:14px}
@@ -337,9 +348,9 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 .v-axe{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*5);font-size:calc(var(--u)*2.75);line-height:1.5}
 .v-axe p:first-child{text-align:right}
 
-/* Devis : A4, en millimètres. --k agrandit le texte sur téléphone */
-.devis{--k:1;width:min(794px,100%)}
-.devis .toile{display:grid;grid-template-rows:auto auto 1fr auto auto auto auto;gap:calc(var(--u)*1.6);background:var(--papier);color:var(--profonde);font-size:calc(var(--u)*3.7*var(--k));line-height:1.45}
+/* Devis : A4, en millimètres. Sur téléphone, la feuille s’allonge pour rester lisible */
+.devis{width:min(794px,100%)}
+.devis .toile{display:grid;grid-template-rows:auto auto 1fr auto auto auto auto;gap:calc(var(--u)*1.6);background:var(--papier);color:var(--profonde);font-size:calc(var(--u)*3.7);line-height:1.45}
 .d-tete{height:calc(var(--u)*46);display:grid;place-items:center}
 .d-deux{display:grid;grid-template-columns:1fr 1fr;column-gap:calc(var(--u)*1.6)}
 .d-deux>div{padding:calc(var(--u)*6) calc(var(--u)*12)}
@@ -347,14 +358,14 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 .d-ligne{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 calc(var(--u)*12)}
 .d-ligne b{display:block}
 .d-ligne>:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.d-entete{font-size:calc(var(--u)*3*var(--k));font-weight:560;color:var(--malachite)}
+.d-entete{font-weight:560;color:var(--malachite)}
 .d-total{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
 .d-total>div{min-height:calc(var(--u)*32);display:grid;align-content:center;gap:calc(var(--u)*1.5);padding:0 calc(var(--u)*12)}
 .d-total .j p{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
 .d-total .p{text-align:center}.d-total .gros{font-weight:700;font-variant-numeric:tabular-nums lining-nums}
 .d-signer{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*1.6)}
 .d-signer>div{height:calc(var(--u)*34);padding:calc(var(--u)*4) calc(var(--u)*12)}
-.devis .d-pied{padding:calc(var(--u)*3) calc(var(--u)*12) calc(var(--u)*5);font-size:calc(var(--u)*2.9*var(--k));text-align:center}
+.devis .d-pied{padding:calc(var(--u)*3) calc(var(--u)*12) calc(var(--u)*5);text-align:center}
 
 /* Présentation */
 .e-deux{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--u)*18)}
@@ -364,16 +375,14 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 .e-semaines p{font-size:calc(var(--u)*54)}.e-semaines b{line-height:1}
 
 /* ---------- 15. Retenir ---------- */
-.regles .bloc{--n:2;gap:8px}
-.finale{position:relative;height:80vw;overflow:hidden;display:grid;place-items:center}
-.finale .immense{width:106.667vw;height:106.667vw;color:var(--profonde)}
-.finale>div{position:relative;display:grid;justify-items:center;gap:26px;width:36vw}
+.regles .bloc{--n:1.5;gap:4px}
 .fichiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .fichiers a{display:block;padding:0 0 var(--vide);color:inherit;text-decoration:none}
 .fichiers li:not(:nth-child(3n+1)) a{padding-left:var(--vide)}
 .fichiers li:nth-child(n+4) a{padding-bottom:0}
-.fichiers span{display:grid;place-items:center;height:var(--rang);background:var(--profonde);color:var(--poudre);font-weight:560;text-align:center;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
-.fichiers a:hover span,.fichiers a:focus-visible span{background:var(--poudre);color:var(--profonde)}
+.fichiers span{display:grid;place-items:center;height:var(--rang);padding:0 8px;background:var(--poudre);color:var(--malachite);font-weight:560;text-align:center;transition:background-color .16s var(--trancher),color .16s var(--trancher)}
+.fichiers a:hover span,.fichiers a:focus-visible span{background:var(--profonde);color:var(--poudre)}
+.fichiers b{font-weight:inherit}
 .m-seul{display:none}
 
 /* ---------- 15 bis. Tablette et A4 : deux moitiés plus étroites ---------- */
@@ -402,7 +411,11 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   .rangs li a,.rangs li:nth-child(6) a{padding:0 0 var(--vide)!important}.rangs li:last-child a{padding-bottom:0!important}
   .rangs a>span,.rangs li:nth-child(n+7) a>span{grid-template-columns:1fr;justify-items:center;padding:0 16px;row-gap:2px}
   .rangs .quoi,.rangs li:nth-child(n+7) .quoi{order:2;text-align:center}
-  .verbe{min-height:calc(2*var(--rang))}
+  .verbe{min-height:calc(2.5*var(--rang))}
+  /* L’axe est couché : le haut répond au bas, la page coupe le signe à droite */
+  .silence{height:130vw}.silence .immense{left:-16vw;width:190vw;height:190vw;transform:translateY(-50%)}
+  .note{--n:1.25}.regles .bloc{--n:1.25;padding-block:20px}
+  .mesure text{font-size:76px}
   .table>div{column-gap:22px}
   .nombre{gap:32px}.nombre .chiffre{font-size:45vw;line-height:.84}.nombre .chiffre span{display:block}.nombre .chiffre i{display:none}
   .coupe{gap:var(--vide)}.coupe .bloc{height:86vw}
@@ -427,7 +440,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   .forme{padding-inline:12px}
   .scene{height:calc(5*var(--rang))}.scenes .scene{height:calc(5*var(--rang))}
   .commandes button{min-height:72px;padding:0 14px}
-  .commandes{grid-template-columns:minmax(0,1fr)}.scenes .commandes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .commandes{grid-template-columns:minmax(0,1fr)}.scenes .commandes{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
   .graphe{width:200px}
   .duo{gap:0}.duo .bloc{--nm:1.5;padding-top:28px;padding-bottom:28px;align-content:center}
   #phrases>.deux:first-child{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -437,13 +450,16 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   .fond-page{padding:56px 24px}
   .choix{grid-template-columns:repeat(2,minmax(0,1fr))}.choix span{min-height:144px}
   .champs{gap:28px}
-  .devis{--k:1.36}.devis .toile{line-height:1.36}
-  .d-tete{height:calc(var(--u)*38)}.d-deux>div,.d-ligne,.devis .d-pied,.d-total>div,.d-signer>div{padding-inline:calc(var(--u)*8)}
-  .d-signer>div{height:calc(var(--u)*24)}
-  .fond-page:has(.devis){padding-inline:0}
-  .finale{grid-template-columns:100%;height:auto;padding-top:88px;overflow:hidden;gap:64px;justify-items:start}
-  .finale .immense{position:static;transform:none;order:1;margin:0 0 -13.333vw -3.333vw}
-  .finale>div{width:100%;padding:0 24px}
+  .devis{aspect-ratio:auto;container-type:normal}
+  .devis .toile{--u:2px;position:relative;inset:auto;gap:0;font-size:15px}
+  .d-tete{height:104px}.d-deux>div,.d-ligne,.devis .d-pied,.d-total>div,.d-signer>div{padding-inline:16px}
+  .d-deux>div{padding-block:20px}.d-ligne{padding-block:11px}.d-total{gap:0}.d-total>div{padding-block:18px}
+  .d-total,.d-signer{grid-template-columns:minmax(0,1fr)}.d-total .gros{font-size:30px}
+  .d-signer{gap:6px}.d-signer>div{height:88px;padding-block:14px}.devis .d-pied{padding-block:18px}
+  .fond-page:has(.devis){padding-inline:12px}
+  /* Maquettes réduites : le texte garde 14 px au moins */
+  .v-axe{font-size:calc(var(--u)*3.6)}
+  .ecrans .dit{font-size:calc(var(--u)*72)!important}.e-semaines p{font-size:calc(var(--u)*70)}
   /* Rapport : disposition pour téléphone, une colonne */
   .rapport{aspect-ratio:auto;container-type:normal}
   .rapport .toile{--u:1px;position:relative;inset:auto;grid-template-rows:none;font-size:15px}
@@ -455,7 +471,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   .r-parts>div{flex-direction:column}.r-parts span{flex:none!important;height:64px;grid-template-columns:52px 1fr;justify-items:start;align-items:center;padding:0 16px}.r-parts b{font-size:24px}
   .r-table th,.r-table td{padding:14px 10px;font-size:14px}.r-table th:first-child{padding-left:14px}
 }
-@media (max-width:360px){:root{--t2:10.2vw}#scene-transition .t1{font-size:14.4cqw}#phrases .t2{padding-inline:8px}.jauge{--h:78cqw}.axe a{font-size:13px;padding:0 10px}.commandes button{font-size:15px}}
+@media (max-width:360px){:root{--t2:10.2vw}#scene-transition .t1{font-size:14.4cqw}#phrases .t2{padding-inline:8px}.jauge{--h:78cqw}.axe a{font-size:14px;padding:0 10px}.commandes button,.fichiers span{font-size:15px}}
 
 /* ---------- 17. Mouvement réduit, impression ---------- */
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -471,7 +487,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   .bloc,.verbe,.image,.scene,.format:not(.page),.deux:not(.scenes),.quatre,.dosage,.douze,.mur,.trame,.rangs{break-inside:avoid}
   .verbe,.t2,.legende{break-after:avoid}
   .scenes .bloc{min-height:200px}
-  .ouverture{height:560px}.finale{height:720px}
+  .ouverture{height:560px}.silence{height:720px;break-inside:avoid}
   .page{width:640px}.devis{width:520px}
 }
 </style>
@@ -557,37 +573,36 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="comprendre" aria-labelledby="t-comprendre">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-comprendre">Comprendre</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Trancher le problème.</p><p class="bloc p chapeau" style="--n:1">Livrer la réponse.</p></div>
   </header>
 
   <div class="pile" id="agence">
-    <h3 class="bloc m t2" style="--n:3">Un expert par&nbsp;domaine.<br>Une&nbsp;seule équipe.</h3>
+    <h3 class="bloc p t2" style="--n:3">Un expert par&nbsp;domaine.<br>Une&nbsp;seule équipe.</h3>
     <div class="deux">
-      <div class="bloc p" style="--n:1.5"><h4 class="t3">Site web</h4><p class="court">Dessiner, coder, mettre en ligne.</p></div>
-      <div class="bloc p" style="--n:1.5"><h4 class="t3">Plan 3D</h4><p class="court">Mesurer, modéliser, montrer.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Site web</h4><p class="court">Dessiner, coder, mettre en ligne.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Plan 3D</h4><p class="court">Mesurer, modéliser, montrer.</p></div>
     </div>
     <svg class="image" viewBox="0 0 1280 768" role="img" aria-label="Un seul bloc de pierre, creusé de quatre niches. Chacune porte un objet taillé : une page de site, une maison, des barres de graphique, une affiche."><use href="#niches"/></svg>
     <div class="deux">
-      <div class="bloc p" style="--n:1.5"><h4 class="t3">Automatisation</h4><p class="court">Relier les tableaux, compter dans Power&nbsp;BI.</p></div>
-      <div class="bloc p" style="--n:1.5"><h4 class="t3">Visuel</h4><p class="court">Composer, décliner, imprimer.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Automatisation</h4><p class="court">Relier les tableaux, compter dans Power&nbsp;BI.</p></div>
+      <div class="bloc m" style="--n:1.5"><h4 class="t3">Visuel</h4><p class="court">Composer, décliner, imprimer.</p></div>
     </div>
     <div class="deux">
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Travailler à&nbsp;distance</h4><p class="texte">Se parler en ligne. Partager les fichiers, les décisions et la relecture. Le lieu ne change rien&nbsp;: la même équipe suit la demande, du premier message à la remise.</p></div>
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Répondre ensemble</h4><p class="texte">Confier chaque domaine à son expert. Relire à plusieurs avant l’envoi. Remettre un seul travail, signé d’un seul nom. Quatre niches, une même pierre.</p></div>
+      <div class="bloc p haut" style="--n:3.5"><h4 class="t3">Travailler à&nbsp;distance</h4><p class="texte">Se parler en ligne. Partager les fichiers, les décisions et la relecture. Le lieu ne change rien&nbsp;: la même équipe suit la demande, du premier message à la remise.</p></div>
+      <div class="bloc p haut" style="--n:3.5"><h4 class="t3">Répondre ensemble</h4><p class="texte">Confier chaque domaine à son expert. Relire à plusieurs avant l’envoi. Remettre un seul travail, signé d’un seul nom&nbsp;: celui de l’équipe entière.</p></div>
     </div>
   </div>
 
   <div class="pile" id="idee">
-    <h3 class="bloc p t2" style="--n:2">Fendre un&nbsp;cent</h3>
+    <h3 class="bloc m t2" style="--n:2">Fendre un&nbsp;cent</h3>
     <div class="deux clair">
       <div class="bloc c" style="--n:6;gap:28px"><svg viewBox="-640 -640 1280 1280" width="300" height="300" aria-hidden="true" class="fm"><path d="M0 -640C324 -532.6 478.8 -418.7 600 -200C445 -256.4 284.9 -312.5 70 -320L-70 -320C-174.7 -312.7 -240 -205 -240 0C-240 205 -174.7 312.7 -70 320L70 320C284.9 312.5 445 256.4 600 200C478.8 418.7 324 532.6 0 640C-324 532.6 -560 355 -560 0C-560 -355 -324 -532.6 0 -640Z"/></svg><h4 class="t3">Une masse</h4><p class="court">C, comme cents.<br>Et cent, en chiffres romains.</p></div>
-      <div class="bloc c" style="--n:6;gap:28px"><svg viewBox="-640 -640 1280 1280" width="300" height="300" aria-hidden="true"><use href="#embleme" class="fm" x="-640" y="-640" width="1280" height="1280"/><path class="fp" d="M-12 -640H12L70 -320H-70ZM-70 320H70L12 640H-12Z"/></svg><h4 class="t3">Une coupe</h4><p class="court">La barre du ¢.<br>Pas ajoutée&nbsp;: enlevée.</p></div>
+      <div class="bloc c" style="--n:6;gap:28px"><svg viewBox="-640 -640 1280 1280" width="300" height="300" aria-hidden="true"><use href="#embleme" class="fm" x="-640" y="-640" width="1280" height="1280"/><path class="fp" d="M-12 -640H12L70 -320H-70ZM-70 320H70L12 640H-12Z"/></svg><h4 class="t3">Une coupe</h4><p class="court">La barre du ¢,<br>creusée dans la masse.</p></div>
     </div>
-    <div class="bloc m" style="--n:3">
+    <div class="bloc m" style="--n:3.5">
       <dl class="table">
-        <div><dt class="chapeau">Voir un dos et deux lames</dt><dd class="chapeau">Lire des métiers, une équipe</dd></div>
-        <div><dt class="chapeau">Voir une fente</dt><dd class="chapeau">Lire le verbe trancher</dd></div>
-        <div><dt class="chapeau">Voir un signe immense</dt><dd class="chapeau">Lire l’ampleur du nom</dd></div>
+        <div><dt class="chapeau">Un dos et deux lames</dt><dd class="chapeau">Des métiers, une équipe</dd></div>
+        <div><dt class="chapeau">Une fente</dt><dd class="chapeau">Le verbe trancher</dd></div>
+        <div><dt class="chapeau">Un signe immense</dt><dd class="chapeau">L’ampleur du nom</dd></div>
       </dl>
     </div>
   </div>
@@ -595,15 +610,17 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   <div class="bloc p nombre" id="nom" style="--n:5">
     <h3 class="chapeau">Écrire le nom en chiffres</h3>
     <p class="chiffre" role="img" aria-label="Cent billions : 100 suivi de douze zéros"><span>100</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span><i>&nbsp;</i><span>000</span></p>
-    <p class="court">En français, un billion vaut mille milliards. En anglais, il vaut un milliard&nbsp;: garder ce motif pour les pages en français.</p>
+    <p class="court">En français, un billion vaut mille milliards. Cent billions s’écrivent donc avec quatorze zéros. En anglais, «&nbsp;billion&nbsp;» vaut un milliard&nbsp;: garder ce motif pour les pages en français.</p>
+    <a class="source" href="https://fr.wikipedia.org/wiki/%C3%89chelles_longue_et_courte">Vérifier le calcul</a>
   </div>
+
+  <div class="silence c"><svg class="immense fm" aria-hidden="true"><use href="#embleme"/></svg></div>
 </section>
 
 <!-- ==================== 2. SIGNER ==================== -->
 <section class="chapitre" id="signer" aria-labelledby="t-signer">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-signer">Signer</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Poser l’emblème et le nom.</p><p class="bloc p chapeau" style="--n:1">Choisir la version du support.</p></div>
   </header>
 
   <div class="deux clair" id="versions">
@@ -611,26 +628,26 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="bloc c" style="--n:5;--nm:2"><div class="cote" style="--h:min(96px,var(--cote-l));color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
   </div>
   <div class="deux">
-    <div class="bloc p" style="--n:2"><h3 class="t3">Empiler</h3><p class="court">Écran d’accueil, affiche, carte, couverture.</p></div>
-    <div class="bloc p" style="--n:2"><h3 class="t3">Aligner</h3><p class="court">Barre de site, courriel, bas de page.</p></div>
+    <div class="bloc p note"><h3 class="t3">Placer le nom dessous</h3><p class="court">Écran d’accueil, affiche, carte, couverture.</p></div>
+    <div class="bloc p note"><h3 class="t3">Placer le nom à côté</h3><p class="court">Barre de site, courriel, bas de page.</p></div>
   </div>
   <div class="deux">
     <div class="bloc m" style="--n:5;--nm:4"><div class="dessous deux-lignes" style="--h:min(220px,38vw)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents<br>billions</p></div></div>
     <div class="bloc m" style="--n:5;--nm:4"><svg width="300" height="300" role="img" aria-label="L’emblème seul"><use href="#embleme"/></svg></div>
   </div>
   <div class="deux">
-    <div class="bloc p" style="--n:2"><h3 class="t3">Couper en&nbsp;deux lignes</h3><p class="court">Téléphone, story, support étroit. Aucune autre coupe.</p></div>
-    <div class="bloc p" style="--n:2"><h3 class="t3">Poser l’emblème seul</h3><p class="court">Une fois le nom déjà vu. Seul, il ne dit pas «&nbsp;billions&nbsp;».</p></div>
+    <div class="bloc p note"><h3 class="t3">Écrire sur deux lignes</h3><p class="court">Téléphone, story, support étroit. Aucune autre coupe.</p></div>
+    <div class="bloc p note"><h3 class="t3">Poser l’emblème seul</h3><p class="court">Une fois le nom déjà vu. Seul, il ne dit pas «&nbsp;billions&nbsp;».</p></div>
   </div>
 
   <div class="deux clair" id="construction">
     <figure class="bloc c" style="--n:6;--nm:4"><svg class="mesure" viewBox="-1000 -860 2000 1720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Hauteur de l’emblème : 32 modules, répartis en 8, 16 et 8"><path class="fj" d="M-2400 -640H2400V-320H-2400ZM-2400 320H2400V640H-2400Z"/><use href="#embleme" class="fm" x="-640" y="-640" width="1280" height="1280"/><text x="-790" y="-460">8 u</text><text x="-790" y="20">16 u</text><text x="-790" y="500">8 u</text><text x="790" y="-460">8 u</text><text x="790" y="20">16 u</text><text x="790" y="500">8 u</text></svg></figure>
     <figure class="bloc c" style="--n:6;--nm:2.5"><div class="alignement" style="--h:min(96px,var(--cote-l))"><div class="cote" style="--h:inherit;color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">Hauteur des lettres&nbsp;: 10&nbsp;u, l’ouverture du C</p></figure>
   </div>
-  <div class="bloc p" style="--n:2"><h3 class="t3">Mesurer en&nbsp;modules</h3><p class="court">1&nbsp;u = la hauteur de l’emblème divisée par 32. Les pointes du C donnent la hauteur du nom.</p></div>
+  <div class="bloc m note"><h3 class="t3">Mesurer en&nbsp;modules</h3><p class="court">1&nbsp;u = la hauteur de l’emblème divisée par 32. Les pointes du&nbsp;C donnent la hauteur du&nbsp;nom.</p></div>
 
   <div class="clair pile" id="accords">
-    <h3 class="bloc p t2" style="--n:2">Garder huit accords</h3>
+    <h3 class="bloc p t2" style="--n:2">Choisir parmi huit&nbsp;accords</h3>
     <div class="quatre accord">
       <div class="bloc" style="--n:4;background:var(--malachite);color:var(--poudre)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Poudre sur Malachite</p></div>
       <div class="bloc" style="--n:4;background:var(--poudre);color:var(--malachite)"><div class="dessous"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><p class="petit">Malachite sur Poudre</p></div>
@@ -648,14 +665,13 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="proteger" aria-labelledby="t-proteger">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-proteger">Protéger</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Laisser du vide autour.</p><p class="bloc p chapeau" style="--n:1">Ne rien changer dedans.</p></div>
   </header>
 
   <div class="deux clair" id="vide">
-    <div class="bloc c" style="--n:5;--nm:4"><div class="libre" style="--h:min(216px,var(--pile-v))"><div><div class="dessous" style="--h:inherit;color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
-    <div class="bloc c" style="--n:5;--nm:2"><div class="libre" style="--h:min(92px,var(--cote-v))"><div><div class="cote" style="--h:inherit;color:var(--malachite)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
+    <div class="bloc c" style="--n:5;--nm:4"><div class="libre" style="--h:min(216px,var(--pile-v))"><div><div class="dessous" style="--h:inherit"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
+    <div class="bloc c" style="--n:5;--nm:2"><div class="libre" style="--h:min(92px,var(--cote-v))"><div><div class="cote" style="--h:inherit"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p><p class="petit">8&nbsp;u</p></div></div>
   </div>
-  <div class="bloc p" style="--n:2"><h3 class="t3">Laisser huit modules</h3><p class="court">Un quart de la hauteur de l’emblème, de chaque côté. Aucun texte, aucun bord, aucune image dans cette zone.</p></div>
+  <div class="bloc p note"><h3 class="t3">Laisser huit modules de vide</h3><p class="court">Un quart de la hauteur de l’emblème, de chaque côté. Aucun texte, aucun bord, aucune image dans cette zone.</p></div>
 
   <div class="pile" id="taille">
     <div class="quatre">
@@ -664,7 +680,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
       <div class="bloc m taille"><div class="reel" style="align-items:center"><svg width="48" height="48" aria-hidden="true"><use href="#embleme"/></svg></div><p class="court"><b>48&nbsp;px, ou 14&nbsp;mm imprimés</b><br>logo.svg</p></div>
       <div class="bloc m taille"><div class="reel" style="align-items:center"><svg width="32" height="32" aria-hidden="true"><use href="#petit"/></svg><svg width="24" height="24" aria-hidden="true"><use href="#petit"/></svg><svg width="16" height="16" aria-hidden="true"><use href="#petit"/></svg></div><p class="court"><b>En dessous, jusqu’à 16&nbsp;px</b><br>petit.svg</p></div>
     </div>
-    <div class="bloc p" style="--n:2"><h3 class="t3">Changer de&nbsp;dessin en&nbsp;petit</h3><p class="court">Sous 48&nbsp;px, prendre petit.svg&nbsp;: sa fente est plus large. Broderie, tampon et gravure fine&nbsp;: même fichier.</p></div>
+    <div class="bloc m note"><h3 class="t3">Changer de fichier sous 48&nbsp;px</h3><p class="court">Prendre petit.svg&nbsp;: sa fente est plus large. Broderie, tampon et gravure fine&nbsp;: même fichier.</p></div>
   </div>
 
   <div class="clair pile" id="fautes">
@@ -686,7 +702,6 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="ecrire" aria-labelledby="t-ecrire">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-ecrire">Écrire</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Annoncer en capitales.</p><p class="bloc p chapeau" style="--n:1">Expliquer en minuscules.</p></div>
   </header>
 
   <div class="deux coupe" id="police" role="img" aria-label="Une même lettre S, coupée sur l’axe : bouts adoucis à gauche, bouts tranchés à droite">
@@ -704,7 +719,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="cran"><span class="t3">Ranger</span><span class="t3"><i data-taille>38</i>&nbsp;px</span></div>
     <div class="cran"><span class="chapeau">Introduire</span><span class="chapeau"><i data-taille>25</i>&nbsp;px</span></div>
     <div class="cran"><span class="texte">Expliquer</span><span class="texte"><i data-taille>17</i>&nbsp;px</span></div>
-    <div class="cran"><span class="petit">Préciser</span><span class="petit"><i data-taille>13</i>&nbsp;px</span></div>
+    <div class="cran"><span class="petit">Préciser</span><span class="petit"><i data-taille>14</i>&nbsp;px</span></div>
   </div>
 
   <div class="quatre" id="graisses">
@@ -739,7 +754,6 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="colorer" aria-labelledby="t-colorer">
   <header class="pile">
     <div class="verbe p"><h2 class="t1" id="t-colorer">Colorer</h2></div>
-    <div class="deux"><p class="bloc m chapeau" style="--n:1">Tailler une seule pierre.</p><p class="bloc m chapeau" style="--n:1">N’ajouter aucun accent.</p></div>
   </header>
 
   <div class="dosage" id="dosage" role="img" aria-label="Place de chaque ton : Malachite 60 %, Malachite profonde 22 %, Poudre 8 %, les cinq autres 2 % chacun">
@@ -788,25 +802,26 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
   </div>
 
   <div class="pile" id="imprimer">
-    <h3 class="bloc p t2" style="--n:2">Imprimer sans&nbsp;perdre</h3>
+    <h3 class="bloc p t2" style="--n:2">Imprimer sans&nbsp;perte</h3>
     <div class="deux">
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Demander une épreuve</h4><p class="texte">Les valeurs CMJN de cette page sont calculées pour un papier couché. Aucune n’a encore été imprimée. Faire contrôler le cyan&nbsp;: cinq points changent le vert.</p></div>
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Préférer le&nbsp;ton&nbsp;direct</h4><p class="texte">Sur papier non couché, l’encre s’éteint&nbsp;: Malachite perd un quart de sa vivacité. Choisir alors une encre unique sur un nuancier réel, à la lumière du jour.</p></div>
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Toucher la&nbsp;coupe</h4><p class="texte">Papier épais, mat et froid. Tranche teintée en Malachite. Emblème gaufré à sec. Ni dorure, ni vernis, ni coin arrondi, ni papier crème.</p></div>
-      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Tenir en&nbsp;une&nbsp;encre</h4><p class="texte">Malachite, Malachite profonde ou noir, à 100&nbsp;%. Sans gris ni trame. Tampon, gravure, fax ou facture&nbsp;: la forme suffit.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Demander une épreuve</h4><p class="texte">Les valeurs CMJN de cette page sont calculées pour un papier couché. Aucune n’a encore été imprimée. Faire contrôler le cyan&nbsp;: cinq points de moins changent le vert.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Préférer le&nbsp;ton&nbsp;direct</h4><p class="texte">Une encre déjà mélangée, choisie sur un nuancier réel, à la lumière du jour. En quatre encres, sur papier non couché, Malachite perdrait plus d’un quart de sa vivacité, selon le calcul.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Choisir le&nbsp;papier</h4><p class="texte">Papier épais, mat et froid. Tranche teintée en Malachite. Emblème gaufré à sec. Ni dorure, ni vernis, ni coin arrondi, ni papier crème.</p></div>
+      <div class="bloc m haut" style="--n:3.5"><h4 class="t3">Imprimer en&nbsp;une&nbsp;encre</h4><p class="texte">Malachite, Malachite profonde ou noir, à 100&nbsp;%. Sans gris ni trame. Tampon, gravure, fax ou facture&nbsp;: la forme suffit.</p></div>
     </div>
   </div>
+
+  <div class="silence p"><svg class="immense" aria-hidden="true"><use href="#embleme"/></svg></div>
 </section>
 
 <!-- ==================== 6. TAILLER ==================== -->
 <section class="chapitre" id="tailler" aria-labelledby="t-tailler">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-tailler">Tailler</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Couper droit.</p><p class="bloc p chapeau" style="--n:1">Garder l’axe.</p></div>
   </header>
 
   <svg class="image" viewBox="0 0 1280 720" role="img" aria-label="Deux blocs de pierre taillée, séparés par une coupe. Les veines passent de l’un à l’autre à la même hauteur."><use href="#blocs"/></svg>
-  <div class="bloc p" style="--n:2"><h3 class="t3">Montrer la&nbsp;coupe</h3><p class="court">Deux blocs, une même pierre. Les veines se suivent de chaque côté.</p></div>
+  <div class="bloc p note"><h3 class="t3">Montrer la&nbsp;coupe</h3><p class="court">Deux blocs, une même pierre. Les veines se suivent de chaque côté.</p></div>
 
   <div class="pile" id="grille">
     <h3 class="bloc m t2" style="--n:2">Poser douze colonnes</h3>
@@ -819,15 +834,15 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="quatre">
       <div class="bloc p forme" style="--n:4"><i style="width:6px;height:120px;background:var(--poudre)"></i><h4 class="t3">6&nbsp;px</h4><p class="court">Le vide entre deux blocs. Il remplace le filet.</p></div>
       <div class="bloc p forme" style="--n:4"><i style="width:120px;height:96px;background:var(--poudre)"></i><h4 class="t3">96&nbsp;px</h4><p class="court">Le rang. Les hauteurs vont de demi en demi.</p></div>
-      <div class="bloc p forme" style="--n:4"><i style="width:120px;height:96px;background:var(--poudre);clip-path:var(--biseau)"></i><h4 class="t3">45°</h4><p class="court">Deux coins opposés, 20&nbsp;px. Pour ce qui se clique.</p></div>
+      <div class="bloc p forme" style="--n:4"><i style="width:120px;height:96px;background:var(--poudre);clip-path:var(--biseau)"></i><h4 class="t3">45°</h4><p class="court">Deux coins opposés, 20&nbsp;px. Pour les boutons.</p></div>
       <div class="bloc p forme" style="--n:4"><svg width="60" height="120" viewBox="-70 -640 140 320" preserveAspectRatio="none" style="color:var(--poudre)" aria-hidden="true"><path d="M-12 -640H12L70 -320H-70Z"/></svg><h4 class="t3">La lame</h4><p class="court">La fente du logo. Elle ouvre les écrans.</p></div>
     </div>
   </div>
 
   <svg class="image" id="veine" viewBox="0 0 1280 576" role="img" aria-label="Motif de veines anguleuses, en miroir de chaque côté de l’axe, comme une plaque de pierre ouverte en livre"><use href="#veines"/></svg>
   <div class="deux">
-    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Ouvrir en&nbsp;livre</h3><p class="texte">Le marbrier fend une plaque, puis ouvre les deux faces comme un livre. Les veines se répondent. Le motif reprend ce geste&nbsp;: une moitié dessinée, l’autre en miroir.</p></div>
-    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Garder l’échelle</h3><p class="texte">Dix bandes au plus par moitié, coudées à 45°. Alterner foncé et moyen, une veine claire de loin en loin. Serrées, elles feraient un maillot ou un code-barres.</p></div>
+    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Ouvrir en&nbsp;livre</h3><p class="texte">Le marbrier scie deux plaques voisines, puis les ouvre comme un livre. Les veines se répondent. Le motif reprend ce geste&nbsp;: une moitié dessinée, l’autre en miroir.</p></div>
+    <div class="bloc m haut" style="--n:3.5"><h3 class="t3">Espacer les&nbsp;bandes</h3><p class="texte">Dix bandes au plus par moitié, coudées à 45°. Alterner foncé et moyen, une veine claire de loin en loin. Serrées, elles feraient un maillot ou un code-barres.</p></div>
   </div>
 
   <div class="pile" id="regle-image">
@@ -854,14 +869,13 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-manque"/></svg><p class="court">Corriger</p></div>
     <div class="bloc p"><svg class="picto grand" aria-hidden="true"><use href="#i-valide"/></svg><p class="court">Valider</p></div>
   </div>
-  <div class="bloc m" style="--n:2"><h3 class="t3">Découper les&nbsp;pictogrammes</h3><p class="court">Grille de 96, masse pleine, vide de 6, coupe à 45°. Toujours avec un mot.</p></div>
+  <div class="bloc m note"><h3 class="t3">Dessiner un pictogramme</h3><p class="court">Grille de 96, masse pleine, vide de 6, coupe à 45°. Toujours avec un mot.</p></div>
 </section>
 
 <!-- ==================== 7. OUVRIR ==================== -->
 <section class="chapitre" id="ouvrir" aria-labelledby="t-ouvrir">
   <header class="pile">
     <div class="verbe p"><h2 class="t1" id="t-ouvrir">Ouvrir</h2></div>
-    <div class="deux"><p class="bloc m chapeau" style="--n:1">Écarter les deux moitiés.</p><p class="bloc m chapeau" style="--n:1">Ne bouger rien d’autre.</p></div>
   </header>
 
   <!-- Entrer -->
@@ -872,7 +886,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     </div>
   </div>
   <div class="commandes"><button type="button" id="rejouer-entree">Rejouer l’entrée</button><button type="button" id="ralentir-entree" class="ralentir">Ralentir l’entrée</button></div>
-  <div class="bloc m" style="--n:2"><h3 class="t3">Entrer&nbsp;: 1&nbsp;600&nbsp;ms</h3><p class="court">Fendre un bloc plein, reculer, montrer le C, ouvrir le nom. Une fois par visite.</p></div>
+  <div class="bloc m note"><h3 class="t3">Entrer&nbsp;: 1&nbsp;600&nbsp;ms</h3><p class="court">Fendre un bloc plein, reculer, montrer le C, ouvrir le nom. Une fois par visite.</p></div>
 
   <!-- Passer -->
   <div class="scene" id="scene-transition" role="group" aria-label="Passage entre deux écrans">
@@ -880,7 +894,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="ecran sombre" id="ecran-verbes" hidden><p class="t1">Trancher<span class="pendant">.</span><br>Livrer<span class="pendant">.</span><br>Tenir<span class="pendant">.</span></p></div>
   </div>
   <div class="commandes"><button type="button" id="rejouer-transition">Passer à l’autre écran</button><button type="button" id="ralentir-transition" class="ralentir">Ralentir le passage</button></div>
-  <div class="bloc m" style="--n:2"><h3 class="t3">Passer&nbsp;: 640&nbsp;ms</h3><p class="court">Couper l’écran sur l’axe. Découvrir le suivant, déjà en place.</p></div>
+  <div class="bloc m note"><h3 class="t3">Passer&nbsp;: 640&nbsp;ms</h3><p class="court">Couper l’écran sur l’axe. Découvrir le suivant, déjà en place.</p></div>
 
   <!-- Attendre et charger -->
   <div class="deux scenes">
@@ -892,7 +906,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
         </div>
       </div>
       <div class="commandes"><button type="button" id="rejouer-attente">Arrêter l’attente</button><button type="button" id="ralentir-attente" class="ralentir">Ralentir l’attente</button></div>
-      <div class="bloc m" style="--n:2"><h3 class="t3">Attendre&nbsp;: 1&nbsp;920&nbsp;ms</h3><p class="court">Fermer la fente, la rouvrir. Toujours finir ouvert.</p></div>
+      <div class="bloc m note"><h3 class="t3">Attendre&nbsp;: 1&nbsp;920&nbsp;ms</h3><p class="court">Fermer la fente, la rouvrir. Toujours finir ouvert.</p></div>
     </div>
     <div class="pile">
       <div class="scene" id="scene-chargement" role="group" aria-label="Chargement avec progression">
@@ -906,7 +920,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
         <div class="ecran ouvert" id="ecran-ouvert" hidden><p class="t2">Résoudre</p><p class="chapeau">Un expert par domaine.<br>Une seule équipe.</p></div>
       </div>
       <div class="commandes"><button type="button" id="rejouer-chargement">Relancer</button><button type="button" id="ralentir-chargement" class="ralentir">Ralentir</button></div>
-      <div class="bloc m" style="--n:2"><h3 class="t3">Charger&nbsp;: 640&nbsp;ms par&nbsp;coup</h3><p class="court">Couper à mesure. Ouvrir à cent.</p></div>
+      <div class="bloc m note"><h3 class="t3">Charger&nbsp;: 640&nbsp;ms par&nbsp;coup</h3><p class="court">Fendre par paliers. Ouvrir à cent.</p></div>
     </div>
   </div>
 
@@ -920,45 +934,43 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="dire" aria-labelledby="t-dire">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-dire">Dire</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Commencer par un verbe.</p><p class="bloc p chapeau" style="--n:1">S’arrêter à six mots.</p></div>
   </header>
 
   <div class="quatre">
-    <div class="bloc m"><h3 class="t3">Agir</h3><p class="court">Un verbe à l’infinitif. Ni «&nbsp;nous&nbsp;», ni «&nbsp;vous&nbsp;».</p></div>
-    <div class="bloc m"><h3 class="t3">Couper</h3><p class="court">De trois à six mots par phrase d’annonce.</p></div>
-    <div class="bloc m"><h3 class="t3">Retirer</h3><p class="court">Aucun adjectif dans une phrase d’annonce.</p></div>
-    <div class="bloc m"><h3 class="t3">Prouver</h3><p class="court">Un chiffre seulement s’il est vrai et daté.</p></div>
+    <div class="bloc p"><h3 class="t3">Agir</h3><p class="court">Un verbe à l’infinitif. Ni «&nbsp;nous&nbsp;», ni «&nbsp;vous&nbsp;».</p></div>
+    <div class="bloc p"><h3 class="t3">Abréger</h3><p class="court">De trois à six mots par phrase d’annonce.</p></div>
+    <div class="bloc p"><h3 class="t3">Épurer</h3><p class="court">Aucun adjectif dans une phrase d’annonce.</p></div>
+    <div class="bloc p"><h3 class="t3">Prouver</h3><p class="court">Un chiffre seulement s’il est vrai et daté.</p></div>
   </div>
 
   <div class="pile" id="phrases">
-    <div class="deux"><h3 class="bloc p t2" style="--n:2">À dire</h3><h3 class="bloc p t2" style="--n:2">À&nbsp;éviter</h3></div>
+    <div class="deux"><h3 class="bloc m t2" style="--n:2">À dire</h3><h3 class="bloc p t2" style="--n:2">À&nbsp;éviter</h3></div>
     <div class="deux duo"><p class="bloc m"><span class="petit">Accueil du site</span><span class="chapeau">Résoudre le problème.</span></p><p class="bloc p"><span class="petit">Accueil du site</span><span class="chapeau">Votre partenaire innovant pour une transformation réussie</span></p></div>
     <div class="deux duo"><p class="bloc m"><span class="petit">Service</span><span class="chapeau">Relier les tableaux. Supprimer la ressaisie.</span></p><p class="bloc p"><span class="petit">Service</span><span class="chapeau">Des solutions sur mesure, puissantes et intuitives</span></p></div>
-    <div class="deux duo"><p class="bloc m"><span class="petit">Devis</span><span class="chapeau">Fixer un prix, une date, une preuve.</span></p><p class="bloc p"><span class="petit">Devis</span><span class="chapeau">N’hésitez pas à nous contacter pour en savoir plus</span></p></div>
-    <div class="deux duo"><p class="bloc m"><span class="petit">Retard</span><span class="chapeau">Livrer mardi. Cause&nbsp;: un fichier manque.</span></p><p class="bloc p"><span class="petit">Retard</span><span class="chapeau">Nous mettons tout en œuvre pour revenir vers vous au plus vite</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Devis</span><span class="chapeau">Fixer un prix et une date.</span></p><p class="bloc p"><span class="petit">Devis</span><span class="chapeau">N’hésitez pas à nous contacter pour en savoir plus</span></p></div>
+    <div class="deux duo"><p class="bloc m"><span class="petit">Retard</span><span class="chapeau">Livraison repoussée à mardi. Un fichier manquait.</span></p><p class="bloc p"><span class="petit">Retard</span><span class="chapeau">Nous mettons tout en œuvre pour revenir vers vous au plus vite</span></p></div>
     <div class="deux duo"><p class="bloc m"><span class="petit">Erreur de formulaire</span><span class="chapeau">Compléter l’adresse&nbsp;: il manque le @.</span></p><p class="bloc p"><span class="petit">Erreur de formulaire</span><span class="chapeau">Oups&nbsp;! Quelque chose s’est mal passé</span></p></div>
     <div class="deux duo"><p class="bloc m"><span class="petit">Réseau social</span><span class="chapeau">Montrer le plan. Expliquer la coupe.</span></p><p class="bloc p"><span class="petit">Réseau social</span><span class="chapeau">Ravis de vous dévoiler notre dernière pépite</span></p></div>
   </div>
 
   <div class="deux clair" id="courriel">
-    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Valider le plan avant jeudi</b></p><p>Bonjour,</p><p>Ouvrir le plan joint. Contrôler trois points&nbsp;: les portes, la hauteur, l’escalier.</p><p>Répondre avant jeudi, 12&nbsp;h. Construire dès vendredi.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, plans 3D</p></div></article>
-    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Répondre à la critique</b></p><p>Bonjour,</p><p>Constat&nbsp;: deux totaux différents. Cause&nbsp;: une ligne comptée deux fois.</p><p>Corriger aujourd’hui. Renvoyer le tableau avant 18&nbsp;h.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, automatisation</p></div></article>
+    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Plan à valider avant jeudi</b></p><p>Bonjour,</p><p>Le plan du local est joint. Trois points restent à vérifier&nbsp;: les portes, la hauteur et l’escalier.</p><p>Merci de répondre avant jeudi, 12&nbsp;h. La suite peut alors commencer vendredi.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, plans 3D</p></div></article>
+    <article class="bloc c lettre-courriel"><div class="texte"><p class="petit">Objet</p><p><b>Total corrigé dans le tableau</b></p><p>Bonjour,</p><p>La remarque est juste&nbsp;: le tableau affichait deux totaux. Une ligne était comptée deux fois.</p><p>L’erreur est corrigée. Le nouveau tableau est joint. Merci pour ce signalement.</p><p>Bonne journée,<br><b>Prénom Nom</b><br>Expert, automatisation</p></div></article>
   </div>
-  <div class="bloc p" style="--n:2"><h3 class="t3">Écrire un&nbsp;courriel</h3><p class="court">Saluer, annoncer le geste, donner la date, signer. Noms et cas donnés en exemple.</p></div>
+  <div class="bloc p note" style="--n:2"><h3 class="t3">Annoncer, jamais ordonner</h3><p class="court" style="max-width:34em">L’infinitif annonce une action ou nomme un bouton. Adressé à un client, il sonnerait comme un ordre. Dans un courriel ou pour un retard, écrire des phrases entières, polies et datées. Noms et cas d’exemple.</p></div>
 </section>
 
 <!-- ==================== 9. CADRER ==================== -->
 <section class="chapitre" id="cadrer" aria-labelledby="t-cadrer">
   <header class="pile">
     <div class="verbe p"><h2 class="t1" id="t-cadrer">Cadrer</h2></div>
-    <div class="deux"><p class="bloc m chapeau" style="--n:1">Remplir le cadre.</p><p class="bloc m chapeau" style="--n:1">Dire une chose.</p></div>
   </header>
 
   <!-- 16:9 -->
   <div class="format" style="--r:16/9;--l:1920" id="f-16-9" role="img" aria-label="Format 16:9, fin de vidéo : l’emblème immense, coupé par les bords, et le nom dans son ouverture">
     <div class="toile c" style="color:var(--malachite)">
-      <svg class="immense" style="width:calc(var(--u)*2040);height:calc(var(--u)*2040)"><use href="#embleme"/></svg>
-      <div class="centre" style="gap:calc(var(--u)*44)"><p class="nom z" style="--s:112;line-height:.92;text-align:center">Les cents<br>billions</p><p class="z dit" style="--s:44;color:var(--profonde)">Un expert par domaine.<br>Une seule équipe.</p></div>
+      <svg class="immense" style="width:calc(var(--u)*1950);height:calc(var(--u)*1950)"><use href="#embleme"/></svg>
+      <div class="centre"><p class="nom z" style="--s:104;line-height:.92;text-align:center">Les cents<br>billions</p></div>
     </div>
   </div>
   <p class="bloc p legende"><b>16:9</b> 1920 × 1080. Fin de vidéo, bannière, écran de veille.</p>
@@ -1012,7 +1024,6 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
 <section class="chapitre" id="publier" aria-labelledby="t-publier">
   <header class="pile">
     <div class="verbe m"><h2 class="t1" id="t-publier">Publier</h2></div>
-    <div class="deux"><p class="bloc p chapeau" style="--n:1">Poser la question.</p><p class="bloc p chapeau" style="--n:1">Obtenir la réponse.</p></div>
   </header>
 
   <!-- Page de bureau -->
@@ -1020,34 +1031,34 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="format page" style="--l:1280" role="img" aria-label="Page d’accueil sur ordinateur : barre, emblème immense avec le verbe Résoudre, deux engagements, quatre domaines, image de pierre taillée, quatre étapes, formulaire et pied de page">
       <div class="toile">
         <div class="s-barre p"><span>Domaines</span><div class="cote" style="--h:calc(var(--u)*56)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div><span>Écrire</span></div>
-        <div class="s-tete m"><svg class="immense" style="width:calc(var(--u)*1330);height:calc(var(--u)*1330);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:74">Résoudre</p><p class="dit z" style="--s:26">Commencer par une phrase.</p><span class="s-bouton">Écrire le problème</span></div></div>
-        <div class="s-deux" style="--t:176"><div class="p"><p class="gros z" style="--s:36">Choisir un expert</p><p>Un par domaine.</p></div><div class="p"><p class="gros z" style="--s:36">Garder une équipe</p><p>Une pour l’ensemble.</p></div></div>
-        <div class="s-quatre" style="--t:272"><div class="m"><svg><use href="#i-site"/></svg><b>Site web</b><p>Dessiner, coder, tenir</p></div><div class="m"><svg><use href="#i-plan"/></svg><b>Plan 3D</b><p>Mesurer, modéliser</p></div><div class="m"><svg><use href="#i-auto"/></svg><b>Automatisation</b><p>Relier, compter</p></div><div class="m"><svg><use href="#i-visuel"/></svg><b>Visuel</b><p>Composer, imprimer</p></div></div>
+        <div class="s-tete m"><svg class="immense" style="width:calc(var(--u)*1290);height:calc(var(--u)*1290);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:74">Résoudre</p><p class="dit z" style="--s:26">Commencer par une phrase.</p><span class="s-bouton">Décrire le problème</span></div></div>
+        <div class="s-deux" style="--t:176"><div class="p"><p class="gros z" style="--s:36">Choisir un expert</p><p>Un par domaine.</p></div><div class="p"><p class="gros z" style="--s:36">Garder une équipe</p><p>La même, du début à la fin.</p></div></div>
+        <div class="s-quatre" style="--t:272"><div class="m"><svg><use href="#i-site"/></svg><b>Site web</b><p>Dessiner, coder</p></div><div class="m"><svg><use href="#i-plan"/></svg><b>Plan 3D</b><p>Mesurer, modéliser</p></div><div class="m"><svg><use href="#i-auto"/></svg><b>Automatisation</b><p>Relier, compter</p></div><div class="m"><svg><use href="#i-visuel"/></svg><b>Visuel</b><p>Composer, imprimer</p></div></div>
         <svg class="s-image" viewBox="0 70 1280 600" preserveAspectRatio="xMidYMid slice"><use href="#blocs"/></svg>
         <div class="s-quatre" style="--t:176"><div class="p"><p class="gros z" style="--s:32">Nommer</p><p>La cause</p></div><div class="p"><p class="gros z" style="--s:32">Fixer</p><p>Prix et date</p></div><div class="p"><p class="gros z" style="--s:32">Bâtir</p><p>La réponse</p></div><div class="p"><p class="gros z" style="--s:32">Remettre</p><p>Fichiers et accès</p></div></div>
-        <div class="s-forme m"><p class="gros z" style="--s:60">Poser la question</p><div class="s-champs"><div><span>Écrire un nom</span><i>Prénom et nom</i></div><div><span>Écrire une adresse</span><i>nom@exemple.fr</i></div></div><span class="s-bouton">Envoyer la question</span></div>
+        <div class="s-forme m"><p class="gros z" style="--s:60">Poser la question</p><div class="s-champs"><div><span>Nom</span><i>Prénom et nom</i></div><div><span>Adresse électronique</span><i>nom@exemple.fr</i></div></div><span class="s-bouton">Envoyer la question</span></div>
         <div class="s-pied p"><span>Mentions légales</span><svg><use href="#petit"/></svg><span>Données personnelles</span></div>
       </div>
     </div>
   </div>
-  <div class="bloc p page-note" style="--n:2"><h3 class="t3">Couper la&nbsp;page en&nbsp;deux</h3><p class="court">Un verbe par écran. Chaque bloc de gauche a son égal à droite. Le nom vient avant l’emblème immense.</p></div>
+  <div class="bloc p note page-note"><h3 class="t3">Couper la&nbsp;page en&nbsp;deux</h3><p class="court">Un verbe par écran. Chaque bloc de gauche a son égal à droite. Le nom vient avant l’emblème immense.</p></div>
 
   <!-- Téléphones -->
   <div class="deux" id="page-telephone">
     <div class="fond-page v">
       <div class="format tel" style="--r:390/844;--l:390" role="img" aria-label="Page d’accueil sur téléphone, version sombre">
-        <div class="toile j"><div class="t-barre p"><span>Domaines</span><span>Écrire</span></div><div class="t-tete p"><div class="dessous" style="--h:calc(var(--u)*232)"><svg><use href="#embleme"/></svg></div><p class="nom z" style="--s:62;line-height:.92;text-align:center">Les cents<br>billions</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Choisir un expert</p><p>Un par domaine.</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Garder une équipe</p><p>Une pour l’ensemble.</p></div></div>
+        <div class="toile j"><div class="t-barre p"><span>Domaines</span><span>Écrire</span></div><div class="t-tete p"><div class="dessous" style="--h:calc(var(--u)*232)"><svg><use href="#embleme"/></svg></div><p class="nom z" style="--s:62;line-height:.92;text-align:center">Les cents<br>billions</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Choisir un expert</p><p>Un par domaine.</p></div><div class="t-bloc m"><p class="gros z" style="--s:28">Garder une équipe</p><p>La même, du début à la fin.</p></div></div>
       </div>
     </div>
     <div class="fond-page v">
       <div class="format tel" style="--r:390/844;--l:390" role="img" aria-label="Formulaire sur téléphone, version claire">
-        <div class="toile m"><div class="t-barre c"><span>Domaines</span><span>Écrire</span></div><div class="t-tete c" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:46;color:var(--malachite)">Poser la question</p><div class="t-champ"><span>Écrire un nom</span><i>Prénom et nom</i></div><div class="t-champ"><span>Écrire une adresse</span><i>nom@exemple.fr</i></div><div class="t-champ"><span>Dire le problème</span><i style="height:calc(var(--u)*120);padding-top:calc(var(--u)*22);place-items:start">Une phrase suffit</i></div><span class="s-bouton">Envoyer la question</span></div></div>
+        <div class="toile m"><div class="t-barre c"><span>Domaines</span><span>Écrire</span></div><div class="t-tete c" style="gap:calc(var(--u)*24)"><p class="gros z" style="--s:46;color:var(--malachite)">Poser la question</p><div class="t-champ"><span>Nom</span><i>Prénom et nom</i></div><div class="t-champ"><span>Adresse électronique</span><i>nom@exemple.fr</i></div><div class="t-champ"><span>Problème à résoudre</span><i style="height:calc(var(--u)*120);padding-top:calc(var(--u)*22);place-items:start">Une phrase suffit</i></div><span class="s-bouton">Envoyer la question</span></div></div>
       </div>
     </div>
   </div>
   <div class="deux">
-    <div class="bloc p" style="--n:2"><h3 class="t3">Assombrir</h3><p class="court">Soir, outils de travail. Fond Malachite profonde, texte Poudre.</p></div>
-    <div class="bloc p" style="--n:2"><h3 class="t3">Éclaircir</h3><p class="court">Documents, formulaires, longues lectures. Fond Poudre, titre Malachite.</p></div>
+    <div class="bloc p note"><h3 class="t3">Passer en version sombre</h3><p class="court">Soir, outils de travail. Fond Malachite profonde, texte Poudre.</p></div>
+    <div class="bloc p note"><h3 class="t3">Passer en version claire</h3><p class="court">Documents, formulaires, longues lectures. Fond Poudre, titre Malachite.</p></div>
   </div>
 
   <!-- Contrôles réels -->
@@ -1063,21 +1074,20 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
         </div>
       </fieldset>
       <div class="deux champs">
-        <div class="champ"><label class="petit" for="champ-nom">Écrire un nom</label><input id="champ-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" aria-describedby="manque-nom" required><p class="etat" id="manque-nom" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter le nom.</span></p></div>
-        <div class="champ"><label class="petit" for="champ-adresse">Écrire une adresse</label><input id="champ-adresse" name="adresse" type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.fr" aria-describedby="manque-adresse" required><p class="etat" id="manque-adresse" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter l’adresse&nbsp;: il manque le @.</span></p></div>
+        <div class="champ"><label class="petit" for="champ-nom">Nom</label><input id="champ-nom" name="nom" autocomplete="name" placeholder="Prénom et nom" aria-describedby="manque-nom" required><p class="etat" id="manque-nom" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter le nom.</span></p></div>
+        <div class="champ"><label class="petit" for="champ-adresse">Adresse électronique</label><input id="champ-adresse" name="adresse" type="email" inputmode="email" autocomplete="email" placeholder="nom@exemple.fr" aria-describedby="manque-adresse" required><p class="etat" id="manque-adresse" hidden><svg class="picto mini" aria-hidden="true"><use href="#i-manque"/></svg><span>Compléter l’adresse&nbsp;: il manque le @.</span></p></div>
       </div>
       <button class="bouton" type="submit">Envoyer la question</button>
       <p class="etat" id="retour" role="status"></p>
     </form>
   </div>
-  <div class="bloc p" style="--n:2"><h3 class="t3">Inverser au&nbsp;survol</h3><p class="court">Bouton&nbsp;: deux coins coupés. Champ&nbsp;: bloc plein. Erreur&nbsp;: une icône et une phrase, sans rouge. Formulaire d’exemple, rien n’est envoyé.</p></div>
+  <div class="bloc p note" style="--n:2"><h3 class="t3">Distinguer le bouton du champ</h3><p class="court" style="max-width:34em">Bouton&nbsp;: deux coins coupés, un verbe, des couleurs qui s’inversent au survol. Champ&nbsp;: bloc plein, un nom en étiquette. Erreur&nbsp;: une icône et une phrase, sans rouge. Formulaire d’exemple, rien n’est envoyé.</p></div>
 </section>
 
 <!-- ==================== 11. LIVRER ==================== -->
 <section class="chapitre" id="livrer" aria-labelledby="t-livrer">
   <header class="pile">
     <div class="verbe p"><h2 class="t1" id="t-livrer">Livrer</h2></div>
-    <div class="deux"><p class="bloc m chapeau" style="--n:1">Montrer le travail.</p><p class="bloc m chapeau" style="--n:1">Remettre les fichiers.</p></div>
   </header>
 
   <!-- Rapport Power BI -->
@@ -1089,7 +1099,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
         <div class="r-cles"><div class="m"><b>300</b><span>Reçues</span></div><div class="p"><b>264</b><span>Closes</span></div><div class="p"><b>36</b><span>En cours</span></div><div class="m"><b>88&nbsp;%</b><span>Part close</span></div></div>
         <div class="r-mois"><p>Demandes reçues par mois. En foncé&nbsp;: le mois le plus haut.</p><div><span style="--v:18"><i>18</i>Janv.</span><span style="--v:22"><i>22</i>Févr.</span><span style="--v:27"><i>27</i>Mars</span><span style="--v:24"><i>24</i>Avr.</span><span style="--v:31"><i>31</i>Mai</span><span style="--v:29"><i>29</i>Juin</span><span style="--v:16"><i>16</i>Juil.</span><span style="--v:12"><i>12</i>Août</span><span style="--v:33"><i>33</i>Sept.</span><span style="--v:36"><i class="max">36</i>Oct.</span><span style="--v:30"><i>30</i>Nov.</span><span style="--v:22"><i>22</i>Déc.</span></div></div>
         <div class="r-bas">
-          <div class="r-parts"><p>Demandes par domaine</p><div><span style="flex:96;background:var(--malachite);color:var(--poudre)"><b>96</b>Site web</span><span style="flex:84;background:var(--veine)"><b>84</b>Automatis.</span><span style="flex:66;background:var(--profonde);color:var(--poudre)"><b>66</b>Plan 3D</span><span style="flex:54;background:var(--strate)"><b>54</b>Visuel</span></div></div>
+          <div class="r-parts"><p>Demandes par domaine</p><div><span style="flex:96;background:var(--malachite);color:var(--poudre)"><b>96</b>Site web</span><span style="flex:84;background:var(--veine)"><b>84</b>Automatisation</span><span style="flex:66;background:var(--profonde);color:var(--poudre)"><b>66</b>Plan 3D</span><span style="flex:54;background:var(--strate)"><b>54</b>Visuel</span></div></div>
           <table class="r-table"><thead><tr><th scope="col">Domaine</th><th scope="col">Reçues</th><th scope="col">Closes</th><th scope="col">En cours</th></tr></thead><tbody><tr><th scope="row">Site web</th><td>96</td><td>84</td><td>12</td></tr><tr><th scope="row">Automatisation</th><td>84</td><td>75</td><td>9</td></tr><tr><th scope="row">Plan 3D</th><td>66</td><td>57</td><td>9</td></tr><tr><th scope="row">Visuel</th><td>54</td><td>48</td><td>6</td></tr></tbody></table>
         </div>
       </div>
@@ -1109,7 +1119,7 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
       <div class="bloc v" style="--n:6;--nm:4;gap:0"><div class="format carte" style="--r:85/55;--l:85" role="img" aria-label="Recto de la carte : l’emblème et le nom, en Poudre sur Malachite"><div class="toile m"><div class="centre"><div class="dessous" style="--h:calc(var(--u)*27)"><svg><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div></div></div><i class="tranche" style="background:var(--poudre)"></i></div>
       <div class="bloc v" style="--n:6;--nm:4;gap:0"><div class="format carte" style="--r:85/55;--l:85" role="img" aria-label="Verso de la carte, exemple : Prénom Nom, expert plans 3D, adresse et téléphone de chaque côté de l’axe"><div class="toile c verso"><p class="gros z" style="--s:5.6;color:var(--malachite)">Prénom Nom</p><div class="v-axe"><p>Expert<br>Plans 3D</p><p>nom@exemple.fr<br>06 39 98 00 00</p></div></div></div><i class="tranche" style="background:var(--malachite)"></i></div>
     </div>
-    <div class="bloc p" style="--n:2"><h4 class="t3">Teinter la&nbsp;tranche</h4><p class="court">85 × 55&nbsp;mm. Papier épais, mat et froid. Recto en ton direct. Coins droits. Coordonnées d’exemple.</p></div>
+    <div class="bloc p note"><h4 class="t3">Teinter la&nbsp;tranche</h4><p class="court">85 × 55&nbsp;mm. Papier épais, mat et froid. Recto en ton direct. Coins droits. Coordonnées d’exemple.</p></div>
   </div>
 
   <!-- Devis -->
@@ -1119,16 +1129,16 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
       <article class="format devis" style="--r:210/297;--l:210" aria-label="Devis d’exemple, au format A4. Prix fictifs.">
         <div class="toile">
           <div class="d-tete m"><div class="cote" style="--h:calc(var(--u)*24)"><svg aria-hidden="true"><use href="#embleme"/></svg><p class="nom">Les cents billions</p></div></div>
-          <div class="d-deux"><div><b>Devis 2026-001, exemple</b><p>Écrit le 29 décembre 2026</p><p>Valable jusqu’au 28 janvier 2027</p></div><div><b>Nom du client, exemple</b><p>12, rue de l’Exemple</p><p>75000 Paris</p></div></div>
+          <div class="d-deux"><div><b>Devis 2026-001, exemple</b><p>Établi le 29&nbsp;décembre&nbsp;2026</p><p>Valable jusqu’au 28&nbsp;janvier&nbsp;2027</p></div><div><b>Nom du client, exemple</b><p>12, rue de l’Exemple</p><p>75000 Paris</p></div></div>
           <div class="d-lignes"><div class="d-ligne d-entete"><span>Travail</span><span>Prix hors taxes</span></div><div class="d-ligne"><p><b>Site web</b>Dessiner et coder cinq pages</p><span>2&nbsp;400,00&nbsp;€</span></div><div class="d-ligne"><p><b>Plan 3D</b>Modéliser un local de 80&nbsp;m²</p><span>900,00&nbsp;€</span></div><div class="d-ligne"><p><b>Automatisation</b>Relier trois tableaux à Power&nbsp;BI</p><span>1&nbsp;200,00&nbsp;€</span></div><div class="d-ligne"><p><b>Visuel</b>Composer une affiche, quatre formats</p><span>500,00&nbsp;€</span></div></div>
-          <div class="d-total"><div class="j"><p><span>Total hors taxes</span><span>5&nbsp;000,00&nbsp;€</span></p><p><span>TVA, 20&nbsp;%</span><span>1&nbsp;000,00&nbsp;€</span></p></div><div class="p"><p class="gros z" style="--s:9.2">6&nbsp;000,00&nbsp;€</p><p>À régler, taxes comprises</p></div></div>
+          <div class="d-total"><div class="j"><p><span>Total hors taxes</span><span>5&nbsp;000,00&nbsp;€</span></p><p><span>TVA, 20&nbsp;%</span><span>1&nbsp;000,00&nbsp;€</span></p></div><div class="p"><p class="gros z" style="--s:9.2">6&nbsp;000,00&nbsp;€</p><p>Total, taxes comprises</p></div></div>
           <div class="d-deux"><div><b>Commencer</b><p>Verser 30&nbsp;%, soit 1&nbsp;800,00&nbsp;€.</p></div><div><b>Livrer</b><p>Quatre semaines après le versement.</p></div></div>
-          <div class="d-signer"><div class="j">Dater et signer, client</div><div class="j">Dater et signer, agence</div></div>
-          <p class="d-pied">Forme juridique, SIRET, TVA et assurance&nbsp;: à compléter</p>
+          <div class="d-signer"><div class="j"><b>Client</b><br>Date et signature</div><div class="j"><b>Agence</b><br>Date et signature</div></div>
+          <p class="d-pied" style="text-wrap:balance">Forme juridique, SIRET, TVA et assurance&nbsp;: à&nbsp;compléter</p>
         </div>
       </article>
     </div>
-    <div class="bloc p" style="--n:2"><h4 class="t3">Aligner les&nbsp;prix</h4><p class="court">A4. À gauche le travail, à droite le prix. Un seul total en foncé. Prix fictifs&nbsp;: 5&nbsp;000 + 1&nbsp;000 = 6&nbsp;000&nbsp;€.</p></div>
+    <div class="bloc p note"><h4 class="t3">Aligner les&nbsp;prix</h4><p class="court">A4. À gauche le travail, à droite le prix. Un seul total en foncé. Prix fictifs&nbsp;: 5&nbsp;000 + 1&nbsp;000 = 6&nbsp;000&nbsp;€.</p></div>
   </div>
 
   <!-- Présentation -->
@@ -1137,12 +1147,12 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <div class="deux ecrans">
       <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 1 : l’emblème et le nom"><div class="toile m"><div class="centre" style="gap:calc(var(--u)*70)"><svg style="width:calc(var(--u)*500);height:calc(var(--u)*500)"><use href="#embleme"/></svg><p class="nom z" style="--s:150">Les cents billions</p></div></div></div>
       <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 2 : Constater, trois tableaux ; Viser, un seul rapport"><div class="toile e-deux"><div class="p"><p class="gros z" style="--s:112">Constater</p><p class="dit z" style="--s:54">Trois tableaux.<br>Deux totaux.</p></div><div class="m"><p class="gros z" style="--s:112">Viser</p><p class="dit z" style="--s:54">Un rapport.<br>Un total.</p></div></div></div>
-      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 3 : quatre semaines, Nommer, Relier, Montrer, Remettre"><div class="toile e-plan"><div class="p"><p class="gros z" style="--s:104">Tenir quatre semaines</p></div><div class="e-semaines"><div class="m"><b class="chiffre z" style="--s:170">1</b><p>Nommer</p></div><div class="m"><b class="chiffre z" style="--s:170">2</b><p>Relier</p></div><div class="m"><b class="chiffre z" style="--s:170">3</b><p>Montrer</p></div><div class="m"><b class="chiffre z" style="--s:170">4</b><p>Remettre</p></div></div></div></div>
-      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 4 : Décider, dans l’ouverture de l’emblème immense"><div class="toile m"><svg class="immense" style="width:calc(var(--u)*1990);height:calc(var(--u)*1990);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*30)"><p class="gros z" style="--s:130">Décider</p><p class="dit z" style="--s:54">Répondre<br>avant vendredi.</p></div></div></div>
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 3 : quatre semaines, Nommer, Relier, Montrer, Remettre"><div class="toile e-plan"><div class="p"><p class="gros z" style="--s:100">Livrer en quatre semaines</p></div><div class="e-semaines"><div class="m"><b class="chiffre z" style="--s:170">1</b><p>Nommer</p></div><div class="m"><b class="chiffre z" style="--s:170">2</b><p>Relier</p></div><div class="m"><b class="chiffre z" style="--s:170">3</b><p>Montrer</p></div><div class="m"><b class="chiffre z" style="--s:170">4</b><p>Remettre</p></div></div></div></div>
+      <div class="format" style="--r:16/9;--l:1920" role="img" aria-label="Écran 4 : Décider, dans l’ouverture de l’emblème immense"><div class="toile m"><svg class="immense" style="width:calc(var(--u)*1950);height:calc(var(--u)*1950);color:var(--profonde)"><use href="#embleme"/></svg><div class="centre" style="gap:calc(var(--u)*30)"><p class="gros z" style="--s:130">Décider</p><p class="dit z" style="--s:54">Répondre<br>avant vendredi.</p></div></div></div>
     </div>
     <div class="deux">
-      <div class="bloc p" style="--n:2"><h4 class="t3">Montrer une&nbsp;idée</h4><p class="court">Six mots par écran, au plus.<br>Le reste se dit à voix haute.</p></div>
-      <div class="bloc p" style="--n:2"><h4 class="t3">Ouvrir sur l’axe</h4><p class="court">Entrer une fois au début. Passer d’un écran à l’autre en 640&nbsp;ms.</p></div>
+      <div class="bloc p note"><h4 class="t3">Montrer une&nbsp;idée</h4><p class="court">Six mots par écran, au plus.<br>Le reste se dit à voix haute.</p></div>
+      <div class="bloc p note"><h4 class="t3">Ouvrir sur l’axe</h4><p class="court">Entrer une fois au début. Passer d’un écran à l’autre en 640&nbsp;ms.</p></div>
     </div>
   </div>
 </section>
@@ -1160,25 +1170,23 @@ form fieldset{width:100%}form legend.petit{padding:0 0 14px;margin:0 auto;text-a
     <li class="bloc p"><h3 class="t3">Refuser le&nbsp;rond</h3><p class="court">Cerclé, le cent devient une pièce.</p></li>
     <li class="bloc p"><h3 class="t3">Agrandir le&nbsp;signe</h3><p class="court">Immense et coupé, le dos presque entier.</p></li>
     <li class="bloc p"><h3 class="t3">Rester dans le&nbsp;vert</h3><p class="court">Huit tons, une teinte, aucun accent.</p></li>
-    <li class="bloc p"><h3 class="t3">Couper à&nbsp;45°</h3><p class="court">Deux coins opposés, pour ce qui se clique.</p></li>
+    <li class="bloc p"><h3 class="t3">Couper à&nbsp;45°</h3><p class="court">Deux coins opposés, pour les boutons.</p></li>
     <li class="bloc p"><h3 class="t3">Annoncer en&nbsp;capitales</h3><p class="court">Expliquer en minuscules.</p></li>
-    <li class="bloc p"><h3 class="t3">Commencer par agir</h3><p class="court">Un verbe à l’infinitif, six mots au plus.</p></li>
+    <li class="bloc p"><h3 class="t3">Choisir un&nbsp;verbe</h3><p class="court">À l’infinitif, six mots au plus.</p></li>
     <li class="bloc p"><h3 class="t3">Ouvrir en 640&nbsp;ms</h3><p class="court">Deux moitiés, ensemble, sans fondu.</p></li>
     <li class="bloc p"><h3 class="t3">Ne rien inventer</h3><p class="court">Ni client, ni chiffre, ni portrait.</p></li>
   </ol>
 
-  <div class="finale m" id="fin">
-    <svg class="immense" aria-hidden="true"><use href="#embleme"/></svg>
-    <div><p class="t2">Trancher</p><p class="chapeau">Prendre le logo.</p><a class="bouton" href="logo.svg" download>Enregistrer logo.svg</a></div>
-  </div>
-  <ul class="fichiers">
-    <li><a href="petit.svg" download><span>petit.svg</span></a></li>
-    <li><a href="construction.svg"><span>construction.svg</span></a></li>
+  <ul class="fichiers clair">
+    <li><a href="logo.svg" download><span><b>Télécharger <br class="m-seul">logo.svg</b></span></a></li>
+    <li><a href="petit.svg" download><span><b>Télécharger <br class="m-seul">petit.svg</b></span></a></li>
+    <li><a href="construction.svg"><span>Voir la construction</span></a></li>
     <li><a href="specimen.html"><span>Voir la police</span></a></li>
     <li><a href="nuancier.html"><span>Voir les couleurs</span></a></li>
     <li><a href="animations.html"><span>Voir les animations</span></a></li>
-    <li><a href="#ouverture"><span>Remonter</span></a></li>
   </ul>
+
+  <div class="silence m" id="fin"><svg class="immense fp" aria-hidden="true"><use href="#embleme"/></svg></div>
 </section>
 </main>
 
@@ -1395,7 +1403,12 @@ if(!calme.matches){
 }
 
 /* ---------- Copier un code, copier un thème ---------- */
-const copier=async(texte,ou,oui)=>{let ok=true;try{await navigator.clipboard.writeText(texte)}catch{ok=false}$(ou).textContent=ok?oui:`Copie refusée par le navigateur. ${texte.length<20?'Code : '+texte:'Ouvrir couleurs.md.'}`;return ok};
+const secours=texte=>{ /* si le presse-papiers moderne est refusé, par exemple pour un fichier ouvert sans serveur */
+  const foyer=document.activeElement,z=document.createElement('textarea');
+  z.value=texte;z.readOnly=true;z.style.cssText='position:fixed;left:0;top:0;opacity:0';document.body.append(z);z.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}
+  z.remove();foyer?.focus({preventScroll:true});return ok};
+const copier=async(texte,ou,oui)=>{let ok=true;try{await navigator.clipboard.writeText(texte)}catch{ok=secours(texte)}$(ou).textContent=ok?oui:`Copie refusée par le navigateur. ${texte.length<20?'Code : '+texte:'Ouvrir couleurs.md.'}`;return ok};
 $$('.code').forEach(b=>{
   const code=b.textContent;let retour;
   b.setAttribute('aria-label',`Copier le code ${code}`);
@@ -1413,7 +1426,10 @@ const THEMES={
 $$('[data-theme]').forEach(b=>b.addEventListener('click',()=>copier(JSON.stringify(THEMES[b.dataset.theme],null,2),'#theme-copie',`Thème ${b.dataset.theme} copié. Coller dans un fichier .json.`)));
 
 /* ---------- Formulaire d’exemple : une icône et une phrase, rien n’est envoyé ---------- */
-const juger=c=>{const ok=c.checkValidity();c.setAttribute('aria-invalid',String(!ok));$('#manque-'+c.name).hidden=ok;return ok};
+const juger=c=>{
+  const ok=c.checkValidity(),mot=$('#manque-'+c.name);
+  if(c.type==='email')$('span',mot).textContent=!c.value?'Compléter l’adresse.':c.value.includes('@')?'Compléter l’adresse, avant ou après le @.':'Compléter l’adresse : il manque le @.'; /* dire ce qui manque vraiment */
+  c.setAttribute('aria-invalid',String(!ok));mot.hidden=ok;return ok};
 $('#demande').addEventListener('submit',e=>{
   e.preventDefault();
   const faux=$$('.champ input').filter(c=>!juger(c));
@@ -1429,6 +1445,5 @@ tailles();addEventListener('resize',tailles);
 /* ---------- Impression : états finaux, rien de caché ---------- */
 addEventListener('beforeprint',()=>{guetVolets.disconnect();$$('.volet,.fond-volet,.matiere').forEach(n=>n.remove());ouverture.arreter();entree.arreter();chargement.poser(100)});
 </script>
-
 </body>
 </html>
