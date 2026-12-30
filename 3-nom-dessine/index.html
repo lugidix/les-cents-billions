@@ -60,11 +60,14 @@ a:hover{text-decoration-color:transparent}
 sup{font-size:.62em;font-weight:600;line-height:0;vertical-align:baseline;position:relative;top:-.52em}
 /* Un n retourné donne un u : l'axe est au milieu de l'encre, pas au milieu de la boîte.
    Au repos, la lettre est toujours retournée : le mot se lit juste, même sans défilement ni script.
-   Le demi-tour ne se joue qu'une fois, quand on arrive dessus. */
+   Le mouvement ne se joue qu'une fois, quand on arrive dessus. Un objet fait un demi-tour.
+   Une lettre fait un tour complet : elle part de -180°, la même pose que 180°, et le mot n'est jamais faux au départ. */
 .lettre{display:inline-block;transform-origin:.344em calc(50% + .086em);transform:rotate(180deg)}
 .tourne{transform:rotate(180deg)}
 .demi-tour{animation:demi-tour .44s .22s var(--tour) backwards}
+.lettre.demi-tour{animation:tour-complet .88s .44s var(--tour) backwards}
 @keyframes demi-tour{from{transform:rotate(0)}}
+@keyframes tour-complet{from{transform:rotate(-180deg)}}
 
 /* ---------- Grille : deux colonnes pour noter, trois pour lire ---------- */
 .grille{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:var(--gouttiere)}
@@ -522,11 +525,7 @@ input[type=range]::-moz-range-thumb{width:36px;height:36px;border:0;background:v
 .conclure li{display:grid;grid-template-columns:calc(704*var(--u)) 1fr;column-gap:calc(42*var(--u));align-items:baseline;padding:calc(44*var(--u)) 0;border-top:1px solid;font-size:calc(62*var(--u));line-height:1.2}
 .conclure b{font-weight:600}
 
-/* ---------- Les règles et la fin ---------- */
-.dix{counter-reset:regle;display:grid;grid-template-rows:repeat(5,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:var(--gouttiere)}
-.dix li{counter-increment:regle;display:grid;grid-template-columns:clamp(4.4rem,8vw,8rem) 1fr;align-items:baseline;padding:14px 0 22px;border-top:1px solid;font:400 var(--intertitre)/1.15 var(--titre);letter-spacing:-.01em;text-wrap:balance}
-.dix li::before{content:counter(regle);font:600 var(--chiffre)/1 var(--texte);font-variant-numeric:lining-nums tabular-nums}
-.dix li>.insec{display:contents}
+/* ---------- La fin ---------- */
 footer{padding:var(--marge) var(--marge) 40px}
 .verifier>div{display:grid;grid-template-columns:1fr 2fr;gap:var(--gouttiere);padding:16px 0 20px;border-top:1px solid}
 .verifier>div:last-child{border-bottom:1px solid}
@@ -693,8 +692,6 @@ footer{padding:var(--marge) var(--marge) 40px}
   .series{grid-template-columns:1fr 1fr;gap:22px 16px}
   .cartes,.ecrans{grid-template-columns:1fr;gap:32px}
   .cinq{grid-template-columns:1fr;gap:18px}
-  .dix{display:block}
-  .dix li{grid-template-columns:4.4rem 1fr}
   .verifier>div{display:block}
   .adieu+.fin-page{padding-bottom:76px}
 }
@@ -705,7 +702,7 @@ footer{padding:var(--marge) var(--marge) 40px}
   .ouverture{min-height:100vh}
   section,footer{padding-bottom:var(--marge)}
   section.ouvre,footer{break-before:page}
-  figure,tr,.bloc,.panneau,.dix li,.verifier>div,.support{break-inside:avoid}
+  figure,tr,.bloc,.panneau,.verifier>div,.support{break-inside:avoid}
   h2,h3,figcaption{break-after:avoid}
   .loupe{overflow:visible}
   .bande{break-inside:avoid}
@@ -840,7 +837,7 @@ footer{padding:var(--marge) var(--marge) 40px}
   <svg class="objet" viewBox="0 0 300 600" role="img" aria-label="Un sablier imprimé en gros points"><use href="#sablier"/></svg>
   <div class="pied">
     <p>Le mode d’emploi de la marque&nbsp;: l’écrire, <br>la dessiner et l’animer sans se tromper.</p>
-    <a class="bouton" href="#regles">Aller aux dix règles</a>
+    <a class="bouton" href="#sommaire">Commencer par la fin</a>
   </div>
 </header>
 
@@ -849,71 +846,299 @@ footer{padding:var(--marge) var(--marge) 40px}
 <section id="sommaire" class="papier ouvre">
   <div class="grille">
     <div class="notes boite">
-      <h2 class="chapo fort" id="t-sommaire">On commence où l’on veut.</h2>
-      <p class="courant">Chaque mot souligné ouvre son chapitre. Le bouton «&nbsp;Sommaire&nbsp;» reste en bas de l’écran.</p>
+      <h2 class="chapo fort" id="t-sommaire">On commence par la fin.</h2>
+      <p class="courant">D’abord ce qu’on remet au client, puis comment c’est fait, enfin pourquoi.</p>
+      <p class="courant">Ces sept phrases sont tout ce qu’il faut retenir. Chaque mot souligné ouvre son chapitre.</p>
       <p class="actions sans-papier"><button class="lien" type="button" id="imprimer">Imprimer la charte</button></p>
     </div>
     <div class="corps">
-      <p class="phrase">On comprend <a href="#idee">l’idée</a>, <a href="#equipe">l’équipe</a> et <a href="#metiers">les quatre métiers</a>.</p>
-      <p class="phrase">On pose <a href="#logo">le logo</a>, on lui laisse <a href="#air">de l’air</a>, on évite <a href="#interdits">douze erreurs</a>.</p>
-      <p class="phrase">On choisit <a href="#polices">les lettres</a>, <a href="#couleurs">les couleurs</a>, <a href="#impression">les encres</a>, <a href="#formes">les formes</a>, <a href="#images">les images</a>, <a href="#mouvement">le mouvement</a> et <a href="#ton">le ton</a>.</p>
-      <p class="phrase">On compose <a href="#formats">un écran</a>, <a href="#site">un site</a>, <a href="#rapport">un rapport</a>, <a href="#carte">une carte</a>, <a href="#devis">un devis</a>, <a href="#presentation">une présentation</a>.</p>
-      <p class="phrase">On retient <a href="#regles">dix règles</a>, et on vérifie <a href="#limites">le reste</a>.</p>
+      <p class="phrase">On chiffre <a href="#devis">sans devinette</a>, on montre <a href="#presentation">une idée par écran</a>, on laisse <a href="#carte">une carte à retourner</a>.</p>
+      <p class="phrase"><a href="#rapport">Le rapport</a> répond, <a href="#site">le site</a> mène à un seul bouton, et <a href="#formats">chaque format</a> garde son titre à gauche, fini par un point.</p>
+      <p class="phrase">On parle avec «&nbsp;on&nbsp;», <a href="#ton">en phrases courtes</a>.</p>
+      <p class="phrase"><a href="#logo">Le nom</a> se pose, il ne se tape pas. Autour, <a href="#air">un vide de la hauteur de son c</a>, et <a href="#interdits">douze erreurs</a> à éviter.</p>
+      <p class="phrase"><a href="#polices">Young&nbsp;Serif</a> annonce, EB&nbsp;Garamond explique. <a href="#couleurs">Le jaune</a> ouvre, l’aubergine écrit, et <a href="#impression">deux encres</a> suffisent.</p>
+      <p class="phrase"><a href="#formes">Un seul grand coin</a>, deux colonnes pour noter, trois pour lire. <a href="#images">Un objet</a>, de gros points. <a href="#mouvement">Un seul demi-tour</a> par écran, jamais dans le nom.</p>
+      <p class="phrase">Au bout, on trouve <a href="#metiers">quatre métiers</a>, <a href="#equipe">une équipe</a> et <a href="#idee">l’idée</a> qui a tout retourné.</p>
     </div>
   </div>
 </section>
 </nav>
 
-<section id="idee" class="jaune ouvre" aria-labelledby="t-idee">
+<!-- La charte se lit à l'envers. Un : ce qu'on remet au client -->
+<section id="devis" class="jaune ouvre" aria-labelledby="t-devis">
+  <h2 class="chapitre" id="t-devis">Un devis sans devinette.</h2>
   <div class="grille">
-    <h2 class="notes chapo fort" id="t-idee">Un cent retourné fait billions.</h2>
-    <p class="corps courant">Le c de «&nbsp;cents&nbsp;» fait un demi-tour, s’accroche à un l, et devient le b de «&nbsp;billions&nbsp;». C’est le même tracé, au point près.</p>
-  </div>
-  <figure class="planche">
-    <svg viewBox="0 -1040 7337 1840" role="img" aria-label="Le demi-tour décomposé : le c quitte cents, passe au-dessus des lettres et devient la panse du b"><g id="poses"></g><use href="#mot-les"/><use href="#mot-cents"/><use href="#forme-l"/><use href="#forme-panse"/><use href="#illions"/></svg>
-  </figure>
-  <div class="grille">
-    <p class="notes petit">Le vol du c, une pose toutes les 40&nbsp;millièmes de seconde. Il part vite et ralentit avant de se poser.</p>
-    <div class="corps pile">
-      <p class="courant">Rien n’est ajouté au nom. Une seule chose change, et on lit autrement.</p>
-      <p class="courant">C’est aussi la façon de travailler. On reçoit une demande, on la regarde par l’autre bout, et la réponse se simplifie. Toute la charte vient de là&nbsp;: une chose tourne, le reste ne bouge pas.</p>
+    <div class="notes pile">
+      <p class="chapo fort">Il se comprend sans coup de fil.</p>
+      <p class="courant">D’abord ce qu’on a compris, ensuite ce qu’on livre, enfin le prix. Chaque ligne nomme une chose que le client recevra.</p>
+      <p class="courant">Les montants s’alignent à droite, chiffres de même largeur. Ce qui n’est pas compris est écrit aussi clairement que le reste.</p>
+      <p class="courant">Sur papier, titre en 40&nbsp;points, texte en 12, notes en 10. On envoie un PDF, jamais un fichier modifiable.</p>
+      <p class="petit">Exemple&nbsp;: client, dates et montants inventés. Les mentions légales restent à compléter.</p>
     </div>
+    <figure class="corps">
+      <div class="loupe"><div class="support s-devis" role="img" aria-label="Exemple de devis au format A4 : quatre lignes, total de 6 740 euros hors taxes, 8 088 euros toutes taxes comprises"><div class="plan" inert>
+        <svg class="nom"><use href="#nom"/></svg>
+        <p class="numero">Devis n<sup>o</sup>&nbsp;001, exemple</p>
+        <i class="trait"></i>
+        <p class="v-titre">Un site clair, un&nbsp;tableau qui suit.</p>
+        <div class="v-notes"><p><b>Pour</b>Nom du client<br>Adresse<br>Code postal, ville</p><p><b>Date</b>12&nbsp;janvier 2027<br>Valable 30&nbsp;jours</p></div>
+        <div class="v-corps"><p><b>Ce qu’on a compris</b>Le site ne dit plus ce que fait la maison. Les commandes arrivent par courriel, et on les recopie à la main. On refait le site, et on relie les commandes au tableau de suivi.</p></div>
+        <div class="v-table">
+          <p class="tete"><span>On fait</span><span>On livre</span><span>Jours</span><span>Montant HT</span></p>
+          <p><span>Comprendre</span><span>Le besoin, écrit en une page</span><span>2</span><span>900,00&nbsp;€</span></p>
+          <p><span>Refaire le site</span><span>Cinq pages, faciles à modifier</span><span>8</span><span>3&nbsp;600,00&nbsp;€</span></p>
+          <p><span>Relier les commandes</span><span>Un rapport Power&nbsp;BI à jour</span><span>3</span><span>1&nbsp;440,00&nbsp;€</span></p>
+          <p><span>Dessiner les visuels</span><span>Trois images, quatre formats</span><span>2</span><span>800,00&nbsp;€</span></p>
+        </div>
+        <div class="v-somme"><p><span>Total hors taxes</span><span>6&nbsp;740,00&nbsp;€</span></p><p><span>TVA 20&nbsp;%</span><span>1&nbsp;348,00&nbsp;€</span></p><p class="total"><span>Total TTC</span><span>8&nbsp;088,00&nbsp;€</span></p></div>
+        <div class="v-regle"><p><b>Paiement</b>30&nbsp;% au départ, soit 2&nbsp;426,40&nbsp;€. Le reste à la livraison.</p><p><b>Pas compris</b>L’hébergement et le nom de domaine.</p></div>
+        <div class="v-accord"><b>Bon pour accord</b>Date et signature<i></i></div>
+        <svg class="signe"><use href="#signe"/></svg>
+        <p class="v-pied">Les&nbsp;cents&nbsp;billions, agence à distance. SIRET et numéro de TVA à compléter.</p>
+      </div></div></div>
+      <figcaption>A4, 210 × 297&nbsp;mm.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="equipe" class="nuit mot" aria-labelledby="t-equipe">
-  <p class="un" id="un" aria-hidden="true">un</p>
+<section id="presentation" class="papier ouvre" aria-labelledby="t-presentation">
+  <h2 class="chapitre" id="t-presentation">Une idée par écran.</h2>
   <div class="grille">
-    <div class="notes boite">
-      <h2 class="chapo fort" id="t-equipe">Un expert par domaine, une&nbsp;seule équipe.</h2>
-      <p><button class="bouton" type="button" id="tourner">Retourner le mot</button></p>
-    </div>
-    <div class="corps pile">
-      <p class="courant">À l’envers, «&nbsp;un&nbsp;» se lit encore «&nbsp;un&nbsp;». Chaque domaine a son expert. Dans un sens ou dans l’autre, c’est la même équipe.</p>
-      <p class="courant">L’agence travaille à distance. On la rencontre d’abord par ses mots et par ses images.</p>
-    </div>
+    <p class="notes chapo fort">Les titres, lus à la suite, racontent tout.</p>
+    <p class="corps courant">Quatre modèles&nbsp;: on ouvre, on écrit, on prouve, on conclut. Le titre est une phrase entière. Le détail se dit à voix haute, il ne s’écrit pas. Contenus d’exemple.</p>
+  </div>
+  <div class="ecrans apres">
+    <figure><div class="support s-ecran jaune" role="img" aria-label="Écran d’ouverture : On part de la question"><div class="plan ouvrir" inert><svg class="nom"><use href="#nom"/></svg><p class="t"><span>On part de</span><span>la q<span class="lettre">n</span>estion.</span></p><p class="d">Première rencontre, 12&nbsp;janvier 2027, exemple</p></div></div><figcaption>On ouvre.</figcaption></figure>
+    <figure><div class="loupe"><div class="support s-ecran gris" role="img" aria-label="Écran de texte : On a compris trois choses, puis trois phrases"><div class="plan ecrire" inert><i class="trait"></i><p class="titre-3">On a compris trois choses.</p><p class="cote">On relit ces trois phrases ensemble. Si l’une est fausse, on s’arrête là.</p><ul><li>Le site ne dit plus ce que fait la maison.</li><li>On recopie chaque commande à la main.</li><li>Personne n’ouvre le tableau de suivi.</li></ul></div></div></div><figcaption>On écrit.</figcaption></figure>
+    <figure><div class="loupe"><div class="support s-ecran gris" role="img" aria-label="Écran de preuve : la saisie prend la moitié du temps, 21 heures sur 42"><div class="plan prouver" inert><i class="trait"></i><p class="titre-3">La saisie prend la moitié du&nbsp;temps.</p><p class="cote">Heures par semaine, sur 42. Chiffres d’exemple.</p><svg viewBox="0 0 1076 560"><g fill="#6F5574"><path d="M300 150h330v110h-330zM300 290h257v110h-257zM300 430h183v110h-183z"/></g><rect x="303" y="13" width="764" height="104" fill="#F7CB43" stroke="#2D1232" stroke-width="6"/><g class="noms"><text x="0" y="84">Saisie</text><text x="0" y="224">Relances</text><text x="0" y="364">Contrôles</text><text x="0" y="504">Envois</text></g><g class="fin"><text x="1030" y="84">21</text></g><g class="fin clair"><text x="600" y="224">9</text><text x="527" y="364">7</text><text x="453" y="504">5</text></g></svg></div></div></div><figcaption>On prouve.</figcaption></figure>
+    <figure><div class="loupe"><div class="support s-ecran nuit" role="img" aria-label="Écran de fin : On avance en trois dates, 12 janvier, 2 février, 1er mars"><div class="plan conclure" inert><i class="trait"></i><p class="titre-3">On avance en trois dates.</p><ul><li><b>12&nbsp;janvier</b>On cadre, par écrit.</li><li><b>2&nbsp;février</b>On montre une page qui marche.</li><li><b>1<sup>er</sup>&nbsp;mars</b>On livre, et on apprend à s’en servir.</li></ul></div></div></div><figcaption>On conclut.</figcaption></figure>
   </div>
 </section>
 
-<section id="metiers" class="jaune ouvre" aria-labelledby="t-metiers">
-  <h2 class="chapitre" id="t-metiers">Quatre métiers, quatre objets.</h2>
-  <div class="vitrine">
-  <div class="grille etagere" id="etagere">
-    <p class="mode">Ils servent une fois retournés, comme les problèmes. On clique sur un objet&nbsp;: un seul se retourne à la fois.</p>
-    <button class="pose" type="button" aria-pressed="true" aria-label="Retourner le tabouret"><svg class="objet" style="--n:400" viewBox="0 0 400 520" aria-hidden="true"><use href="#tabouret"/></svg></button>
-    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le seau"><svg class="objet" style="--n:400" viewBox="0 0 400 400" aria-hidden="true"><use href="#seau"/></svg></button>
-    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le sablier"><svg class="objet" style="--n:300" viewBox="0 0 300 600" aria-hidden="true"><use href="#sablier"/></svg></button>
-    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le tampon"><svg class="objet" style="--n:300" viewBox="0 0 300 480" aria-hidden="true"><use href="#tampon"/></svg></button>
+<section id="carte" class="gris ouvre" aria-labelledby="t-carte">
+  <h2 class="chapitre" id="t-carte">Une carte à&nbsp;retourner.</h2>
+  <div class="cartes">
+    <figure><div class="support s-carte recto jaune" role="img" aria-label="Recto de la carte : le nom, en Aubergine sur jaune"><div class="plan" inert><svg class="nom"><use href="#nom"/></svg></div></div><figcaption>Recto. Le nom, rien d’autre.</figcaption></figure>
+    <figure><div class="support s-carte verso nuit" role="img" aria-label="Verso de la carte : prénom, nom, métier, courriel, téléphone et le b jaune"><div class="plan" inert><p><b>Prénom Nom</b>Son métier</p><p class="joindre">prenom@exemple.fr<br>06&nbsp;39&nbsp;98&nbsp;00&nbsp;00</p><svg class="signe"><use href="#signe"/></svg></div></div><figcaption>Verso. La personne, et le b. Coordonnées d’exemple.</figcaption></figure>
   </div>
-  <ul class="grille legendes">
-    <li><h3 class="chapo fort">Sites web</h3><p>Le tabouret est sur le comptoir, c’est fermé. On le repose, et on entre.</p></li>
-    <li><h3 class="chapo fort">Plans 3D</h3><p>On retourne le seau sur le sable, et un volume apparaît.</p></li>
-    <li><h3 class="chapo fort">Automatisation et Power&nbsp;BI</h3><p>On retourne le sablier une fois, il travaille seul.</p></li>
-    <li><h3 class="chapo fort">Visuels</h3><p>On retourne le tampon pour l’encrer, et l’image sort.</p></li>
+  <ul class="cinq apres">
+    <li><strong>85 × 55&nbsp;mm</strong>Agrandie ici. Marges de 6,4&nbsp;mm.</li>
+    <li><strong>Un coin de 7&nbsp;mm</strong>Les trois autres à 1,4&nbsp;mm, découpés à la forme.</li>
+    <li><strong>Nom de 56&nbsp;mm</strong>Au-dessus du minimum de 50&nbsp;mm.</li>
+    <li><strong>Texte de 9&nbsp;points</strong>EB Garamond 600. Le nom de la personne en 13.</li>
+    <li><strong>Deux encres</strong>Carton blanc neutre, mat, sans dorure ni vernis.</li>
   </ul>
+</section>
+
+<section id="rapport" class="nuit ouvre" aria-labelledby="t-rapport">
+  <h2 class="chapitre" id="t-rapport">Un rapport qui répond.</h2>
+  <div class="grille">
+    <p class="notes chapo fort">Le titre dit la réponse. Le graphique la prouve.</p>
+    <p class="corps courant">La série qui compte est jaune et cernée, les autres restent en Aubergine moyenne. Dans Power&nbsp;BI, Georgia gras et Cambria remplacent les polices de la marque. Le nom y entre en image.</p>
+  </div>
+  <figure class="apres">
+    <div class="loupe"><div class="support s-rapport papier" role="img" aria-label="Exemple de rapport Power BI, de janvier à juin : 166 demandes reçues, 152 terminées, 14 en cours. L’automatisation représente 56 demandes, soit un tiers."><div class="plan" inert>
+      <svg class="nom"><use href="#nom"/></svg>
+      <p class="filtres"><span>Janvier à juin</span><span>Tous les métiers</span></p>
+      <i class="trait"></i>
+      <p class="r-titre">L’automatisation prend un tiers des demandes.</p>
+      <div class="cles"><p class="or"><b>56</b>pour l’automatisation</p><p><b>166</b>demandes reçues</p><p><b>152</b>terminées</p><p><b>14</b>en cours</p></div>
+      <div class="attentes"><p class="r-sous">En cours depuis le plus longtemps</p>
+        <p><span>Escalier à redessiner</span><span>Plans 3D</span><span>12&nbsp;j</span></p><p><span>Relance des factures</span><span>Automatisation</span><span>9&nbsp;j</span></p><p><span>Menu illisible sur téléphone</span><span>Sites web</span><span>8&nbsp;j</span></p><p><span>Affichette de rentrée</span><span>Visuels</span><span>6&nbsp;j</span></p>
+      </div>
+      <p class="r-sous mois">Demandes reçues par mois</p>
+      <svg class="g-mois" viewBox="0 0 718 268">
+        <g class="lg"><rect x="430" y="-19" width="16" height="16" fill="#F7CB43" stroke="#2D1232" stroke-width="2"/><text x="454" y="-5">Automatisation</text><rect x="580" y="-20" width="18" height="18" fill="#6F5574"/><text x="606" y="-5">Autres métiers</text></g>
+        <g fill="#6F5574"><path d="M18 80h82v122h-82zM138 73.500h82v122h-82zM258 60.500h82v122h-82zM378 41h82v128.500h-82zM498 41h82v109h-82zM618 41h82v102.500h-82z"/></g>
+        <g fill="#F7CB43" stroke="#2D1232" stroke-width="2"><path d="M19 203.500h80v31.500h-80zM139 197h80v38h-80zM259 184h80v51h-80zM379 171h80v64h-80zM499 151.500h80v83.500h-80zM619 145h80v90h-80z"/></g>
+        <g class="vals"><text x="59" y="224">5</text><text x="179" y="221">6</text><text x="299" y="215">8</text><text x="419" y="209">10</text><text x="539" y="199">13</text><text x="659" y="196">14</text></g>
+        <g class="vals clair"><text x="59" y="146">19</text><text x="179" y="140">19</text><text x="299" y="127">19</text><text x="419" y="111">20</text><text x="539" y="101">17</text><text x="659" y="98">16</text></g>
+        <g class="vals tot"><text x="59" y="71">24</text><text x="179" y="64">25</text><text x="299" y="51">27</text><text x="419" y="32">30</text><text x="539" y="32">30</text><text x="659" y="32">30</text></g>
+        <path d="M0 236H718" stroke="#2D1232" stroke-width="1"/>
+        <g class="vals"><text x="59" y="259">Janv.</text><text x="179" y="259">Févr.</text><text x="299" y="259">Mars</text><text x="419" y="259">Avr.</text><text x="539" y="259">Mai</text><text x="659" y="259">Juin</text></g>
+      </svg>
+      <p class="r-sous parts">Demandes par métier, sur 166</p>
+      <svg class="g-parts" viewBox="0 0 718 172">
+        <g><text x="0" y="25">Automatisation</text><text x="0" y="69">Sites web</text><text x="0" y="113">Visuels</text><text x="0" y="157">Plans 3D</text></g>
+        <rect x="151" y="3" width="558" height="32" fill="#F7CB43" stroke="#2D1232" stroke-width="2"/>
+        <path d="M150 46h480v34h-480zM150 90h320v34h-320zM150 134h300v34h-300z" fill="#6F5574"/>
+        <g class="fin"><text x="696" y="25">56, soit 34&nbsp;%</text></g><g class="fin clair"><text x="616" y="69">48</text><text x="456" y="113">32</text><text x="436" y="157">30</text></g>
+      </svg>
+    </div></div></div>
+    <figcaption>Page de rapport, 1&nbsp;280 × 720&nbsp;px. Demandes et chiffres d’exemple, inventés pour la charte.</figcaption>
+  </figure>
+  <div class="grille apres">
+    <div class="notes pile">
+      <h3 class="intertitre">Six couleurs, dans cet ordre</h3>
+      <p class="courant">Elles alternent foncé et clair&nbsp;: un graphique se lit encore en gris, ou par une personne daltonienne. Les teintes claires portent un contour Aubergine de 2&nbsp;px.</p>
+    </div>
+    <div class="corps">
+      <ol class="series">
+        <li style="--c:var(--aub)"><i></i>Aubergine<span class="valeur">#2D1232</span></li><li style="--c:var(--or)"><i></i>Bouton-d’or<span class="valeur">#F7CB43</span></li><li style="--c:var(--moyenne)"><i></i>Aubergine moyenne<span class="valeur">#6F5574</span></li><li style="--c:var(--lilas)"><i></i>Lilas<span class="valeur">#C09DC6</span></li><li style="--c:var(--ecorce)"><i></i>Écorce<span class="valeur">#4E3C00</span></li><li style="--c:var(--pollen)"><i></i>Pollen<span class="valeur">#A28003</span></li>
+      </ol>
+      <p style="margin-top:18px">Écorce et Pollen ne servent qu’aux graphiques. Un bon ou un mauvais résultat porte toujours un signe, ▲ ou ▼, en plus de sa couleur.</p>
+      <details class="theme">
+        <summary>Thème à importer dans Power&nbsp;BI</summary>
+        <pre id="theme">{
+  "name": "Les cents billions",
+  "dataColors": ["#2D1232", "#F7CB43", "#6F5574", "#C09DC6", "#4E3C00", "#A28003"],
+  "good": "#2D1232", "neutral": "#6F5574", "bad": "#A28003",
+  "maximum": "#2D1232", "center": "#C09DC6", "minimum": "#E3DAE7", "null": "#F7F4F9",
+  "firstLevelElements": "#2D1232", "secondLevelElements": "#6F5574",
+  "thirdLevelElements": "#E3DAE7", "fourthLevelElements": "#6F5574",
+  "background": "#F7F4F9", "secondaryBackground": "#E3DAE7", "tableAccent": "#2D1232",
+  "textClasses": {
+    "callout": { "fontFace": "Georgia", "fontSize": 32, "color": "#2D1232" },
+    "title": { "fontFace": "Georgia", "fontSize": 14, "color": "#2D1232" },
+    "header": { "fontFace": "Georgia", "fontSize": 12, "color": "#2D1232" },
+    "label": { "fontFace": "Cambria", "fontSize": 11, "color": "#2D1232" }
+  }
+}</pre>
+        <p class="actions"><button class="bouton" type="button" id="copier-theme">Copier le thème</button></p>
+      </details>
+    </div>
   </div>
 </section>
 
+<section id="site" class="papier ouvre" aria-labelledby="t-site">
+  <h2 class="chapitre" id="t-site">Un site qui tient debout.</h2>
+  <div class="grille">
+    <p class="notes chapo fort">Toute la page mène à&nbsp;un&nbsp;bouton.</p>
+    <p class="corps courant">Le jaune ouvre, le Papier explique, l’aubergine conclut. Le même bouton ouvre et ferme la page, avec les mêmes mots. Sur téléphone, une seule colonne&nbsp;: l’objet passe sous le titre.</p>
+  </div>
+  <div class="grille sites apres">
+    <figure class="ordi">
+      <div class="loupe"><div class="support s-ordi" role="img" aria-label="Exemple de page d’accueil sur ordinateur : titre On remet tout debout, tabouret, quatre métiers, formulaire d’une phrase"><div class="plan" inert>
+        <div class="jaune un-bloc" style="top:0;--h:860">
+          <svg class="nom"><use href="#nom"/></svg>
+          <p class="menu"><span>Métiers</span><span>Méthode</span><span>Équipe</span></p>
+          <p class="t"><span>On remet</span><span>tout debo<span class="lettre">n</span>t.</span></p>
+          <p class="d">Sites, plans 3D, automatisation, visuels&nbsp;: un expert par domaine, une seule équipe.</p>
+          <span class="faux-bouton">Poser la question</span>
+          <svg class="objet" viewBox="0 0 400 520"><use href="#tabouret"/></svg>
+        </div>
+        <div class="papier un-bloc" style="top:calc(860*var(--u));--h:690">
+          <i class="trait"></i>
+          <p class="titre-2">On commence par écouter.</p>
+          <p class="note-2">Souvent, la question posée n’est pas la bonne. On la retourne jusqu’à ce qu’elle tienne en une phrase.</p>
+          <ul><li><b>Sites web</b><span>On répare ce qui rame, on refait ce qui a vieilli.</span></li><li><b>Plans 3D</b><span>On montre le volume avant de le construire.</span></li><li><b>Automatisation et Power&nbsp;BI</b><span>On saisit une fois, le reste suit.</span></li><li><b>Visuels</b><span>On dessine l’image qui se comprend sans légende.</span></li></ul>
+        </div>
+        <div class="nuit un-bloc" style="top:calc(1550*var(--u));--h:560">
+          <i class="trait"></i>
+          <p class="titre-2">Le problème tient en une phrase.</p>
+          <p class="label">Le problème, en une phrase</p><p class="faux-champ">Le tableau est trop lent</p>
+          <span class="faux-bouton">Poser la question</span>
+          <svg class="nom"><use href="#nom"/></svg>
+          <p class="bas-page"><span>Mentions légales</span><span>Données personnelles</span></p>
+        </div>
+      </div></div></div>
+      <figcaption>Ordinateur, 1&nbsp;440&nbsp;px de large. Textes d’exemple.</figcaption>
+    </figure>
+    <figure class="tel">
+      <div class="support s-tel" role="img" aria-label="La même page sur téléphone, en une colonne"><div class="plan" inert>
+        <div class="jaune un-bloc" style="top:0;--h:870">
+          <svg class="nom"><use href="#nom"/></svg><p class="menu"><span>Menu</span></p>
+          <p class="t"><span>On remet</span><span>tout</span><span>debout.</span></p>
+          <p class="d">Un expert par domaine, une&nbsp;seule équipe.</p>
+          <span class="faux-bouton">Poser la question</span>
+          <svg class="objet" viewBox="0 0 400 520"><use href="#tabouret"/></svg>
+        </div>
+        <div class="papier un-bloc" style="top:calc(870*var(--u));--h:560">
+          <i class="trait"></i>
+          <p class="titre-2">On commence par écouter.</p>
+          <ul><li><b>Sites web</b></li><li><b>Plans 3D</b></li><li><b>Automatisation et Power&nbsp;BI</b></li><li><b>Visuels</b></li></ul>
+        </div>
+        <div class="nuit un-bloc" style="top:calc(1430*var(--u));--h:440">
+          <i class="trait"></i>
+          <p class="titre-2">Le problème tient en une phrase.</p>
+          <p class="faux-champ">Le tableau est trop lent</p>
+          <span class="faux-bouton">Poser la question</span>
+          <svg class="nom"><use href="#nom"/></svg>
+        </div>
+      </div></div>
+      <figcaption>Téléphone, 390&nbsp;px. Textes d’exemple.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="formats" class="gris ouvre" aria-labelledby="t-formats">
+  <h2 class="chapitre" id="t-formats">On change de format, pas de bord.</h2>
+  <div class="formats">
+    <figure>
+      <div class="support f169 jaune" role="img" aria-label="Exemple en 16:9. Il tourne tout seul. Un sablier à droite, le nom en haut."><div class="plan" inert>
+        <svg class="nom"><use href="#nom"/></svg>
+        <p class="t"><span>Il tourne</span><span>tout se<span class="lettre">n</span>l.</span></p>
+        <p class="d">Automatisation et Power&nbsp;BI</p>
+        <svg class="objet" viewBox="0 0 300 600"><use href="#sablier"/></svg>
+      </div></div>
+      <figcaption><strong>16:9</strong>, 1&nbsp;920 × 1&nbsp;080&nbsp;px. Écran, bannière.</figcaption>
+    </figure>
+    <figure>
+      <div class="support f916 jaune" role="img" aria-label="Exemple en 9:16. Un trait, un demi-tour, un volume. Un seau à l’envers posé en bas."><div class="plan" inert>
+        <svg class="nom"><use href="#nom"/></svg>
+        <p class="t"><span>Un trait,</span><span>un demi-tour,</span><span>un volume.</span></p>
+        <svg class="objet tourne" viewBox="0 0 400 400"><use href="#seau"/></svg>
+        <p class="d">Plans 3D</p>
+      </div></div>
+      <figcaption><strong>9:16</strong>, 1&nbsp;080 × 1&nbsp;920&nbsp;px. Story.</figcaption>
+    </figure>
+  </div>
+  <div class="grille formats-2">
+    <div class="notes pile">
+      <p class="courant">Le titre et l’objet changent. Le grand vide et le bord gauche restent.</p>
+      <p class="courant">Chaque format compte comme un écran&nbsp;: un seul <span class="insec">demi-tour</span>, dans la lettre, dans l’objet ou dans le b, jamais deux.</p>
+      <p class="courant">Le titre touche le bord. Le nom, jamais.</p>
+      <p class="petit">Textes d’exemple.</p>
+    </div>
+    <div class="corps formats bas">
+      <figure>
+        <div class="support f45 jaune" role="img" aria-label="Exemple en 4:5. Le grand b, la phrase Un cent retourné fait billions, et le nom."><div class="plan" inert>
+          <svg class="signe"><use href="#signe"/></svg>
+          <p class="d">Un cent retourné fait billions.</p>
+          <svg class="nom"><use href="#nom"/></svg>
+        </div></div>
+        <figcaption><strong>4:5</strong>, 1&nbsp;080 × 1&nbsp;350&nbsp;px. Publication.</figcaption>
+      </figure>
+      <figure>
+        <div class="support f11 papier" role="img" aria-label="Exemple en 1:1. On voit, puis on lit. Un tampon sur un bloc jaune."><div class="plan" inert>
+          <i class="fond"></i>
+          <svg class="nom"><use href="#nom"/></svg>
+          <svg class="objet" viewBox="0 0 300 480"><use href="#tampon"/></svg>
+          <p class="t"><span>On voit,</span><span>p<span class="lettre">n</span>is on lit.</span></p>
+        </div></div>
+        <figcaption><strong>1:1</strong>, 1&nbsp;080 × 1&nbsp;080&nbsp;px. Publication, vignette.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="ton" class="jaune ouvre" aria-labelledby="t-ton">
+  <h2 class="chapitre" id="t-ton">On dit les choses à&nbsp;l’endroit.</h2>
+  <div class="grille">
+    <p class="notes chapo fort">On retourne le problème, jamais la phrase.</p>
+    <p class="corps courant">On parle avec «&nbsp;on&nbsp;», comme dans une conversation. On prend le mot de tous les jours et un verbe qui agit. Dans un courriel personnel, le «&nbsp;vous&nbsp;» de politesse reste permis.</p>
+  </div>
+  <ul class="repliques apres">
+    <li class="grille"><p class="notes"><strong>Accueil du site</strong>À éviter&nbsp;: <s>Des solutions digitales innovantes, clés en main.</s></p><p class="corps intertitre">On prend le problème par&nbsp;l’autre bout.</p></li>
+    <li class="grille"><p class="notes"><strong>Courriel</strong>À éviter&nbsp;: <s>Nous reviendrons vers vous dans les meilleurs délais.</s></p><p class="corps intertitre">On répond mardi, avant&nbsp;midi.</p></li>
+    <li class="grille"><p class="notes"><strong>Rapport</strong>À éviter&nbsp;: <s>Un tableau de bord interactif et multidimensionnel.</s></p><p class="corps intertitre">Un rapport qui répond à&nbsp;une&nbsp;question.</p></li>
+    <li class="grille"><p class="notes"><strong>Devis</strong>À éviter&nbsp;: <s>Prestation d’accompagnement au changement.</s></p><p class="corps intertitre">Deux matinées pour apprendre à&nbsp;s’en servir.</p></li>
+    <li class="grille"><p class="notes"><strong>Message d’erreur</strong>À éviter&nbsp;: <s>Une erreur inattendue est survenue.</s></p><p class="corps intertitre">L’envoi n’est pas passé. La phrase est gardée, on peut réessayer.</p></li>
+    <li class="grille"><p class="notes"><strong>Bouton</strong>À éviter&nbsp;: <s>Soumettre</s></p><p class="corps intertitre">Envoyer la phrase</p></li>
+  </ul>
+  <div class="grille apres">
+    <p class="notes chapo fort">Avant d’envoyer</p>
+    <ul class="corps liste">
+      <li>Une idée par phrase. Au-delà de vingt mots, on coupe en deux.</li>
+      <li>Un chiffre seulement s’il se vérifie. Aucun client, aucun résultat inventé.</li>
+      <li>Une date plutôt qu’un délai&nbsp;: «&nbsp;le 12&nbsp;janvier&nbsp;», pas «&nbsp;rapidement&nbsp;».</li>
+      <li>L’humour vient du retournement, jamais aux dépens de quelqu’un.</li>
+      <li>Le nom s’écrit «&nbsp;Les&nbsp;cents&nbsp;billions&nbsp;», avec un seul L majuscule. Jamais de sigle.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Deux : comment c'est fait -->
 <section id="logo" class="papier ouvre sans-bas" aria-labelledby="t-logo">
   <!-- Pas de Young Serif ici : elle se battrait avec le nom et avec le b géant (chapitre « On lui laisse de l'air ») -->
   <div class="grille">
@@ -1277,7 +1502,8 @@ footer{padding:var(--marge) var(--marge) 40px}
           <tr><th scope="row">Transition</th><td class="insec">660&nbsp;ms</td><td>Entre deux grandes parties, après un clic.</td></tr>
           <tr><th scope="row">Attente</th><td class="insec">1&nbsp;760&nbsp;ms</td><td>Quand on ne sait pas combien de temps il reste. Toujours avec un texte.</td></tr>
           <tr><th scope="row">Chargement</th><td class="insec">440&nbsp;ms</td><td>Par palier, quand on connaît vraiment la progression.</td></tr>
-          <tr><th scope="row">Lettre, objet</th><td class="insec">440&nbsp;ms</td><td>Un seul demi-tour par écran.</td></tr>
+          <tr><th scope="row">Objet</th><td class="insec">440&nbsp;ms</td><td>Un demi-tour, un seul par écran.</td></tr>
+          <tr><th scope="row">Lettre d’un titre</th><td class="insec">880&nbsp;ms</td><td>Un tour complet&nbsp;: le mot se lit juste avant et après. À la place de l’objet, jamais en plus.</td></tr>
           <tr><th scope="row">Mouvement réduit</th><td class="insec">0&nbsp;ms</td><td>L’état final est posé tout de suite, rien ne manque.</td></tr>
         </tbody>
       </table>
@@ -1285,306 +1511,68 @@ footer{padding:var(--marge) var(--marge) 40px}
   </div>
 </section>
 
-<section id="ton" class="jaune ouvre" aria-labelledby="t-ton">
-  <h2 class="chapitre" id="t-ton">On dit les choses à&nbsp;l’endroit.</h2>
-  <div class="grille">
-    <p class="notes chapo fort">On retourne le problème, jamais la phrase.</p>
-    <p class="corps courant">On parle avec «&nbsp;on&nbsp;», comme dans une conversation. On prend le mot de tous les jours et un verbe qui agit. Dans un courriel personnel, le «&nbsp;vous&nbsp;» de politesse reste permis.</p>
+<!-- Trois : pourquoi. La charte finit sur l'idée, puis sur le nom -->
+<section id="metiers" class="jaune ouvre" aria-labelledby="t-metiers">
+  <h2 class="chapitre" id="t-metiers">Quatre métiers, quatre objets.</h2>
+  <div class="vitrine">
+  <div class="grille etagere" id="etagere">
+    <p class="mode">Ils servent une fois retournés, comme les problèmes. On clique sur un objet&nbsp;: un seul se retourne à la fois.</p>
+    <button class="pose" type="button" aria-pressed="true" aria-label="Retourner le tabouret"><svg class="objet" style="--n:400" viewBox="0 0 400 520" aria-hidden="true"><use href="#tabouret"/></svg></button>
+    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le seau"><svg class="objet" style="--n:400" viewBox="0 0 400 400" aria-hidden="true"><use href="#seau"/></svg></button>
+    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le sablier"><svg class="objet" style="--n:300" viewBox="0 0 300 600" aria-hidden="true"><use href="#sablier"/></svg></button>
+    <button class="pose" type="button" aria-pressed="false" aria-label="Retourner le tampon"><svg class="objet" style="--n:300" viewBox="0 0 300 480" aria-hidden="true"><use href="#tampon"/></svg></button>
   </div>
-  <ul class="repliques apres">
-    <li class="grille"><p class="notes"><strong>Accueil du site</strong>À éviter&nbsp;: <s>Des solutions digitales innovantes, clés en main.</s></p><p class="corps intertitre">On prend le problème par&nbsp;l’autre bout.</p></li>
-    <li class="grille"><p class="notes"><strong>Courriel</strong>À éviter&nbsp;: <s>Nous reviendrons vers vous dans les meilleurs délais.</s></p><p class="corps intertitre">On répond mardi, avant&nbsp;midi.</p></li>
-    <li class="grille"><p class="notes"><strong>Rapport</strong>À éviter&nbsp;: <s>Un tableau de bord interactif et multidimensionnel.</s></p><p class="corps intertitre">Un rapport qui répond à&nbsp;une&nbsp;question.</p></li>
-    <li class="grille"><p class="notes"><strong>Devis</strong>À éviter&nbsp;: <s>Prestation d’accompagnement au changement.</s></p><p class="corps intertitre">Deux matinées pour apprendre à&nbsp;s’en servir.</p></li>
-    <li class="grille"><p class="notes"><strong>Message d’erreur</strong>À éviter&nbsp;: <s>Une erreur inattendue est survenue.</s></p><p class="corps intertitre">L’envoi n’est pas passé. La phrase est gardée, on peut réessayer.</p></li>
-    <li class="grille"><p class="notes"><strong>Bouton</strong>À éviter&nbsp;: <s>Soumettre</s></p><p class="corps intertitre">Envoyer la phrase</p></li>
+  <ul class="grille legendes">
+    <li><h3 class="chapo fort">Sites web</h3><p>Le tabouret est sur le comptoir, c’est fermé. On le repose, et on entre.</p></li>
+    <li><h3 class="chapo fort">Plans 3D</h3><p>On retourne le seau sur le sable, et un volume apparaît.</p></li>
+    <li><h3 class="chapo fort">Automatisation et Power&nbsp;BI</h3><p>On retourne le sablier une fois, il travaille seul.</p></li>
+    <li><h3 class="chapo fort">Visuels</h3><p>On retourne le tampon pour l’encrer, et l’image sort.</p></li>
   </ul>
-  <div class="grille apres">
-    <p class="notes chapo fort">Avant d’envoyer</p>
-    <ul class="corps liste">
-      <li>Une idée par phrase. Au-delà de vingt mots, on coupe en deux.</li>
-      <li>Un chiffre seulement s’il se vérifie. Aucun client, aucun résultat inventé.</li>
-      <li>Une date plutôt qu’un délai&nbsp;: «&nbsp;le 12&nbsp;janvier&nbsp;», pas «&nbsp;rapidement&nbsp;».</li>
-      <li>L’humour vient du retournement, jamais aux dépens de quelqu’un.</li>
-      <li>Le nom s’écrit «&nbsp;Les&nbsp;cents&nbsp;billions&nbsp;», avec un seul L majuscule. Jamais de sigle.</li>
-    </ul>
   </div>
 </section>
 
-<section id="formats" class="gris ouvre" aria-labelledby="t-formats">
-  <h2 class="chapitre" id="t-formats">On change de format, pas de bord.</h2>
-  <div class="formats">
-    <figure>
-      <div class="support f169 jaune" role="img" aria-label="Exemple en 16:9. Il tourne tout seul. Un sablier à droite, le nom en haut."><div class="plan" inert>
-        <svg class="nom"><use href="#nom"/></svg>
-        <p class="t"><span>Il tourne</span><span>tout se<span class="lettre">n</span>l.</span></p>
-        <p class="d">Automatisation et Power&nbsp;BI</p>
-        <svg class="objet" viewBox="0 0 300 600"><use href="#sablier"/></svg>
-      </div></div>
-      <figcaption><strong>16:9</strong>, 1&nbsp;920 × 1&nbsp;080&nbsp;px. Écran, bannière.</figcaption>
-    </figure>
-    <figure>
-      <div class="support f916 jaune" role="img" aria-label="Exemple en 9:16. Un trait, un demi-tour, un volume. Un seau à l’envers posé en bas."><div class="plan" inert>
-        <svg class="nom"><use href="#nom"/></svg>
-        <p class="t"><span>Un trait,</span><span>un demi-tour,</span><span>un volume.</span></p>
-        <svg class="objet tourne" viewBox="0 0 400 400"><use href="#seau"/></svg>
-        <p class="d">Plans 3D</p>
-      </div></div>
-      <figcaption><strong>9:16</strong>, 1&nbsp;080 × 1&nbsp;920&nbsp;px. Story.</figcaption>
-    </figure>
-  </div>
-  <div class="grille formats-2">
-    <div class="notes pile">
-      <p class="courant">Le titre et l’objet changent. Le grand vide et le bord gauche restent.</p>
-      <p class="courant">Chaque format compte comme un écran&nbsp;: un seul <span class="insec">demi-tour</span>, dans la lettre, dans l’objet ou dans le b, jamais deux.</p>
-      <p class="courant">Le titre touche le bord. Le nom, jamais.</p>
-      <p class="petit">Textes d’exemple.</p>
+<section id="equipe" class="nuit mot" aria-labelledby="t-equipe">
+  <p class="un" id="un" aria-hidden="true">un</p>
+  <div class="grille">
+    <div class="notes boite">
+      <h2 class="chapo fort" id="t-equipe">Un expert par domaine, une&nbsp;seule équipe.</h2>
+      <p><button class="bouton" type="button" id="tourner">Retourner le mot</button></p>
     </div>
-    <div class="corps formats bas">
-      <figure>
-        <div class="support f45 jaune" role="img" aria-label="Exemple en 4:5. Le grand b, la phrase Un cent retourné fait billions, et le nom."><div class="plan" inert>
-          <svg class="signe"><use href="#signe"/></svg>
-          <p class="d">Un cent retourné fait billions.</p>
-          <svg class="nom"><use href="#nom"/></svg>
-        </div></div>
-        <figcaption><strong>4:5</strong>, 1&nbsp;080 × 1&nbsp;350&nbsp;px. Publication.</figcaption>
-      </figure>
-      <figure>
-        <div class="support f11 papier" role="img" aria-label="Exemple en 1:1. On voit, puis on lit. Un tampon sur un bloc jaune."><div class="plan" inert>
-          <i class="fond"></i>
-          <svg class="nom"><use href="#nom"/></svg>
-          <svg class="objet" viewBox="0 0 300 480"><use href="#tampon"/></svg>
-          <p class="t"><span>On voit,</span><span>p<span class="lettre">n</span>is on lit.</span></p>
-        </div></div>
-        <figcaption><strong>1:1</strong>, 1&nbsp;080 × 1&nbsp;080&nbsp;px. Publication, vignette.</figcaption>
-      </figure>
+    <div class="corps pile">
+      <p class="courant">À l’envers, «&nbsp;un&nbsp;» se lit encore «&nbsp;un&nbsp;». Chaque domaine a son expert. Dans un sens ou dans l’autre, c’est la même équipe.</p>
+      <p class="courant">L’agence travaille à distance. On la rencontre d’abord par ses mots et par ses images.</p>
     </div>
   </div>
 </section>
 
-<section id="site" class="papier ouvre" aria-labelledby="t-site">
-  <h2 class="chapitre" id="t-site">Un site qui tient debout.</h2>
+<section id="idee" class="jaune ouvre" aria-labelledby="t-idee">
   <div class="grille">
-    <p class="notes chapo fort">Toute la page mène à&nbsp;un&nbsp;bouton.</p>
-    <p class="corps courant">Le jaune ouvre, le Papier explique, l’aubergine conclut. Le même bouton ouvre et ferme la page, avec les mêmes mots. Sur téléphone, une seule colonne&nbsp;: l’objet passe sous le titre.</p>
+    <h2 class="notes chapo fort" id="t-idee">Un cent retourné fait billions.</h2>
+    <p class="corps courant">Le c de «&nbsp;cents&nbsp;» fait un demi-tour, s’accroche à un l, et devient le b de «&nbsp;billions&nbsp;». C’est le même tracé, au point près.</p>
   </div>
-  <div class="grille sites apres">
-    <figure class="ordi">
-      <div class="loupe"><div class="support s-ordi" role="img" aria-label="Exemple de page d’accueil sur ordinateur : titre On remet tout debout, tabouret, quatre métiers, formulaire d’une phrase"><div class="plan" inert>
-        <div class="jaune un-bloc" style="top:0;--h:860">
-          <svg class="nom"><use href="#nom"/></svg>
-          <p class="menu"><span>Métiers</span><span>Méthode</span><span>Équipe</span></p>
-          <p class="t"><span>On remet</span><span>tout debo<span class="lettre">n</span>t.</span></p>
-          <p class="d">Sites, plans 3D, automatisation, visuels&nbsp;: un expert par domaine, une seule équipe.</p>
-          <span class="faux-bouton">Poser la question</span>
-          <svg class="objet" viewBox="0 0 400 520"><use href="#tabouret"/></svg>
-        </div>
-        <div class="papier un-bloc" style="top:calc(860*var(--u));--h:690">
-          <i class="trait"></i>
-          <p class="titre-2">On commence par écouter.</p>
-          <p class="note-2">Souvent, la question posée n’est pas la bonne. On la retourne jusqu’à ce qu’elle tienne en une phrase.</p>
-          <ul><li><b>Sites web</b><span>On répare ce qui rame, on refait ce qui a vieilli.</span></li><li><b>Plans 3D</b><span>On montre le volume avant de le construire.</span></li><li><b>Automatisation et Power&nbsp;BI</b><span>On saisit une fois, le reste suit.</span></li><li><b>Visuels</b><span>On dessine l’image qui se comprend sans légende.</span></li></ul>
-        </div>
-        <div class="nuit un-bloc" style="top:calc(1550*var(--u));--h:560">
-          <i class="trait"></i>
-          <p class="titre-2">Le problème tient en une phrase.</p>
-          <p class="label">Le problème, en une phrase</p><p class="faux-champ">Le tableau est trop lent</p>
-          <span class="faux-bouton">Poser la question</span>
-          <svg class="nom"><use href="#nom"/></svg>
-          <p class="bas-page"><span>Mentions légales</span><span>Données personnelles</span></p>
-        </div>
-      </div></div></div>
-      <figcaption>Ordinateur, 1&nbsp;440&nbsp;px de large. Textes d’exemple.</figcaption>
-    </figure>
-    <figure class="tel">
-      <div class="support s-tel" role="img" aria-label="La même page sur téléphone, en une colonne"><div class="plan" inert>
-        <div class="jaune un-bloc" style="top:0;--h:870">
-          <svg class="nom"><use href="#nom"/></svg><p class="menu"><span>Menu</span></p>
-          <p class="t"><span>On remet</span><span>tout</span><span>debout.</span></p>
-          <p class="d">Un expert par domaine, une&nbsp;seule équipe.</p>
-          <span class="faux-bouton">Poser la question</span>
-          <svg class="objet" viewBox="0 0 400 520"><use href="#tabouret"/></svg>
-        </div>
-        <div class="papier un-bloc" style="top:calc(870*var(--u));--h:560">
-          <i class="trait"></i>
-          <p class="titre-2">On commence par écouter.</p>
-          <ul><li><b>Sites web</b></li><li><b>Plans 3D</b></li><li><b>Automatisation et Power&nbsp;BI</b></li><li><b>Visuels</b></li></ul>
-        </div>
-        <div class="nuit un-bloc" style="top:calc(1430*var(--u));--h:440">
-          <i class="trait"></i>
-          <p class="titre-2">Le problème tient en une phrase.</p>
-          <p class="faux-champ">Le tableau est trop lent</p>
-          <span class="faux-bouton">Poser la question</span>
-          <svg class="nom"><use href="#nom"/></svg>
-        </div>
-      </div></div>
-      <figcaption>Téléphone, 390&nbsp;px. Textes d’exemple.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section id="rapport" class="nuit ouvre" aria-labelledby="t-rapport">
-  <h2 class="chapitre" id="t-rapport">Un rapport qui répond.</h2>
-  <div class="grille">
-    <p class="notes chapo fort">Le titre dit la réponse. Le graphique la prouve.</p>
-    <p class="corps courant">La série qui compte est jaune et cernée, les autres restent en Aubergine moyenne. Dans Power&nbsp;BI, Georgia gras et Cambria remplacent les polices de la marque. Le nom y entre en image.</p>
-  </div>
-  <figure class="apres">
-    <div class="loupe"><div class="support s-rapport papier" role="img" aria-label="Exemple de rapport Power BI, de janvier à juin : 166 demandes reçues, 152 terminées, 14 en cours. L’automatisation représente 56 demandes, soit un tiers."><div class="plan" inert>
-      <svg class="nom"><use href="#nom"/></svg>
-      <p class="filtres"><span>Janvier à juin</span><span>Tous les métiers</span></p>
-      <i class="trait"></i>
-      <p class="r-titre">L’automatisation prend un tiers des demandes.</p>
-      <div class="cles"><p class="or"><b>56</b>pour l’automatisation</p><p><b>166</b>demandes reçues</p><p><b>152</b>terminées</p><p><b>14</b>en cours</p></div>
-      <div class="attentes"><p class="r-sous">En cours depuis le plus longtemps</p>
-        <p><span>Escalier à redessiner</span><span>Plans 3D</span><span>12&nbsp;j</span></p><p><span>Relance des factures</span><span>Automatisation</span><span>9&nbsp;j</span></p><p><span>Menu illisible sur téléphone</span><span>Sites web</span><span>8&nbsp;j</span></p><p><span>Affichette de rentrée</span><span>Visuels</span><span>6&nbsp;j</span></p>
-      </div>
-      <p class="r-sous mois">Demandes reçues par mois</p>
-      <svg class="g-mois" viewBox="0 0 718 268">
-        <g class="lg"><rect x="430" y="-19" width="16" height="16" fill="#F7CB43" stroke="#2D1232" stroke-width="2"/><text x="454" y="-5">Automatisation</text><rect x="580" y="-20" width="18" height="18" fill="#6F5574"/><text x="606" y="-5">Autres métiers</text></g>
-        <g fill="#6F5574"><path d="M18 80h82v122h-82zM138 73.500h82v122h-82zM258 60.500h82v122h-82zM378 41h82v128.500h-82zM498 41h82v109h-82zM618 41h82v102.500h-82z"/></g>
-        <g fill="#F7CB43" stroke="#2D1232" stroke-width="2"><path d="M19 203.500h80v31.500h-80zM139 197h80v38h-80zM259 184h80v51h-80zM379 171h80v64h-80zM499 151.500h80v83.500h-80zM619 145h80v90h-80z"/></g>
-        <g class="vals"><text x="59" y="224">5</text><text x="179" y="221">6</text><text x="299" y="215">8</text><text x="419" y="209">10</text><text x="539" y="199">13</text><text x="659" y="196">14</text></g>
-        <g class="vals clair"><text x="59" y="146">19</text><text x="179" y="140">19</text><text x="299" y="127">19</text><text x="419" y="111">20</text><text x="539" y="101">17</text><text x="659" y="98">16</text></g>
-        <g class="vals tot"><text x="59" y="71">24</text><text x="179" y="64">25</text><text x="299" y="51">27</text><text x="419" y="32">30</text><text x="539" y="32">30</text><text x="659" y="32">30</text></g>
-        <path d="M0 236H718" stroke="#2D1232" stroke-width="1"/>
-        <g class="vals"><text x="59" y="259">Janv.</text><text x="179" y="259">Févr.</text><text x="299" y="259">Mars</text><text x="419" y="259">Avr.</text><text x="539" y="259">Mai</text><text x="659" y="259">Juin</text></g>
-      </svg>
-      <p class="r-sous parts">Demandes par métier, sur 166</p>
-      <svg class="g-parts" viewBox="0 0 718 172">
-        <g><text x="0" y="25">Automatisation</text><text x="0" y="69">Sites web</text><text x="0" y="113">Visuels</text><text x="0" y="157">Plans 3D</text></g>
-        <rect x="151" y="3" width="558" height="32" fill="#F7CB43" stroke="#2D1232" stroke-width="2"/>
-        <path d="M150 46h480v34h-480zM150 90h320v34h-320zM150 134h300v34h-300z" fill="#6F5574"/>
-        <g class="fin"><text x="696" y="25">56, soit 34&nbsp;%</text></g><g class="fin clair"><text x="616" y="69">48</text><text x="456" y="113">32</text><text x="436" y="157">30</text></g>
-      </svg>
-    </div></div></div>
-    <figcaption>Page de rapport, 1&nbsp;280 × 720&nbsp;px. Demandes et chiffres d’exemple, inventés pour la charte.</figcaption>
+  <figure class="planche">
+    <svg viewBox="0 -1040 7337 1840" role="img" aria-label="Le demi-tour décomposé : le c quitte cents, passe au-dessus des lettres et devient la panse du b"><g id="poses"></g><use href="#mot-les"/><use href="#mot-cents"/><use href="#forme-l"/><use href="#forme-panse"/><use href="#illions"/></svg>
   </figure>
-  <div class="grille apres">
-    <div class="notes pile">
-      <h3 class="intertitre">Six couleurs, dans cet ordre</h3>
-      <p class="courant">Elles alternent foncé et clair&nbsp;: un graphique se lit encore en gris, ou par une personne daltonienne. Les teintes claires portent un contour Aubergine de 2&nbsp;px.</p>
-    </div>
-    <div class="corps">
-      <ol class="series">
-        <li style="--c:var(--aub)"><i></i>Aubergine<span class="valeur">#2D1232</span></li><li style="--c:var(--or)"><i></i>Bouton-d’or<span class="valeur">#F7CB43</span></li><li style="--c:var(--moyenne)"><i></i>Aubergine moyenne<span class="valeur">#6F5574</span></li><li style="--c:var(--lilas)"><i></i>Lilas<span class="valeur">#C09DC6</span></li><li style="--c:var(--ecorce)"><i></i>Écorce<span class="valeur">#4E3C00</span></li><li style="--c:var(--pollen)"><i></i>Pollen<span class="valeur">#A28003</span></li>
-      </ol>
-      <p style="margin-top:18px">Écorce et Pollen ne servent qu’aux graphiques. Un bon ou un mauvais résultat porte toujours un signe, ▲ ou ▼, en plus de sa couleur.</p>
-      <details class="theme">
-        <summary>Thème à importer dans Power&nbsp;BI</summary>
-        <pre id="theme">{
-  "name": "Les cents billions",
-  "dataColors": ["#2D1232", "#F7CB43", "#6F5574", "#C09DC6", "#4E3C00", "#A28003"],
-  "good": "#2D1232", "neutral": "#6F5574", "bad": "#A28003",
-  "maximum": "#2D1232", "center": "#C09DC6", "minimum": "#E3DAE7", "null": "#F7F4F9",
-  "firstLevelElements": "#2D1232", "secondLevelElements": "#6F5574",
-  "thirdLevelElements": "#E3DAE7", "fourthLevelElements": "#6F5574",
-  "background": "#F7F4F9", "secondaryBackground": "#E3DAE7", "tableAccent": "#2D1232",
-  "textClasses": {
-    "callout": { "fontFace": "Georgia", "fontSize": 32, "color": "#2D1232" },
-    "title": { "fontFace": "Georgia", "fontSize": 14, "color": "#2D1232" },
-    "header": { "fontFace": "Georgia", "fontSize": 12, "color": "#2D1232" },
-    "label": { "fontFace": "Cambria", "fontSize": 11, "color": "#2D1232" }
-  }
-}</pre>
-        <p class="actions"><button class="bouton" type="button" id="copier-theme">Copier le thème</button></p>
-      </details>
-    </div>
-  </div>
-</section>
-
-<section id="carte" class="gris ouvre" aria-labelledby="t-carte">
-  <h2 class="chapitre" id="t-carte">Une carte à&nbsp;retourner.</h2>
-  <div class="cartes">
-    <figure><div class="support s-carte recto jaune" role="img" aria-label="Recto de la carte : le nom, en Aubergine sur jaune"><div class="plan" inert><svg class="nom"><use href="#nom"/></svg></div></div><figcaption>Recto. Le nom, rien d’autre.</figcaption></figure>
-    <figure><div class="support s-carte verso nuit" role="img" aria-label="Verso de la carte : prénom, nom, métier, courriel, téléphone et le b jaune"><div class="plan" inert><p><b>Prénom Nom</b>Son métier</p><p class="joindre">prenom@exemple.fr<br>06&nbsp;39&nbsp;98&nbsp;00&nbsp;00</p><svg class="signe"><use href="#signe"/></svg></div></div><figcaption>Verso. La personne, et le b. Coordonnées d’exemple.</figcaption></figure>
-  </div>
-  <ul class="cinq apres">
-    <li><strong>85 × 55&nbsp;mm</strong>Agrandie ici. Marges de 6,4&nbsp;mm.</li>
-    <li><strong>Un coin de 7&nbsp;mm</strong>Les trois autres à 1,4&nbsp;mm, découpés à la forme.</li>
-    <li><strong>Nom de 56&nbsp;mm</strong>Au-dessus du minimum de 50&nbsp;mm.</li>
-    <li><strong>Texte de 9&nbsp;points</strong>EB Garamond 600. Le nom de la personne en 13.</li>
-    <li><strong>Deux encres</strong>Carton blanc neutre, mat, sans dorure ni vernis.</li>
-  </ul>
-</section>
-
-<section id="devis" class="jaune ouvre" aria-labelledby="t-devis">
-  <h2 class="chapitre" id="t-devis">Un devis sans devinette.</h2>
   <div class="grille">
-    <div class="notes pile">
-      <p class="chapo fort">Il se comprend sans coup de fil.</p>
-      <p class="courant">D’abord ce qu’on a compris, ensuite ce qu’on livre, enfin le prix. Chaque ligne nomme une chose que le client recevra.</p>
-      <p class="courant">Les montants s’alignent à droite, chiffres de même largeur. Ce qui n’est pas compris est écrit aussi clairement que le reste.</p>
-      <p class="courant">Sur papier, titre en 40&nbsp;points, texte en 12, notes en 10. On envoie un PDF, jamais un fichier modifiable.</p>
-      <p class="petit">Exemple&nbsp;: client, dates et montants inventés. Les mentions légales restent à compléter.</p>
+    <p class="notes petit">Le vol du c, une pose toutes les 40&nbsp;millièmes de seconde. Il part vite et ralentit avant de se poser.</p>
+    <div class="corps pile">
+      <p class="courant">Rien n’est ajouté au nom. Une seule chose change, et on lit autrement.</p>
+      <p class="courant">C’est aussi la façon de travailler. On reçoit une demande, on la regarde par l’autre bout, et la réponse se simplifie. Toute la charte vient de là&nbsp;: une chose tourne, le reste ne bouge pas.</p>
     </div>
-    <figure class="corps">
-      <div class="loupe"><div class="support s-devis" role="img" aria-label="Exemple de devis au format A4 : quatre lignes, total de 6 740 euros hors taxes, 8 088 euros toutes taxes comprises"><div class="plan" inert>
-        <svg class="nom"><use href="#nom"/></svg>
-        <p class="numero">Devis n<sup>o</sup>&nbsp;001, exemple</p>
-        <i class="trait"></i>
-        <p class="v-titre">Un site clair, un&nbsp;tableau qui suit.</p>
-        <div class="v-notes"><p><b>Pour</b>Nom du client<br>Adresse<br>Code postal, ville</p><p><b>Date</b>12&nbsp;janvier 2027<br>Valable 30&nbsp;jours</p></div>
-        <div class="v-corps"><p><b>Ce qu’on a compris</b>Le site ne dit plus ce que fait la maison. Les commandes arrivent par courriel, et on les recopie à la main. On refait le site, et on relie les commandes au tableau de suivi.</p></div>
-        <div class="v-table">
-          <p class="tete"><span>On fait</span><span>On livre</span><span>Jours</span><span>Montant HT</span></p>
-          <p><span>Comprendre</span><span>Le besoin, écrit en une page</span><span>2</span><span>900,00&nbsp;€</span></p>
-          <p><span>Refaire le site</span><span>Cinq pages, faciles à modifier</span><span>8</span><span>3&nbsp;600,00&nbsp;€</span></p>
-          <p><span>Relier les commandes</span><span>Un rapport Power&nbsp;BI à jour</span><span>3</span><span>1&nbsp;440,00&nbsp;€</span></p>
-          <p><span>Dessiner les visuels</span><span>Trois images, quatre formats</span><span>2</span><span>800,00&nbsp;€</span></p>
-        </div>
-        <div class="v-somme"><p><span>Total hors taxes</span><span>6&nbsp;740,00&nbsp;€</span></p><p><span>TVA 20&nbsp;%</span><span>1&nbsp;348,00&nbsp;€</span></p><p class="total"><span>Total TTC</span><span>8&nbsp;088,00&nbsp;€</span></p></div>
-        <div class="v-regle"><p><b>Paiement</b>30&nbsp;% au départ, soit 2&nbsp;426,40&nbsp;€. Le reste à la livraison.</p><p><b>Pas compris</b>L’hébergement et le nom de domaine.</p></div>
-        <div class="v-accord"><b>Bon pour accord</b>Date et signature<i></i></div>
-        <svg class="signe"><use href="#signe"/></svg>
-        <p class="v-pied">Les&nbsp;cents&nbsp;billions, agence à distance. SIRET et numéro de TVA à compléter.</p>
-      </div></div></div>
-      <figcaption>A4, 210 × 297&nbsp;mm.</figcaption>
-    </figure>
   </div>
-</section>
-
-<section id="presentation" class="papier ouvre" aria-labelledby="t-presentation">
-  <h2 class="chapitre" id="t-presentation">Une idée par écran.</h2>
-  <div class="grille">
-    <p class="notes chapo fort">Les titres, lus à la suite, racontent tout.</p>
-    <p class="corps courant">Quatre modèles&nbsp;: on ouvre, on écrit, on prouve, on conclut. Le titre est une phrase entière. Le détail se dit à voix haute, il ne s’écrit pas. Contenus d’exemple.</p>
-  </div>
-  <div class="ecrans apres">
-    <figure><div class="support s-ecran jaune" role="img" aria-label="Écran d’ouverture : On part de la question"><div class="plan ouvrir" inert><svg class="nom"><use href="#nom"/></svg><p class="t"><span>On part de</span><span>la q<span class="lettre">n</span>estion.</span></p><p class="d">Première rencontre, 12&nbsp;janvier 2027, exemple</p></div></div><figcaption>On ouvre.</figcaption></figure>
-    <figure><div class="loupe"><div class="support s-ecran gris" role="img" aria-label="Écran de texte : On a compris trois choses, puis trois phrases"><div class="plan ecrire" inert><i class="trait"></i><p class="titre-3">On a compris trois choses.</p><p class="cote">On relit ces trois phrases ensemble. Si l’une est fausse, on s’arrête là.</p><ul><li>Le site ne dit plus ce que fait la maison.</li><li>On recopie chaque commande à la main.</li><li>Personne n’ouvre le tableau de suivi.</li></ul></div></div></div><figcaption>On écrit.</figcaption></figure>
-    <figure><div class="loupe"><div class="support s-ecran gris" role="img" aria-label="Écran de preuve : la saisie prend la moitié du temps, 21 heures sur 42"><div class="plan prouver" inert><i class="trait"></i><p class="titre-3">La saisie prend la moitié du&nbsp;temps.</p><p class="cote">Heures par semaine, sur 42. Chiffres d’exemple.</p><svg viewBox="0 0 1076 560"><g fill="#6F5574"><path d="M300 150h330v110h-330zM300 290h257v110h-257zM300 430h183v110h-183z"/></g><rect x="303" y="13" width="764" height="104" fill="#F7CB43" stroke="#2D1232" stroke-width="6"/><g class="noms"><text x="0" y="84">Saisie</text><text x="0" y="224">Relances</text><text x="0" y="364">Contrôles</text><text x="0" y="504">Envois</text></g><g class="fin"><text x="1030" y="84">21</text></g><g class="fin clair"><text x="600" y="224">9</text><text x="527" y="364">7</text><text x="453" y="504">5</text></g></svg></div></div></div><figcaption>On prouve.</figcaption></figure>
-    <figure><div class="loupe"><div class="support s-ecran nuit" role="img" aria-label="Écran de fin : On avance en trois dates, 12 janvier, 2 février, 1er mars"><div class="plan conclure" inert><i class="trait"></i><p class="titre-3">On avance en trois dates.</p><ul><li><b>12&nbsp;janvier</b>On cadre, par écrit.</li><li><b>2&nbsp;février</b>On montre une page qui marche.</li><li><b>1<sup>er</sup>&nbsp;mars</b>On livre, et on apprend à s’en servir.</li></ul></div></div></div><figcaption>On conclut.</figcaption></figure>
-  </div>
-</section>
-
-<section id="regles" class="jaune ouvre" aria-labelledby="t-regles">
-  <h2 class="chapitre" id="t-regles">On retient dix règles.</h2>
-  <ol class="dix">
-    <li>Le jaune ouvre, l’aubergine écrit.</li>
-    <li>Le nom se pose, il ne se tape pas.</li>
-    <li>Autour du nom, un vide de la hauteur de son c.</li>
-    <li>Un seul <span class="insec">demi-tour</span> par écran, et jamais dans le nom.</li>
-    <li>Young&nbsp;Serif annonce, EB&nbsp;Garamond explique.</li>
-    <li>Un grand titre part de la gauche et finit par un point.</li>
-    <li>Cinq colonnes&nbsp;: deux pour noter, trois pour lire.</li>
-    <li>Trois coins à peine ronds, un&nbsp;seul grand.</li>
-    <li>Une image, un objet, de gros points.</li>
-    <li>On parle avec «&nbsp;on&nbsp;», en phrases courtes.</li>
-  </ol>
 </section>
 </main>
 
 <footer class="nuit ouvre" id="limites">
   <div class="grille">
-    <h2 class="notes intertitre">Ce qu’il reste à vérifier</h2>
+    <h2 class="notes intertitre">On n’a pas tout retourné.</h2>
     <dl class="corps verifier">
-      <div><dt>Le nom</dt><dd>Les bases INPI et EUIPO n’ont pas été consultées. L’usage courant écrit «&nbsp;cent billions&nbsp;», sans s&nbsp;: à confirmer avant de déposer ou de graver.</dd></div>
-      <div><dt>Le logo</dt><dd>Sous 60&nbsp;px de haut, le vide entre la goutte et le fût du b se bouche. Le geste ne se voit qu’en grand&nbsp;: on montre le grand b dès que la place le permet.</dd></div>
-      <div><dt>L’impression</dt><dd>Aucune épreuve n’a été tirée, ni des supports, ni de cette charte. Encres, coin découpé et taille minimale de 50&nbsp;mm restent à essayer.</dd></div>
-      <div><dt>Le rapport</dt><dd>Le thème n’a pas été importé dans Power&nbsp;BI.</dd></div>
-      <div><dt>Les images</dt><dd>Les quatre objets sont dessinés. De vraies prises de vue les remplaceront.</dd></div>
-      <div><dt>Les navigateurs</dt><dd>La charte a été contrôlée dans Chromium. Safari, Firefox et un vrai téléphone restent à voir.</dd></div>
+      <div><dt>Le nom est-il libre&nbsp;?</dt><dd>On ne le sait pas encore. Les bases INPI et EUIPO n’ont pas été consultées. L’usage courant écrit «&nbsp;cent billions&nbsp;», sans s&nbsp;: à confirmer avant de déposer ou de graver.</dd></div>
+      <div><dt>Et en petit&nbsp;?</dt><dd>Sous 60&nbsp;px de haut, le vide entre la goutte et le fût du b se bouche. Le geste ne se voit qu’en grand&nbsp;: on montre le grand b dès que la place le permet.</dd></div>
+      <div><dt>Et sur papier&nbsp;?</dt><dd>Aucune épreuve n’a été tirée, ni des supports, ni de cette charte. Encres, coin découpé et taille minimale de 50&nbsp;mm restent à essayer.</dd></div>
+      <div><dt>Et dans Power&nbsp;BI&nbsp;?</dt><dd>Le thème n’y a pas encore été importé.</dd></div>
+      <div><dt>Et les photos&nbsp;?</dt><dd>Les quatre objets sont dessinés. De vraies prises de vue les remplaceront.</dd></div>
+      <div><dt>Et ailleurs que dans Chromium&nbsp;?</dt><dd>Safari, Firefox et un vrai téléphone restent à voir.</dd></div>
     </dl>
   </div>
   <svg class="nom adieu" role="img" aria-label="Les cents billions"><use href="#nom"/></svg>
@@ -1596,11 +1584,10 @@ footer{padding:var(--marge) var(--marge) 40px}
   <div class="dedans">
     <div class="tete"><h2 class="intertitre" id="t-menu">Sommaire</h2><button class="lien" type="button" id="fermer-menu">Fermer</button></div>
     <ul>
-      <li><a href="#idee">L’idée</a></li><li><a href="#equipe">L’équipe</a></li><li><a href="#metiers">Les métiers</a></li>
+      <li><a href="#devis">Le devis</a></li><li><a href="#presentation">La présentation</a></li><li><a href="#carte">La carte</a></li><li><a href="#rapport">Le rapport</a></li><li><a href="#site">Le site</a></li><li><a href="#formats">Les écrans</a></li><li><a href="#ton">Le ton</a></li>
       <li><a href="#logo">Le logo</a></li><li><a href="#air">L’air et la taille</a></li><li><a href="#interdits">Les interdits</a></li>
-      <li><a href="#polices">Les lettres</a></li><li><a href="#couleurs">Les couleurs</a></li><li><a href="#impression">Les encres</a></li><li><a href="#formes">Les formes</a></li><li><a href="#images">Les images</a></li><li><a href="#mouvement">Le mouvement</a></li><li><a href="#ton">Le ton</a></li>
-      <li><a href="#formats">Les écrans</a></li><li><a href="#site">Le site</a></li><li><a href="#rapport">Le rapport</a></li><li><a href="#carte">La carte</a></li><li><a href="#devis">Le devis</a></li><li><a href="#presentation">La présentation</a></li>
-      <li><a href="#regles">Les dix règles</a></li><li><a href="#limites">À vérifier</a></li>
+      <li><a href="#polices">Les lettres</a></li><li><a href="#couleurs">Les couleurs</a></li><li><a href="#impression">Les encres</a></li><li><a href="#formes">Les formes</a></li><li><a href="#images">Les images</a></li><li><a href="#mouvement">Le mouvement</a></li>
+      <li><a href="#metiers">Les métiers</a></li><li><a href="#equipe">L’équipe</a></li><li><a href="#idee">L’idée</a></li><li><a href="#limites">Les questions ouvertes</a></li>
     </ul>
   </div>
 </dialog>

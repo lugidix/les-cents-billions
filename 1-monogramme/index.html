@@ -119,8 +119,6 @@ section{position:relative;padding-block:100px;background:var(--fond);box-shadow:
 .o-geste .phrase span+canvas{height:clamp(220px,20cqw,300px);margin-block:34px 26px}
 .o-geste .phrase canvas+span{padding-left:calc(var(--marge) + 3*var(--rang))}
 .o-voix canvas{height:clamp(480px,42cqw,660px)}.o-voix .phrase{left:calc(var(--marge) + 2*var(--rang));top:54%;transform:translateY(-50%);width:max-content}
-.o-supports{padding-top:120px}.o-supports .phrase{margin-inline:var(--marge) 8cqw}
-.o-supports .intro>.dit{grid-column:1/4}.o-supports .vu{margin-right:calc(-1*var(--marge))}.o-supports canvas{height:clamp(300px,28cqw,420px)}
 .o-retenir canvas{height:clamp(200px,21cqw,320px)}.o-retenir .phrase{margin:84px var(--marge) 0 calc(var(--marge) + 2*var(--rang))}
 .tire{position:absolute;height:1px;background:var(--trait);z-index:2}
 
@@ -320,7 +318,7 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
 .dire dt{grid-column:1/4;color:var(--second);max-width:21em;text-wrap:pretty}.dire dt b{display:block}
 .dire dd{grid-column:4/8;max-width:none}
 
-/* ---------- 8. Les supports ----------
+/* ---------- Les supports, un par chapitre ----------
    --d est la largeur de dessin d'un support : --p vaut un pixel de ce dessin, à toutes les tailles. */
 .sup{position:relative;--p:calc(100cqw/var(--d));width:100%;container-type:inline-size;background:var(--fond);color:var(--encre);letter-spacing:.01em;min-height:0;overflow:clip}
 .o{position:absolute;left:calc(var(--x)*var(--p));top:calc(var(--y)*var(--p));font-size:calc(var(--s)*var(--p));max-width:none;margin:0!important}
@@ -363,10 +361,9 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
 .pages .nuit{box-shadow:0 0 0 1px var(--nuit-claire)}
 .pages figcaption{margin-top:16px}
 
-/* ---------- 9. À retenir ---------- */
-.regles{counter-reset:r;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:0 var(--pas);margin-inline:var(--marge)}
-.regles li{counter-increment:r;display:grid;grid-template-columns:3.6em 1fr;align-items:baseline;padding-block:24px;border-top:1px solid var(--panneau)}
-.regles li::before{content:counter(r);font:400 var(--t-2)/1 var(--titres);font-feature-settings:"lnum";color:var(--second)}
+/* ---------- 8. La chaîne et la trame : deux colonnes décalées, la seconde passe plus bas ---------- */
+.deux-sens>:nth-child(1){grid-column:1/4}.deux-sens>:nth-child(2){grid-column:5/8;margin-top:132px}
+.deux-sens .leg{margin-top:4px}.deux-sens .chapo{margin-top:28px}
 .fichiers li{padding-block:9px}
 .fichiers a{display:inline-block;padding-block:5px}
 
@@ -397,16 +394,15 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   .intro{margin-top:44px}.intro>.textes{margin-top:1.6em}
   .o-idee canvas{height:520px}.sur .phrase{font-size:min(var(--t-phrase),calc((100cqw - 52px)/8))}
   .o-signe .dit,.o-lettres .dit{padding:76px 0 0}.o-lettres .dit{padding-top:52px}
-  .o-signe .vu,.o-lettres .vu,.o-supports .vu{margin-inline:calc(-1*var(--marge))}
+  .o-signe .vu,.o-lettres .vu{margin-inline:calc(-1*var(--marge))}
   .o-signe .phrase{font-size:var(--t-phrase)}
-  .o-signe canvas,.o-supports canvas{height:260px}.o-lettres canvas{height:300px}.o-lettres .vu{margin-top:0}
+  .o-signe canvas{height:260px}.o-lettres canvas{height:300px}.o-lettres .vu{margin-top:0}
   .o-lettres.o-pan .g{display:flex;flex-direction:column-reverse}.o-lettres.o-pan .g>*{width:auto}
   .o-pan .chapitre{margin-top:36px}
   .o-couleurs{padding-block:92px 0}.o-couleurs canvas{height:190px;margin-top:56px}
   .o-matiere canvas{height:380px}.o-matiere .plaque{margin:-104px 0 0 52px;padding:30px 0 0 26px}
   .o-geste .phrase{padding-top:92px}.o-geste .phrase span+canvas{height:170px;margin-block:24px 18px}.o-geste .phrase canvas+span{padding-left:92px}
   .o-voix canvas{height:440px}.o-voix .phrase{left:var(--marge)}
-  .o-supports{padding-top:92px}.o-supports .phrase{margin-right:var(--marge)}
   .o-retenir canvas{height:170px}.o-retenir .phrase{margin:52px var(--marge) 0}
   .bande-tresse{height:360px}
   .quatre,.formes,.defs.quatre-col,.defs.deux-col{grid-template-columns:1fr;gap:32px}
@@ -441,7 +437,7 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   .glisse .sup{width:var(--mini)}
   .indice{display:block;margin-bottom:20px}
   .pages{display:block;margin-inline:0;padding:0}.pages>figure+figure{margin-top:44px}.pages>figure:nth-child(even){transform:none}.pages figcaption{margin-inline:26px}
-  .regles{display:block}.regles li{padding-block:20px}
+  .deux-sens>:nth-child(2){margin:64px 0 0 52px}
 }
 /* Sous 390 px, les titres se règlent sur le mot le plus long */
 @media(max-width:390px){:root{--t-phrase:min(2.75rem,calc((100vw - 52px)/7.3));--t-1:min(2.5rem,calc((100vw - 52px)/7.3));--t-2:min(1.75rem,calc((100vw - 52px)/11.6));--t-3:min(1.375rem,calc((100vw - 52px)/11.9))}}
@@ -519,17 +515,17 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
 
 <section class="som garde" id="sommaire">
   <nav class="d" aria-labelledby="t-som">
-    <h2 class="titre t2" id="t-som">Neuf chapitres</h2>
+    <h2 class="titre t2" id="t-som">Huit chapitres</h2>
+    <p class="texte haut-xs">La règle passe dessous, un support passe dessus et la montre aussitôt.</p>
     <ol>
       <li><a href="#idee"><span class="titre t3">L’idée</span></a><p class="petit"><a href="#quatre-brins">Quatre brins</a><a href="#correspondances">Ce que dit l’identité</a></p></li>
-      <li><a href="#signe"><span class="titre t3">Le signe</span></a><p class="petit"><a href="#versions">Versions</a><a href="#zone-libre">Zone libre</a><a href="#tailles">Tailles</a><a href="#interdits">Interdits</a></p></li>
-      <li><a href="#lettres"><span class="titre t3">Les lettres</span></a><p class="petit"><a href="#echelle">Échelle</a><a href="#composer">Composer un titre</a><a href="#francais">Règles du français</a></p></li>
-      <li><a href="#couleurs"><span class="titre t3">Les couleurs</span></a><p class="petit"><a href="#contrastes">Contrastes</a><a href="#series">Graphiques</a><a href="#impression">Impression</a></p></li>
-      <li><a href="#matiere"><span class="titre t3">La matière</span></a><p class="petit"><a href="#images">Images</a><a href="#formes">Formes</a><a href="#champs">Boutons et champs</a></p></li>
-      <li><a href="#geste"><span class="titre t3">Le geste</span></a><p class="petit"><a href="#tissage">Tissage</a><a href="#geste-entree">Entrée</a><a href="#transition">Changement d’écran</a><a href="#attente">Attente</a><a href="#chargement">Chargement</a></p></li>
-      <li><a href="#voix"><span class="titre t3">La voix</span></a><p class="petit"><a href="#dire">À dire, à éviter</a></p></li>
-      <li><a href="#supports"><span class="titre t3">Les supports</span></a><p class="petit"><a href="#formats">Publications</a><a href="#site">Site</a><a href="#rapport">Power BI</a><a href="#carte">Carte</a><a href="#devis">Devis</a><a href="#presentation">Présentation</a></p></li>
-      <li><a href="#retenir"><span class="titre t3">À retenir</span></a><p class="petit"><a href="#fichiers">Fichiers</a><a href="#verifier">Reste à vérifier</a></p></li>
+      <li><a href="#signe"><span class="titre t3">Le signe</span></a><p class="petit"><a href="#versions">Versions</a><a href="#zone-libre">Zone libre</a><a href="#tailles">Tailles</a><a href="#interdits">Interdits</a><a href="#carte">Carte</a></p></li>
+      <li><a href="#lettres"><span class="titre t3">Les lettres</span></a><p class="petit"><a href="#echelle">Échelle</a><a href="#composer">Composer un titre</a><a href="#francais">Règles du français</a><a href="#devis">Devis</a></p></li>
+      <li><a href="#couleurs"><span class="titre t3">Les couleurs</span></a><p class="petit"><a href="#contrastes">Contrastes</a><a href="#series">Graphiques</a><a href="#impression">Impression</a><a href="#rapport">Rapport Power BI</a></p></li>
+      <li><a href="#matiere"><span class="titre t3">La matière</span></a><p class="petit"><a href="#images">Images</a><a href="#formes">Formes</a><a href="#champs">Boutons et champs</a><a href="#formats">Publications</a></p></li>
+      <li><a href="#geste"><span class="titre t3">Le geste</span></a><p class="petit"><a href="#tissage">Tissage</a><a href="#geste-entree">Entrée</a><a href="#transition">Changement d’écran</a><a href="#attente">Attente</a><a href="#chargement">Chargement</a><a href="#site">Site</a></p></li>
+      <li><a href="#voix"><span class="titre t3">La voix</span></a><p class="petit"><a href="#dire">Six moments</a><a href="#presentation">Présentation</a></p></li>
+      <li><a href="#retenir"><span class="titre t3">La chaîne et la trame</span></a><p class="petit"><a href="#fichiers">Fichiers</a><a href="#verifier">Pas encore noué</a></p></li>
     </ol>
   </nav>
 </section>
@@ -660,7 +656,24 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </ul>
 </section>
 
-<!-- ==================== 3. LES LETTRES ==================== -->
+<section class="table" id="carte">
+  <div class="g tete"><h3 class="titre t2">La carte</h3>
+  <p class="texte">85 × 55&nbsp;mm. Au recto, le signe et une toile gaufrée à sec, ton sur ton. Au verso, le filet souligne le nom, en dorure cuivre.</p></div>
+  <figure class="g cartes haut-m">
+    <div class="sup nuit papier" style="--d:850;aspect-ratio:85/55" role="img" aria-label="Recto de la carte : une toile en relief, ton sur ton, et le signe en blanc sur Nuit">
+      <canvas class="o" style="--x:0;--y:0;--l:330;--ht:550" data-etoffe="gaufre"></canvas>
+      <svg class="o signe" style="--x:456;--y:118;--h:calc(214*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <div class="sup claire papier dessus" style="--d:850;aspect-ratio:85/55" role="img" aria-label="Verso de la carte : Prénom Nom souligné d’un filet cuivre, plans 3D, adresse et site d’exemple">
+      <p class="o titre" style="--x:74;--y:74;--s:46">Prénom Nom</p><i class="o filet" style="--x:78;--y:160;--l:150"></i>
+      <p class="o me" style="--x:76;--y:318;--s:31">Plans 3D<br>prenom@exemple.fr<br>exemple.fr</p>
+      <p class="o me second dr" style="--x:74;--y:418;--s:31">Exemple</p>
+    </div>
+    <figcaption class="petit leg">Papier blanc froid, mat, épais. Une dorure ou une tranche cuivre, jamais les deux. Le nom et l’adresse sont des exemples.</figcaption>
+  </figure>
+</section>
+
+<!-- ==================== 3. LES LETTRES, puis le devis ==================== -->
 <section class="ouvre o-pan o-lettres" id="lettres">
   <div class="g">
     <div class="dit"><h2 class="phrase">Des lettres fines, des chiffres droits</h2>
@@ -733,7 +746,42 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </div>
 </section>
 
-<!-- ==================== 4. LES COULEURS ==================== -->
+<section class="table" id="devis">
+  <div class="g devis-pose">
+    <div class="dit"><h3 class="titre t2">Le devis</h3>
+    <p class="texte">À gauche, ce qui identifie le document. À&nbsp;droite, ce que vous décidez. Les montants sont en Ronzino. Le filet souligne le total, et lui seul. Une lisière de toile claire ferme la feuille.</p>
+    <p class="petit leg haut-s"><b>A4, fond clair.</b> Le texte est en 12 points, les notes en 11. Le client, les dates et les prix sont des exemples. La TVA et les mentions légales dépendent du pays&nbsp;: à compléter avant le premier envoi.</p></div>
+    <figure class="vu">
+    <p class="petit leg indice">Faites glisser le devis pour le lire en entier</p>
+    <div class="glisse" role="region" aria-label="Devis d’exemple">
+    <div class="sup claire devis" style="--d:794;--mini:760px;aspect-ratio:210/297" role="img" aria-label="Devis d’exemple. Quatre lignes : site de cinq pages 2 400 euros, stock relié au site 750 euros, plan 3D du local 900 euros, rapport Power BI 1 100 euros. Total hors taxes : 5 150 euros. Acompte de 30 % : 1 545 euros. Une lisière de toile claire borde le bas de la feuille.">
+      <svg class="o signe" style="--x:60;--y:60;--h:calc(92*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+      <p class="o titre" style="--x:296;--y:54;--s:31">Votre site<br>et votre stock</p>
+      <p class="o" style="--x:296;--y:172;--s:16;--l:438;line-height:1.6">Vous vendez en boutique, et vous voulez vendre en ligne sans ressaisir votre stock chaque soir. Voici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.</p>
+      <p class="o me" style="--x:60;--y:206;--s:15;line-height:1.6"><span class="second">Devis</span><br>Exemple 01<br><br><span class="second">Remis le</span><br>12 janvier 2027<br><br><span class="second">Valable jusqu’au</span><br>12 février 2027<br><br><span class="second">Pour</span><br>Prénom Nom<br>Boutique d’exemple</p>
+      <div class="o" style="--x:296;--y:326;--s:16;--l:438">
+        <table><thead><tr><th>Travaux</th><th>Hors taxes</th></tr></thead><tbody>
+          <tr><td>Site de cinq pages, du dessin à la mise en ligne</td><td class="montant">2 400,00 €</td></tr>
+          <tr><td>Stock relié au site, mis à jour chaque nuit</td><td class="montant">750,00 €</td></tr>
+          <tr><td>Plan 3D du local, quatre vues</td><td class="montant">900,00 €</td></tr>
+          <tr><td>Rapport Power BI de deux pages</td><td class="montant">1 100,00 €</td></tr>
+          <tr class="total"><td>Total hors taxes</td><td class="montant">5 150,00 €<i class="filet"></i></td></tr>
+          <tr><td>Acompte de 30 % à la commande</td><td class="montant">1 545,00 €</td></tr>
+          <tr><td>Solde à la livraison</td><td class="montant">3 605,00 €</td></tr>
+        </tbody></table>
+      </div>
+      <p class="o me second" style="--x:60;--y:770;--s:15">Ce que vous gardez</p>
+      <p class="o" style="--x:296;--y:768;--s:16;--l:438;line-height:1.6">Votre logiciel de caisse, vos photos et votre nom de domaine. Les accès au site sont à vous dès le premier jour.</p>
+      <p class="o me second" style="--x:60;--y:892;--s:15">Bon pour accord</p>
+      <div class="o" style="--x:296;--y:884;--s:15;--l:438;height:calc(104*var(--p));background:var(--panneau);border-radius:2px;padding:calc(12*var(--p)) calc(16*var(--p))">Date et signature</div>
+      <p class="o me second" style="--x:296;--y:1012;--s:15;line-height:1.6">Les cents billions<br>bonjour@exemple.fr</p>
+      <canvas class="o" style="--x:0;--y:1083;--l:794;--ht:40" data-etoffe="lisiere"></canvas>
+    </div></div>
+    </figure>
+  </div>
+</section>
+
+<!-- ==================== 4. LES COULEURS, puis le rapport ==================== -->
 <section class="ouvre o-couleurs" id="couleurs">
   <h2 class="phrase d">Six bleus,<br>et un peu de cuivre</h2>
   <div class="g intro">
@@ -818,7 +866,19 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </div>
 </section>
 
-<!-- ==================== 5. LA MATIÈRE ==================== -->
+<section class="table" id="rapport">
+  <div class="g tete"><h3 class="titre t2">Le rapport Power BI</h3>
+  <p class="texte">Un rapport se lit, il ne se décore pas&nbsp;: ni étoffe, ni filet. Le cuivre y sert une fois, pour la courbe à suivre. Le reste est bleu, et chaque ligne porte son nom.</p></div>
+  <figure class="rapport-pose haut-m">
+    <p class="petit leg d indice">Faites glisser le rapport pour le lire en entier</p>
+    <div class="glisse" role="region" aria-label="Rapport d’exemple">
+      <div class="sup claire" style="--d:1280;--mini:1200px;aspect-ratio:16/9" id="tableau-bord" role="img" aria-label="Rapport d’exemple, suivi des ventes de décembre. Ventes : 48 320 euros, en hausse de 2,4 % sur novembre. 755 commandes, panier moyen de 64 euros. La courbe du site monte de 9 200 à 19 430 euros et passe devant la boutique en août."></div>
+    </div>
+    <figcaption class="petit leg"><b>Page de rapport, 1&nbsp;280 × 720.</b> Chiffres d’exemple. Polices de secours, car Power BI ne garantit pas celles de la charte chez le lecteur&nbsp;: Palatino Linotype et Segoe UI. Une hausse se dit avec une flèche et un mot, jamais avec du vert ou du rouge.</figcaption>
+  </figure>
+</section>
+
+<!-- ==================== 5. LA MATIÈRE, puis les publications ==================== -->
 <section class="ouvre o-matiere" id="matiere">
   <canvas data-etoffe="soie" role="img" aria-label="Une nappe de soie qui ondule. La lumière vient de la gauche, la droite s’éteint."></canvas>
   <div class="plaque"><h2 class="phrase">La soie,<br>la nuit</h2>
@@ -872,7 +932,48 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </div>
 </section>
 
-<!-- ==================== 6. LE GESTE ==================== -->
+<section class="claire" id="formats">
+  <div class="g tete"><h3 class="titre t2">Les publications</h3>
+  <p class="texte">Quatre formats, une idée par image. Un morceau d’étoffe, un fond uni, un filet cuivre&nbsp;: rien d’autre. Les textes et les nombres sont des exemples.</p></div>
+  <figure class="g croise haut-m">
+    <div class="sup nuit" style="--d:1080;aspect-ratio:9/16" role="img" aria-label="Publication verticale 9:16. En haut, quatre brins se tressent. En bas : Quatre métiers, une équipe. Vous écrivez une fois, le bon expert répond.">
+      <canvas class="o" style="--x:0;--y:0;--l:1080;--ht:1010" data-etoffe="vertical"></canvas>
+      <p class="o titre" style="--x:92;--y:1080;--s:76">Quatre<br>métiers,<br>une équipe</p>
+      <p class="o ap" style="--x:92;--y:1470;--s:42;--l:560">Vous écrivez une fois, le bon expert répond.</p>
+      <svg class="o signe" style="--x:92;--y:1676;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <div class="sup nuit dessus" style="--d:1080;aspect-ratio:1" role="img" aria-label="Publication carrée 1:1. Le croisement du signe, agrandi ton sur ton, et le titre : Vos outils se tiennent.">
+      <svg class="o" style="--x:0;--y:0;width:100%;height:100%" viewBox="96 396 560 560" preserveAspectRatio="xMidYMid slice"><use href="#croisement" fill="#192C54"/></svg>
+      <p class="o titre" style="--x:84;--y:84;--s:74">Vos outils<br>se tiennent</p>
+    </div>
+    <figcaption class="petit leg"><b>Vertical 9:16, carré 1:1.</b> Le vertical porte la tresse. Le carré agrandit le croisement, seule coupe permise dans le signe&nbsp;: la barre et le C, sans le B, ton sur ton.</figcaption>
+  </figure>
+</section>
+
+<section id="formats-2">
+  <div class="g cote-a-cote">
+    <figure><div class="sup claire" style="--d:1080;aspect-ratio:4/5" role="img" aria-label="Publication 4:5. Le nombre 1 248 est écrit quatre fois, de plus en plus net. Un filet souligne le dernier. Titre : Quatre fois le même chiffre. Écrivez-le une fois, vos fichiers le liront.">
+      <p class="o chiffre" style="--x:84;--y:70;--s:236;color:var(--voile)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:84;--y:268;--s:236;color:var(--brume)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:84;--y:466;--s:236;color:var(--ardoise)">1&nbsp;248</p>
+      <p class="o chiffre" style="--x:84;--y:664;--s:236">1&nbsp;248</p>
+      <i class="o filet" style="--x:92;--y:898;--l:560"></i>
+      <p class="o titre" style="--x:92;--y:958;--s:54">Quatre fois<br>le même chiffre</p>
+      <p class="o ap" style="--x:92;--y:1150;--s:42;--l:560">Écrivez-le une fois. Vos fichiers le liront.</p>
+      <svg class="o signe" style="--x:850;--y:1106;--h:calc(172*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <figcaption class="petit leg"><b>Portrait 4:5.</b> Sans étoffe, un seul nombre suffit. Il s’assombrit à chaque recopie, et le filet souligne le dernier&nbsp;: le bon.</figcaption></figure>
+    <figure><div class="sup claire" style="--d:1920;aspect-ratio:16/9" role="img" aria-label="Couverture 16:9. À gauche, la soie. À droite : Un tableau qui se lit seul. Vos ventes, votre stock et vos délais sur la même page.">
+      <canvas class="o" style="--x:0;--y:0;--l:700;--ht:1080" data-etoffe="couverture"></canvas>
+      <p class="o titre" style="--x:826;--y:250;--s:96">Un tableau<br>qui se lit seul</p>
+      <p class="o ap" style="--x:826;--y:580;--s:64;--l:980">Vos ventes, votre stock et vos délais sur la même page.</p>
+      <svg class="o signe" style="--x:826;--y:842;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
+    </div>
+    <figcaption class="petit leg"><b>Paysage 16:9.</b> Pour une couverture de profil ou l’ouverture d’une vidéo. La soie à gauche, les mots à droite.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ==================== 6. LE GESTE, puis le site ==================== -->
 <section class="ouvre o-geste" id="geste">
   <h2 class="phrase"><span>Dessous,</span><canvas data-etoffe="geste" aria-hidden="true"></canvas><span>puis dessus</span></h2>
   <div class="g intro">
@@ -992,84 +1093,11 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </div>
 </section>
 
-<!-- ==================== 7. LA VOIX ==================== -->
-<section class="ouvre o-voix claire" id="voix">
-  <div class="sur"><canvas data-etoffe="voix" aria-hidden="true"></canvas><h2 class="phrase">Vos mots<br>avant les nôtres</h2></div>
-  <div class="g intro">
-    <p class="petit chapitre">La voix</p>
-    <p class="chapo">Chaque texte parle au client de lui, au «&nbsp;vous&nbsp;», en phrases longues et posées.</p>
-    <div class="textes"><p class="texte">Le mot du client passe avant le mot du métier. Aucun superlatif, aucun point d’exclamation, aucune promesse que personne ne peut vérifier.</p></div>
-  </div>
-</section>
-
-<section class="claire" id="dire">
-  <h3 class="titre t2 d">À dire, à éviter</h3>
-  <dl class="dire haut-s">
-    <div class="g"><dt class="petit"><b>Ouvrir une page</b>Évitez «&nbsp;Boostez votre activité grâce à nos solutions innovantes&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez un site, des tableaux et des plans. Il leur manque un lien.&nbsp;»</dd></div>
-    <div class="g"><dt class="petit"><b>Remettre un devis</b>Évitez «&nbsp;Veuillez trouver ci&#8288;-&#8288;joint notre meilleure offre.&nbsp;»</dt><dd class="chapo">«&nbsp;Vous trouverez ici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.&nbsp;»</dd></div>
-    <div class="g"><dt class="petit"><b>Annoncer un retard</b>Évitez «&nbsp;Suite à un aléa indépendant de notre volonté…&nbsp;»</dt><dd class="chapo">«&nbsp;Votre rapport arrivera jeudi, et non mardi. Un fichier de stock était incomplet, il est maintenant corrigé.&nbsp;»</dd></div>
-    <div class="g"><dt class="petit"><b>Dire non</b>Évitez «&nbsp;Cela sort de notre périmètre.&nbsp;»</dt><dd class="chapo">«&nbsp;Aucun expert de l’équipe ne fait ce métier. Un spécialiste du réseau vous servira mieux.&nbsp;»</dd></div>
-    <div class="g"><dt class="petit"><b>Signaler une erreur</b>Évitez «&nbsp;Champ invalide.&nbsp;»</dt><dd class="chapo">«&nbsp;Il manque une phrase pour vous répondre.&nbsp;»</dd></div>
-    <div class="g"><dt class="petit"><b>Finir un projet</b>Évitez «&nbsp;N’hésitez pas à revenir vers nous&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez les accès, le mode d’emploi, et le nom de la personne à appeler.&nbsp;»</dd></div>
-  </dl>
-</section>
-
-<!-- ==================== 8. LES SUPPORTS ==================== -->
-<section class="ouvre o-supports claire" id="supports">
-  <h2 class="phrase">Du site au devis,<br>la même étoffe</h2>
-  <div class="g intro">
-    <div class="dit"><p class="petit leg" style="margin-bottom:10px">Les supports</p>
-    <p class="chapo">Un morceau d’étoffe, un fond uni, un filet cuivre. Un support n’a besoin de rien d’autre.</p>
-    <p class="texte">L’étoffe est coupée net, au bord. Le filet souligne une seule chose&nbsp;: un lien, un nom, un total. Les noms, prix et chiffres qui suivent sont des exemples.</p></div>
-    <div class="vu"><canvas data-etoffe="supports" role="img" aria-label="Une toile en volume, traversée par un court filet de cuivre"></canvas></div>
-  </div>
-</section>
-
-<section class="claire" id="formats">
-  <div class="g tete"><h3 class="titre t2">Les publications</h3>
-  <p class="texte">Quatre formats, une idée par image. Le titre tient en trois lignes au plus.</p></div>
-  <figure class="g croise haut-m">
-    <div class="sup nuit" style="--d:1080;aspect-ratio:9/16" role="img" aria-label="Publication verticale 9:16. En haut, quatre brins se tressent. En bas : Quatre métiers, une équipe. Vous écrivez une fois, le bon expert répond.">
-      <canvas class="o" style="--x:0;--y:0;--l:1080;--ht:1010" data-etoffe="vertical"></canvas>
-      <p class="o titre" style="--x:92;--y:1080;--s:76">Quatre<br>métiers,<br>une équipe</p>
-      <p class="o ap" style="--x:92;--y:1470;--s:42;--l:560">Vous écrivez une fois, le bon expert répond.</p>
-      <svg class="o signe" style="--x:92;--y:1676;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
-    </div>
-    <div class="sup nuit dessus" style="--d:1080;aspect-ratio:1" role="img" aria-label="Publication carrée 1:1. Le croisement du signe, agrandi ton sur ton, et le titre : Vos outils se tiennent.">
-      <svg class="o" style="--x:0;--y:0;width:100%;height:100%" viewBox="96 396 560 560" preserveAspectRatio="xMidYMid slice"><use href="#croisement" fill="#192C54"/></svg>
-      <p class="o titre" style="--x:84;--y:84;--s:74">Vos outils<br>se tiennent</p>
-    </div>
-    <figcaption class="petit leg"><b>Vertical 9:16, carré 1:1.</b> Le vertical porte la tresse. Le carré agrandit le croisement, seule coupe permise dans le signe&nbsp;: la barre et le C, sans le B, ton sur ton.</figcaption>
-  </figure>
-</section>
-
-<section id="formats-2">
-  <div class="g cote-a-cote">
-    <figure><div class="sup claire" style="--d:1080;aspect-ratio:4/5" role="img" aria-label="Publication 4:5. Le nombre 1 248 est écrit quatre fois, de plus en plus net. Un filet souligne le dernier. Titre : Quatre fois le même chiffre. Écrivez-le une fois, vos fichiers le liront.">
-      <p class="o chiffre" style="--x:84;--y:70;--s:236;color:var(--voile)">1&nbsp;248</p>
-      <p class="o chiffre" style="--x:84;--y:268;--s:236;color:var(--brume)">1&nbsp;248</p>
-      <p class="o chiffre" style="--x:84;--y:466;--s:236;color:var(--ardoise)">1&nbsp;248</p>
-      <p class="o chiffre" style="--x:84;--y:664;--s:236">1&nbsp;248</p>
-      <i class="o filet" style="--x:92;--y:898;--l:560"></i>
-      <p class="o titre" style="--x:92;--y:958;--s:54">Quatre fois<br>le même chiffre</p>
-      <p class="o ap" style="--x:92;--y:1150;--s:42;--l:560">Écrivez-le une fois. Vos fichiers le liront.</p>
-      <svg class="o signe" style="--x:850;--y:1106;--h:calc(172*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
-    </div>
-    <figcaption class="petit leg"><b>Portrait 4:5.</b> Sans étoffe, un seul nombre suffit. Il s’assombrit à chaque recopie, et le filet souligne le dernier&nbsp;: le bon.</figcaption></figure>
-    <figure><div class="sup claire" style="--d:1920;aspect-ratio:16/9" role="img" aria-label="Couverture 16:9. À gauche, la soie. À droite : Un tableau qui se lit seul. Vos ventes, votre stock et vos délais sur la même page.">
-      <canvas class="o" style="--x:0;--y:0;--l:700;--ht:1080" data-etoffe="couverture"></canvas>
-      <p class="o titre" style="--x:826;--y:250;--s:96">Un tableau<br>qui se lit seul</p>
-      <p class="o ap" style="--x:826;--y:580;--s:64;--l:980">Vos ventes, votre stock et vos délais sur la même page.</p>
-      <svg class="o signe" style="--x:826;--y:842;--h:calc(150*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
-    </div>
-    <figcaption class="petit leg"><b>Paysage 16:9.</b> Pour une couverture de profil ou l’ouverture d’une vidéo. La soie à gauche, les mots à droite.</figcaption></figure>
-  </div>
-</section>
-
 <section class="claire" id="site">
   <div class="g tete"><h3 class="titre t2">Le site</h3>
   <p class="texte">Le premier écran tient en quatre choses&nbsp;: le signe, un titre de cinq mots au plus, une phrase, un lien. Le reste attend dessous.</p></div>
   <figure class="g accueil haut-m">
+    <p class="petit leg indice">Faites glisser la page pour la voir en entier</p>
     <div class="glisse" role="region" aria-label="Page d’accueil d’exemple">
     <div class="sup nuit" style="--d:1280;--mini:1000px;aspect-ratio:1280/2280" role="img" aria-label="Page d’accueil complète sur ordinateur. Titre : Vos outils, enfin reliés. Puis la tresse, les quatre métiers, la marche à suivre et la demande.">
       <!-- 1. premier écran -->
@@ -1102,72 +1130,30 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
       <p class="o" style="--x:26;--y:490;--s:19">Décrire votre problème</p><i class="o filet" style="--x:26;--y:528;--l:196"></i>
       <canvas class="o" style="--x:0;--y:590;--l:390;--ht:254" data-etoffe="tel"></canvas>
     </div>
-    <figcaption class="petit leg"><p class="indice">Faites glisser la grande page pour la voir en entier.</p><p><b>Accueil, 1&nbsp;280&nbsp;px de large.</b> La tresse partage la page en deux. Le filet souligne le seul lien.</p><p><b>Téléphone, 390 × 844.</b> Une seule colonne. La tresse passe sous le lien et touche les deux bords.</p></figcaption>
+    <figcaption class="petit leg"><p><b>Accueil, 1&nbsp;280&nbsp;px de large.</b> La tresse partage la page en deux. Le filet souligne le seul lien.</p><p><b>Téléphone, 390 × 844.</b> Une seule colonne. La tresse passe sous le lien et touche les deux bords.</p></figcaption>
   </figure>
 </section>
 
-<section class="table" id="rapport">
-  <div class="g tete"><h3 class="titre t2">Le rapport Power BI</h3>
-  <p class="texte">Un rapport se lit, il ne se décore pas&nbsp;: ni étoffe, ni filet. Le cuivre y sert une fois, pour la courbe à suivre. Le reste est bleu, et chaque ligne porte son nom.</p></div>
-  <figure class="rapport-pose haut-m">
-    <p class="petit leg d indice">Faites glisser le rapport pour le lire en entier</p>
-    <div class="glisse" role="region" aria-label="Rapport d’exemple">
-      <div class="sup claire" style="--d:1280;--mini:1200px;aspect-ratio:16/9" id="tableau-bord" role="img" aria-label="Rapport d’exemple, suivi des ventes de décembre. Ventes : 48 320 euros, en hausse de 2,4 % sur novembre. 755 commandes, panier moyen de 64 euros. La courbe du site monte de 9 200 à 19 430 euros et passe devant la boutique en août."></div>
-    </div>
-    <figcaption class="petit leg"><b>Page de rapport, 1&nbsp;280 × 720.</b> Polices de secours, car Power BI ne garantit pas celles de la charte chez le lecteur&nbsp;: Palatino Linotype et Segoe UI. Une hausse se dit avec une flèche et un mot, jamais avec du vert ou du rouge.</figcaption>
-  </figure>
-</section>
-
-<section class="table" id="carte">
-  <div class="g tete"><h3 class="titre t2">La carte</h3>
-  <p class="texte">85 × 55&nbsp;mm. Au recto, le signe et une toile gaufrée à sec, ton sur ton. Au verso, le filet souligne le nom, en dorure cuivre.</p></div>
-  <figure class="g cartes haut-m">
-    <div class="sup nuit papier" style="--d:850;aspect-ratio:85/55" role="img" aria-label="Recto de la carte : une toile en relief, ton sur ton, et le signe en blanc sur Nuit">
-      <canvas class="o" style="--x:0;--y:0;--l:330;--ht:550" data-etoffe="gaufre"></canvas>
-      <svg class="o signe" style="--x:456;--y:118;--h:calc(214*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
-    </div>
-    <div class="sup claire papier dessus" style="--d:850;aspect-ratio:85/55" role="img" aria-label="Verso de la carte : Prénom Nom souligné d’un filet cuivre, plans 3D, adresse et site d’exemple">
-      <p class="o titre" style="--x:74;--y:74;--s:46">Prénom Nom</p><i class="o filet" style="--x:78;--y:160;--l:150"></i>
-      <p class="o me" style="--x:76;--y:318;--s:31">Plans 3D<br>prenom@exemple.fr<br>exemple.fr</p>
-      <p class="o me second dr" style="--x:74;--y:418;--s:31">Exemple</p>
-    </div>
-    <figcaption class="petit leg">Papier blanc froid, mat, épais. Une dorure ou une tranche cuivre, jamais les deux.</figcaption>
-  </figure>
-</section>
-
-<section class="table" id="devis">
-  <div class="g devis-pose">
-    <div class="dit"><h3 class="titre t2">Le devis</h3>
-    <p class="texte">À gauche, ce qui identifie le document. À&nbsp;droite, ce que vous décidez. Les montants sont en Ronzino. Le filet souligne le total, et lui seul. Une lisière de toile claire ferme la feuille.</p>
-    <p class="petit leg haut-s"><b>A4, fond clair.</b> Le texte est en 12 points, les notes en 11. La TVA et les mentions légales dépendent du pays&nbsp;: à compléter avant le premier envoi.</p></div>
-    <figure class="vu">
-    <p class="petit leg indice">Faites glisser le devis pour le lire en entier</p>
-    <div class="glisse" role="region" aria-label="Devis d’exemple">
-    <div class="sup claire devis" style="--d:794;--mini:760px;aspect-ratio:210/297" role="img" aria-label="Devis d’exemple. Quatre lignes : site de cinq pages 2 400 euros, stock relié au site 750 euros, plan 3D du local 900 euros, rapport Power BI 1 100 euros. Total hors taxes : 5 150 euros. Acompte de 30 % : 1 545 euros. Une lisière de toile claire borde le bas de la feuille.">
-      <svg class="o signe" style="--x:60;--y:60;--h:calc(92*var(--p))" viewBox="0 0 805 1008"><use href="#logo"/></svg>
-      <p class="o titre" style="--x:296;--y:54;--s:31">Votre site<br>et votre stock</p>
-      <p class="o" style="--x:296;--y:172;--s:16;--l:438;line-height:1.6">Vous vendez en boutique, et vous voulez vendre en ligne sans ressaisir votre stock chaque soir. Voici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.</p>
-      <p class="o me" style="--x:60;--y:206;--s:15;line-height:1.6"><span class="second">Devis</span><br>Exemple 01<br><br><span class="second">Remis le</span><br>12 janvier 2027<br><br><span class="second">Valable jusqu’au</span><br>12 février 2027<br><br><span class="second">Pour</span><br>Prénom Nom<br>Boutique d’exemple</p>
-      <div class="o" style="--x:296;--y:326;--s:16;--l:438">
-        <table><thead><tr><th>Travaux</th><th>Hors taxes</th></tr></thead><tbody>
-          <tr><td>Site de cinq pages, du dessin à la mise en ligne</td><td class="montant">2 400,00 €</td></tr>
-          <tr><td>Stock relié au site, mis à jour chaque nuit</td><td class="montant">750,00 €</td></tr>
-          <tr><td>Plan 3D du local, quatre vues</td><td class="montant">900,00 €</td></tr>
-          <tr><td>Rapport Power BI de deux pages</td><td class="montant">1 100,00 €</td></tr>
-          <tr class="total"><td>Total hors taxes</td><td class="montant">5 150,00 €<i class="filet"></i></td></tr>
-          <tr><td>Acompte de 30 % à la commande</td><td class="montant">1 545,00 €</td></tr>
-          <tr><td>Solde à la livraison</td><td class="montant">3 605,00 €</td></tr>
-        </tbody></table>
-      </div>
-      <p class="o me second" style="--x:60;--y:770;--s:15">Ce que vous gardez</p>
-      <p class="o" style="--x:296;--y:768;--s:16;--l:438;line-height:1.6">Votre logiciel de caisse, vos photos et votre nom de domaine. Les accès au site sont à vous dès le premier jour.</p>
-      <p class="o me second" style="--x:60;--y:892;--s:15">Bon pour accord</p>
-      <div class="o" style="--x:296;--y:884;--s:15;--l:438;height:calc(104*var(--p));background:var(--panneau);border-radius:2px;padding:calc(12*var(--p)) calc(16*var(--p))">Date et signature</div>
-      <p class="o me second" style="--x:296;--y:1012;--s:15;line-height:1.6">Les cents billions<br>bonjour@exemple.fr</p>
-      <canvas class="o" style="--x:0;--y:1083;--l:794;--ht:40" data-etoffe="lisiere"></canvas>
-    </div></div>
-    </figure>
+<!-- ==================== 7. LA VOIX, puis la présentation ==================== -->
+<section class="ouvre o-voix claire" id="voix">
+  <div class="sur"><canvas data-etoffe="voix" aria-hidden="true"></canvas><h2 class="phrase">Vos mots<br>avant les nôtres</h2></div>
+  <div class="g intro">
+    <p class="petit chapitre">La voix</p>
+    <p class="chapo">Chaque texte parle au client de lui, au «&nbsp;vous&nbsp;», en phrases longues et posées.</p>
+    <div class="textes"><p class="texte">Le mot du client passe avant le mot du métier. Aucun superlatif, aucun point d’exclamation, aucune promesse que personne ne peut vérifier.</p></div>
   </div>
+</section>
+
+<section class="claire" id="dire">
+  <h3 class="titre t2 d">Six moments, six phrases</h3>
+  <dl class="dire haut-s">
+    <div class="g"><dt class="petit"><b>Ouvrir une page</b>Évitez «&nbsp;Boostez votre activité grâce à nos solutions innovantes&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez un site, des tableaux et des plans. Il leur manque un lien.&nbsp;»</dd></div>
+    <div class="g"><dt class="petit"><b>Remettre un devis</b>Évitez «&nbsp;Veuillez trouver ci&#8288;-&#8288;joint notre meilleure offre.&nbsp;»</dt><dd class="chapo">«&nbsp;Vous trouverez ici l’ordre des travaux, leur prix, et ce que vous gardez tel quel.&nbsp;»</dd></div>
+    <div class="g"><dt class="petit"><b>Annoncer un retard</b>Évitez «&nbsp;Suite à un aléa indépendant de notre volonté…&nbsp;»</dt><dd class="chapo">«&nbsp;Votre rapport arrivera jeudi, et non mardi. Un fichier de stock était incomplet, il est maintenant corrigé.&nbsp;»</dd></div>
+    <div class="g"><dt class="petit"><b>Dire non</b>Évitez «&nbsp;Cela sort de notre périmètre.&nbsp;»</dt><dd class="chapo">«&nbsp;Aucun expert de l’équipe ne fait ce métier. Un spécialiste du réseau vous servira mieux.&nbsp;»</dd></div>
+    <div class="g"><dt class="petit"><b>Signaler une erreur</b>Évitez «&nbsp;Champ invalide.&nbsp;»</dt><dd class="chapo">«&nbsp;Il manque une phrase pour vous répondre.&nbsp;»</dd></div>
+    <div class="g"><dt class="petit"><b>Finir un projet</b>Évitez «&nbsp;N’hésitez pas à revenir vers nous&nbsp;!&nbsp;»</dt><dd class="chapo">«&nbsp;Vous avez les accès, le mode d’emploi, et le nom de la personne à appeler.&nbsp;»</dd></div>
+  </dl>
 </section>
 
 <section id="presentation">
@@ -1198,22 +1184,18 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
   </div>
 </section>
 
-<!-- ==================== 9. À RETENIR ==================== -->
+<!-- ==================== 8. LA CHAÎNE ET LA TRAME ==================== -->
 <section class="ouvre o-retenir" id="retenir">
-  <canvas data-etoffe="retenir" role="img" aria-label="Une toile de dix écheveaux, un par règle"></canvas>
-  <h2 class="phrase">Dix règles,<br>une minute</h2>
-  <ol class="regles haut-l">
-    <li><p class="texte">Un seul filet cuivre par écran, court et droit. Il souligne ce qui compte.</p></li>
-    <li><p class="texte">L’étoffe passe dessous, puis dessus. Un vide net marque le croisement.</p></li>
-    <li><p class="texte">Le signe a une seule couleur, et ce n’est jamais le cuivre.</p></li>
-    <li><p class="texte">Un tiers de sa hauteur reste vide autour de lui.</p></li>
-    <li><p class="texte">À 32&nbsp;px et moins, le petit signe remplace le grand.</p></li>
-    <li><p class="texte">Les titres sont en capitales, avec une seule grande lettre au début, jamais en gras.</p></li>
-    <li><p class="texte">Un chapitre s’ouvre par une phrase en bas de casse, sur l’étoffe ou à côté.</p></li>
-    <li><p class="texte">Nuit pour ouvrir, Givre pour lire longtemps.</p></li>
-    <li><p class="texte">Aucun geste ne va plus vite que 360&nbsp;ms.</p></li>
-    <li><p class="texte">Les textes disent «&nbsp;vous&nbsp;», sans superlatif.</p></li>
-  </ol>
+  <canvas data-etoffe="retenir" role="img" aria-label="Une toile serrée, aux brins croisés"></canvas>
+  <h2 class="phrase">La chaîne<br>et la trame</h2>
+  <div class="g deux-sens haut-l">
+    <div><h3 class="titre t3">La chaîne est tendue</h3>
+    <p class="petit leg">Elle ne change pour personne.</p>
+    <p class="chapo">Le signe a une seule couleur, et ce n’est jamais le cuivre. Un tiers de sa hauteur reste vide autour de lui. À 32&nbsp;px et moins, le petit signe le remplace. Les titres sont en capitales, avec une seule grande lettre au début, jamais en gras. Les textes disent «&nbsp;vous&nbsp;», sans superlatif.</p></div>
+    <div><h3 class="titre t3">La trame passe</h3>
+    <p class="petit leg">Vous la choisissez à chaque écran.</p>
+    <p class="chapo">Nuit pour ouvrir, ou Givre pour lire longtemps. Une étoffe, coupée net, avec un vide au croisement. Une phrase en bas de casse pour ouvrir un chapitre. Un filet cuivre, court et droit, sous ce qui compte. Et un geste qui prend son temps, jamais moins de 360&nbsp;ms.</p></div>
+  </div>
 </section>
 
 <section id="fichiers">
@@ -1232,14 +1214,14 @@ td+td,th+th{padding-left:20px}td.montant{white-space:nowrap}
 
 <section class="claire" id="verifier">
   <div class="g envers">
-    <div class="dit"><h3 class="titre t2">Reste à vérifier</h3></div>
-    <dl class="vu defs">
-      <div><dt class="petit"><b>Droits</b></dt><dd class="texte">LCB est déjà <a href="https://www.trademarkelite.com/uk/trademark/trademark-detail/UK00916562191/LCB">une marque britannique de cosmétiques</a>. Une recherche à l’INPI et à l’EUIPO passe avant tout dépôt.</dd></div>
-      <div><dt class="petit"><b>Papier</b></dt><dd class="texte">Aucune encre, aucune dorure, aucun gaufrage n’a été essayé. Une épreuve décidera.</dd></div>
-      <div><dt class="petit"><b>Power BI</b></dt><dd class="texte">Le rapport est dessiné, pas importé. Les thèmes de couleurs restent à charger dans l’outil.</dd></div>
-      <div><dt class="petit"><b>Photos</b></dt><dd class="texte">Les étoffes sont dessinées par le code. De vraies photos restent à prendre.</dd></div>
-      <div><dt class="petit"><b>Navigateurs</b></dt><dd class="texte">Cette page n’a été vue que dans Chromium, le moteur de Chrome et d’Edge. Safari, Firefox et un vrai téléphone restent à essayer.</dd></div>
-    </dl>
+    <div class="dit"><h3 class="titre t2">Ce qui n’est pas encore noué</h3></div>
+    <div class="vu textes">
+      <p class="texte">Avant de déposer le nom, faites chercher les droits à l’INPI et à l’EUIPO&nbsp;: LCB est déjà <a href="https://www.trademarkelite.com/uk/trademark/trademark-detail/UK00916562191/LCB">une marque britannique de cosmétiques</a>.</p>
+      <p class="texte">Avant d’imprimer, demandez une épreuve. Aucune encre, aucune dorure, aucun gaufrage n’a été essayé.</p>
+      <p class="texte">Avant d’ouvrir un rapport dans Power BI, chargez-y les thèmes de couleurs. Celui de cette charte est dessiné, pas importé.</p>
+      <p class="texte">Avant de montrer la matière, faites prendre de vraies photos. Les étoffes sont ici dessinées par le code.</p>
+      <p class="texte">Avant la mise en ligne, essayez cette page dans Safari, dans Firefox et sur un vrai téléphone. Elle n’a été vue que dans Chromium, le moteur de Chrome et d’Edge.</p>
+    </div>
   </div>
 </section>
 </main>
@@ -1389,7 +1371,6 @@ const ETOFFES={
   avant:(W,H)=>toile({W,H,cols:etroit()?5:7,...rangs(H,H/3)}),
   apres:(W,H)=>toile({W,H,cols:etroit()?5:7,...rangs(H,H/3),encres:LIN,fond:GIVRE,ombre:x=>1.32-.3*x/W}),
   voix:(W,H,c)=>{const e=etroit(),k=e?6:7,z=zone(c,e?22:34);return toile({W,H,cols:k,...rangs(H,e?70:W/9,z),devant:e?[k-1]:[0],encres:LIN,fond:GIVRE,ombre:x=>1.32-.3*x/W})},
-  supports:(W,H)=>{const r=rangs(H,H/3),k=etroit()?5:7;return toile({W,H,cols:k,...r,filet:{y:r.l[2],de:0,a:W/k*2.92,sous:[1],e:1.5}})},
   retenir:(W,H)=>toile({W,H,cols:10,...rangs(H,etroit()?H/4:H/2)}),
   vertical:(W,H)=>vue(1080,1010,tresse({W:1080,H:1010,x0:520,xs:-200,A:215,P:900,larg:104,vide:14,fin:2.6})),
   couverture:()=>vue(700,1080,soie(1900,1080)),

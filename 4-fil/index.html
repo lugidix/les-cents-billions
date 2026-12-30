@@ -386,16 +386,14 @@ form [aria-invalid=true]{border-bottom-style:dashed!important}
 .ecrans .dit{display:none}
 .pastilles{font-size:32px}
 
-/* ───── 16. Les règles ───── */
-.dix{display:grid;grid:repeat(5,auto)/auto-flow 1fr;column-gap:calc(var(--c)*3);max-width:calc(75% - var(--c)*2);margin-top:calc(var(--c)*4)}
-.dix li{break-inside:avoid;display:grid;grid-template-columns:calc(var(--c)*3) 1fr;align-content:start;padding-bottom:calc(var(--c)*2)}
-.dix .chiffre{grid-row:1/3}
-.dix+h3{margin-top:calc(var(--c)*2)}
-.dix h3{padding-top:12px}
-.dix p{grid-column:2;color:var(--legende)}
-.reste{columns:2;column-gap:calc(var(--c)*3);max-width:calc(75% - var(--c)*2);margin-top:var(--c);color:var(--legende)}
-.reste li{break-inside:avoid;padding-bottom:12px}
-.reste b{color:var(--encre)}
+/* ───── 16. La planche cotée ───── */
+.cotee{margin-top:calc(var(--c)*3)}
+.cotee svg{display:block;width:100%;height:auto;overflow:visible}
+.d .bulles circle{fill:var(--fond);stroke:var(--legende)}.bulles text{font-size:18px;font-weight:450}
+.d .point{fill:var(--legende);stroke:none}
+.nomenclature{max-width:calc(75% - var(--c)*2);margin-top:calc(var(--c)*2)}
+.nomenclature :is(th,td):first-child{width:9ch}.nomenclature :is(th,td):nth-child(2){width:11ch;white-space:nowrap}
+.nomenclature td:last-child{color:var(--legende)}
 .fin{margin-top:calc(var(--c)*5);display:flex;flex-wrap:wrap;align-items:center;gap:var(--c) calc(var(--c)*2)}
 #btn-debut{padding-inline:36px}
 .js #btn-debut:not(:hover,:focus-visible) rect:first-child{stroke:none}
@@ -433,14 +431,15 @@ form [aria-invalid=true]{border-bottom-style:dashed!important}
   .plan{width:round(down,100% - 32px,var(--c));padding-inline:24px 8px;padding-bottom:calc(var(--c)*4)}
   .partie{padding-block:calc(var(--c)*6) calc(var(--c)*3)}
   .nuit::before{left:calc(50% - 8px)}
-  .partie h2,.trois-quarts,.sommaire .index,.moyens,.versions,.bandeau,.minuit,.cartes-v,.tranche,.dix,.reste{max-width:none}
+  .partie h2,.trois-quarts,.sommaire .index,.moyens,.versions,.bandeau,.minuit,.cartes-v,.tranche,.nomenclature{max-width:none}
   .deux{display:block}.deux>:first-child{padding-right:0}.deux>:last-child{padding-left:0;margin-top:calc(var(--c)*3)}
   .couverture{height:auto;padding-block:calc(var(--c)*4) calc(var(--c)*2)}
   .couverture h1 span{white-space:normal}
   #entree{--hn:320;position:static;translate:none;margin:calc(var(--c)*5) auto calc(var(--c)*4)}
   .couverture .bas{position:static;width:auto}
   .cartouche{grid-template-columns:1fr}.cartouche dd{margin-bottom:8px}
-  .sommaire .index,.reste{columns:1}.dix{grid:none}
+  .sommaire .index{columns:1}.bulles text{font-size:46px}.d .bulles circle{r:36px}
+  .nomenclature tbody tr{display:grid;grid-template-columns:3ch 1fr}.nomenclature tbody :is(th,td):nth-child(n){width:auto}.nomenclature tbody td:last-child{grid-column:2}
   .metiers{grid-template-columns:1fr;width:auto;margin-top:calc(var(--c)*3)}
   .moyens{grid-template-columns:1fr 1fr;row-gap:calc(var(--c)*1.5)}
   .lire{grid-template-columns:1fr;row-gap:calc(var(--c)*2)}
@@ -508,7 +507,6 @@ form [aria-invalid=true]{border-bottom-style:dashed!important}
   .etapes :is(td,th).nombre{padding-left:0}.etapes tfoot tr:not(:last-child){grid-template-columns:1fr 8.2ch}
   .signature{margin-top:24px}
   .ecrans{grid-template-columns:1fr;gap:calc(var(--c)*1.5)}
-  .dix{margin-top:calc(var(--c)*3)}.dix+h3{margin-top:calc(var(--c)*3)}.dix li{grid-template-columns:56px 1fr;padding-bottom:var(--c)}.dix h3{padding-top:4px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -605,24 +603,24 @@ a{text-decoration:none}
 </section>
 
 <nav class="partie sommaire" id="sommaire" aria-labelledby="titre-sommaire">
-  <h2 id="titre-sommaire">le sommaire en seize étapes</h2>
+  <h2 id="titre-sommaire">seize étapes, du trait à l’écran</h2>
   <ol class="index" id="index">
     <li><a href="#idee"><span>1</span><span>l’idée</span></a></li>
-    <li><a href="#logo-lecture"><span>2</span><span>le logo</span></a></li>
-    <li><a href="#zone-libre"><span>3</span><span>l’espace et la taille</span></a></li>
-    <li><a href="#interdits"><span>4</span><span>les usages interdits</span></a></li>
-    <li><a href="#polices"><span>5</span><span>les polices</span></a></li>
-    <li><a href="#couleurs"><span>6</span><span>les couleurs et l’impression</span></a></li>
-    <li><a href="#images"><span>7</span><span>les formes et les images</span></a></li>
-    <li><a href="#mouvement"><span>8</span><span>les animations</span></a></li>
-    <li><a href="#ton"><span>9</span><span>le ton des textes</span></a></li>
-    <li><a href="#formats"><span>10</span><span>les formats</span></a></li>
-    <li><a href="#site"><span>11</span><span>la page de site</span></a></li>
-    <li><a href="#rapport"><span>12</span><span>le rapport Power BI</span></a></li>
-    <li><a href="#carte"><span>13</span><span>la carte</span></a></li>
-    <li><a href="#devis"><span>14</span><span>le devis</span></a></li>
+    <li><a href="#images"><span>2</span><span>le trait et les images</span></a></li>
+    <li><a href="#polices"><span>3</span><span>les polices</span></a></li>
+    <li><a href="#couleurs"><span>4</span><span>les couleurs et l’impression</span></a></li>
+    <li><a href="#mouvement"><span>5</span><span>les animations</span></a></li>
+    <li><a href="#ton"><span>6</span><span>le ton des textes</span></a></li>
+    <li><a href="#logo-lecture"><span>7</span><span>le logo</span></a></li>
+    <li><a href="#zone-libre"><span>8</span><span>l’espace et la taille</span></a></li>
+    <li><a href="#interdits"><span>9</span><span>les usages interdits</span></a></li>
+    <li><a href="#carte"><span>10</span><span>la carte</span></a></li>
+    <li><a href="#devis"><span>11</span><span>le devis</span></a></li>
+    <li><a href="#formats"><span>12</span><span>les formats</span></a></li>
+    <li><a href="#site"><span>13</span><span>la page de site</span></a></li>
+    <li><a href="#rapport"><span>14</span><span>le rapport Power BI</span></a></li>
     <li><a href="#presentation"><span>15</span><span>la présentation</span></a></li>
-    <li><a href="#regles"><span>16</span><span>les règles à retenir</span></a></li>
+    <li><a href="#regles"><span>16</span><span>la planche cotée</span></a></li>
   </ol>
 </nav>
 
@@ -651,83 +649,50 @@ a{text-decoration:none}
   </div>
 </section>
 
-<section class="partie" id="logo-lecture">
+<section class="partie" id="images">
   <p class="num petit">2</p>
-  <h2>un fil, une barre</h2>
-  <p class="chapo">Le fil dessine un C. Il tourne autour de la barre. Il finit en B. Le C barré est le signe cent, le B est celui de billions. Le nom se lit dans le geste.</p>
-  <div class="deux">
-    <div class="lire petit">
-      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le signe cent, allumé dans le symbole"><use href="#logo" fill="var(--carreau)"/><use href="#l-bras"/><use href="#l-barre"/><use href="#l-c" clip-path="url(#lire-cent)"/></svg><figcaption>1. Le signe cent&nbsp;: un C et sa barre</figcaption></figure>
-      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le B, allumé dans le symbole"><use href="#logo" fill="var(--carreau)"/><g clip-path="url(#lire-b)"><use href="#l-c"/><use href="#l-panse"/><use href="#l-barre"/></g></svg><figcaption>2. Le B&nbsp;: la même barre et deux panses</figcaption></figure>
-      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le fil, d’un bout à l’autre du symbole"><use href="#logo" fill="var(--carreau)"/><use class="vif" href="#axe-fil" fill="none" stroke="var(--vif)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><figcaption>3. Le fil, d’un bout à l’autre, sans lever la main</figcaption></figure>
-    </div>
-    <div class="notes petit">
-      <p><b>Le fil</b>C’est le travail. Il passe d’un expert à l’autre sans se couper.</p>
-      <p><b>La barre</b>C’est l’équipe. Un axe commun tient toutes les formes.</p>
-      <p><b>Les croisements</b>Le fil passe dessous, puis dessus. Un vide d’un demi-trait marque chaque passage.</p>
-      <p><b>Dessin fixé</b>Nous partons toujours des fichiers <code>logo.svg</code> et <code>petit.svg</code>. Le symbole ne se redessine jamais.</p>
-    </div>
-  </div>
-  <div class="espace versions petit">
-    <figure><div class="pose"><div class="marque" style="--h:85.3px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:250">les cents billions</b></div></div><figcaption class="legende"><b>horizontale</b>la version principale</figcaption></figure>
-    <figure><div class="pose pile"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b>les cents billions</b></div><figcaption class="legende"><b>verticale</b>couverture, affiche</figcaption></figure>
-    <figure><div class="pose"><svg class="logo" style="height:96px;width:auto" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg></div><figcaption class="legende"><b>symbole seul</b>nom déjà écrit</figcaption></figure>
-    <figure><div class="pose"><svg class="logo" style="height:32px;width:auto" viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg></div><figcaption class="legende"><b>petit modèle</b>sous 48 px</figcaption></figure>
-  </div>
-  <div class="bande nuit"><div class="marque"><svg viewBox="0 0 170 280.5" role="img" aria-label="Logo des cents billions en blanc sur noir"><use href="#logo"/></svg><b>les cents billions</b></div></div>
-</section>
-
-<section class="partie" id="zone-libre">
-  <p class="num petit">3</p>
-  <h2>une boucle de vide autour</h2>
+  <h2>tout se dessine au même trait</h2>
   <div class="deux">
     <div>
-      <div class="zone quadrille"><svg class="d" viewBox="0 0 762 312" role="img" aria-label="Zone libre : autour du logo, un vide égal à la hauteur de la boucle, mesuré sur les quatre côtés">
-        <!-- Symbole de 176 de haut, posé en 48,5 et 68 ; boucle : 50,4 unités, soit 31,6 ici -->
-        <svg x="48.5" y="68" width="106.67" height="176" viewBox="0 0 170 280.5" fill="#0B0B0B"><use href="#logo"/></svg>
-        <text class="j" x="181.9" y="171.8" font-size="82.5" id="nom-zone">les cents billions</text>
-        <rect class="tirets" x="16.9" y="36.4" width="728.2" height="239.2"/>
-        <rect class="cote points" x="48.5" y="68" width="665" height="176"/>
-        <!-- La boucle, posée comme une règle sur les quatre côtés -->
-        <path d="M391 36.4H381A15.8 15.8 0 0 0 381 68H391M391 244H381A15.8 15.8 0 0 0 381 275.6H391M16.9 86V96A15.8 15.8 0 0 0 48.5 96V86M713.5 86V96A15.8 15.8 0 0 0 745.1 96V86"/>
+      <div class="formes quadrille"><svg class="d" viewBox="-24 -24 864 216" role="img" aria-label="Cinq formes tracées d’un seul geste : le trait, l’angle rond, le repli, la boucle autour d’une barre, la gélule">
+        <path d="M600 0V17.25M600 30.75V113.25M600 126.75V168"/>
+        <path d="M0 120H96A24 24 0 0 0 120 96V72A24 24 0 0 1 144 48H192A24 24 0 0 1 216 72V96A24 24 0 0 0 240 120H300A12 12 0 0 0 312 108V36A12 12 0 0 1 336 36V132A12 12 0 0 0 360 132V30A6 6 0 0 1 372 30V138A6 6 0 0 0 384 138V30A6 6 0 0 1 396 30V141A3 3 0 0 0 402 141V27A3 3 0 0 1 408 27V141A3 3 0 0 0 414 141V27A3 3 0 0 1 420 27V108A12 12 0 0 0 432 120H624A24 24 0 0 0 624 72H606.75M593.25 72H576A24 24 0 0 1 576 24H792A24 24 0 0 1 792 72H720A24 24 0 0 0 720 120H792A24 24 0 0 0 792 72"/>
       </svg></div>
-      <p class="petit legende">Les quatre crochets ont la taille exacte de la boucle du symbole, soit 0,18&nbsp;fois la hauteur du logo.</p>
-      <h3 class="espace">La graisse du nom monte quand la taille descend</h3>
-      <div class="tailles petit" style="margin-top:calc(var(--c)*2)">
-        <figure><div class="marque" style="--h:119.4px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b>les cents billions</b></div><figcaption><b>nom de 56 px et plus</b>graisse 200</figcaption></figure>
-        <figure><div class="marque" style="--h:85.3px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:250">les cents billions</b></div><figcaption><b>40 à 55 px</b>graisse 250</figcaption></figure>
-        <figure><div class="marque" style="--h:59.7px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:300">les cents billions</b></div><figcaption><b>28 à 39 px</b>graisse 300<span class="mobile-seul">. Au-dessus&nbsp;: 250 dès 40&nbsp;px, 200 dès 56&nbsp;px</span></figcaption></figure>
-        <figure><div class="marque pt" style="--h:34.4px"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b style="font-weight:350">les cents billions</b></div><figcaption><b>20 à 27 px</b>graisse 350</figcaption></figure>
-        <figure><div class="marque pt" style="--h:24px"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b>les cents billions</b></div><figcaption><b>14 à 19 px</b>graisse 400</figcaption></figure>
+      <div class="noms petit"><p><b>trait</b>1,5 px</p><p><b>angle</b>rayon d’un carré</p><p><b>repli</b>serré, il fait un gris</p><p><b>boucle</b>vide de 6 px au croisement</p><p><b>gélule</b>le bouton</p></div>
+      <h3 class="espace">Une vue éclatée montre les quatre couches d’un projet</h3>
+      <div class="eclate" id="eclate">
+        <svg class="d" viewBox="0 0 834 820" role="img" aria-label="Quatre feuilles superposées, traversées par une barre : visuels, site web, automatisation, plan">
+          <path class="cote tirets" d="M24 134V662M474.3 174V702"/>
+          <g transform="matrix(.866 .5 -.866 .5 214.5 552)"><rect class="plein" width="300" height="220" rx="24"/><path d="M36 36H264V184H36ZM150 36V84M150 128V184M150 84H106A44 44 0 0 0 150 128M150 128H186M222 128H264M186 128V92A36 36 0 0 1 222 128"/></g>
+          <path d="M249.1 552V682"/>
+          <g transform="matrix(.866 .5 -.866 .5 214.5 376)"><rect class="plein" width="300" height="220" rx="24"/><path d="M96 54H124A20 20 0 0 1 144 74V90A20 20 0 0 0 164 110H196M96 110H196M96 166H124A20 20 0 0 0 144 146V130A20 20 0 0 1 164 110"/><rect x="28" y="40" width="68" height="28" rx="14"/><rect x="28" y="96" width="68" height="28" rx="14"/><rect x="28" y="152" width="68" height="28" rx="14"/><rect x="196" y="90" width="76" height="40" rx="20"/></g>
+          <path d="M249.1 376V506"/>
+          <g transform="matrix(.866 .5 -.866 .5 214.5 200)"><rect class="plein" width="300" height="220" rx="24"/><path d="M0 40H300M28 72H128A12 12 0 0 1 128 96H40A12 12 0 0 0 40 120H128A12 12 0 0 1 128 144H40A12 12 0 0 0 40 168H172V80A12 12 0 0 1 184 68H260A12 12 0 0 1 272 80V180A12 12 0 0 1 260 192H184A12 12 0 0 1 172 180V168"/></g>
+          <path d="M249.1 200V330"/>
+          <g transform="matrix(.866 .5 -.866 .5 214.5 24)"><rect class="plein" width="300" height="220" rx="24"/><path d="M78 220V104A72 72 0 0 1 222 104V220H206V104A56 56 0 0 0 94 104V220H106V104A44 44 0 0 1 194 104V220H185V104A35 35 0 0 0 115 104V220H122V104A28 28 0 0 1 178 104V220H173V104A23 23 0 0 0 127 104V220"/></g>
+          <path class="cote rappels" d="M474.3 174H544M474.3 350H544M474.3 526H544M474.3 702H544"/>
+        </svg>
+        <ol><li style="top:18.6%"><h3>visuels</h3><p class="petit">La couche que l’on voit d’abord.</p></li><li style="top:40.1%"><h3>site web</h3><p class="petit">La page qui la porte.</p></li><li style="top:61.6%"><h3>automatisation</h3><p class="petit">Les fichiers qui se parlent.</p></li><li style="top:83%"><h3>plan 3D</h3><p class="petit">Le lieu réel, coté.</p></li></ol>
+      </div>
+      <div class="trois petit espace">
+        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Plan de deux pièces, coté"><path d="M10 10H236V150H10ZM110 10V60M110 96V150M110 60H74A36 36 0 0 0 110 96M110 96H146M182 96H236M146 96V60A36 36 0 0 1 182 96"/><path class="cote" d="M10 166V178M10 172H236M236 166V178"/><text class="l" x="123" y="196" text-anchor="middle">6,20 m</text></svg><figcaption class="legende"><b>plan</b>une cote par côté utile</figcaption></figure>
+        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Coupe d’une maison avec son escalier"><path d="M0 172H204M14 172V82L100 22L186 82V172M14 124H76V132H88V140H100V148H112V156H124V164H136V172"/><path class="cote" d="M212 22H224M218 22V172M212 172H224"/><text class="l" transform="translate(242 97) rotate(-90)" text-anchor="middle">5,40 m</text></svg><figcaption class="legende"><b>coupe</b>pour montrer ce qui est caché</figcaption></figure>
+        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Schéma : trois fichiers passent par un contrôle, puis donnent un rapport"><path d="M92 24H100A12 12 0 0 1 112 36V84A12 12 0 0 0 124 96H138M92 96H138M92 168H100A12 12 0 0 0 112 156V108A12 12 0 0 1 124 96M192 112V152"/><rect x="1" y="8" width="91" height="32" rx="16"/><rect x="1" y="80" width="91" height="32" rx="16"/><rect x="1" y="152" width="91" height="32" rx="16"/><rect x="138" y="80" width="107" height="32" rx="16"/><rect x="138" y="152" width="107" height="32" rx="16"/><text x="46.5" y="28" text-anchor="middle">commande</text><text x="46.5" y="100" text-anchor="middle">stock</text><text x="46.5" y="172" text-anchor="middle">facture</text><text x="191.5" y="100" text-anchor="middle">contrôle</text><text x="191.5" y="172" text-anchor="middle">rapport</text></svg><figcaption class="legende"><b>schéma de flux</b>le fil suit la donnée</figcaption></figure>
       </div>
     </div>
     <div class="notes petit">
-      <p><b>Zone libre</b>Rien n’entre dans ce cadre&nbsp;: ni texte, ni image, ni bord. Autour du grand symbole d’ouverture, le fil de la page laisse deux carrés, soit 48&nbsp;pixels.</p>
-      <dl><dt>logo.svg</dt><dd>dès 48 px</dd><dt>petit.svg</dt><dd>24 à 47 px</dd><dt>imprimé</dt><dd>8 mm au moins</dd></dl>
-      <p><b>Le minimum</b>24 pixels de haut avec le nom. En dessous, la boucle se bouche.</p>
-      <p><b>Photo de profil</b>Le symbole blanc sur noir, à la moitié de la hauteur. Le réseau découpe la forme, nous ne dessinons jamais de cercle.</p>
-      <p><b>Papier</b>Les 8 mm sont un calcul, pas encore un essai imprimé.</p>
+      <p><b>1. Un seul trait</b>Il entre par un bord, construit l’image et repart. Repasser sur une ligne est permis.</p>
+      <p><b>2. Une épaisseur</b>1,5&nbsp;pixel à l’écran, 0,5&nbsp;point sur papier, à toute taille.</p>
+      <p><b>3. Rien de rempli</b>Ni aplat, ni ombre, ni dégradé. Seules les barres de Power BI restent pleines.</p>
+      <p><b>4. Trois écritures</b>Trait plein pour l’objet. Tirets pour ce qui est caché ou prévu. Points pour une limite.</p>
+      <p><b>5. Aucune photo</b>Nous montrons un plan, une coupe, un volume, une vue éclatée ou un flux.</p>
+      <p><b>6. Des mesures vraies</b>Une cote ou un code qui ne dit rien est retiré. Ici, les cotes sont des exemples.</p>
     </div>
-  </div>
-</section>
-
-<section class="partie" id="interdits">
-  <p class="num petit">4</p>
-  <h2>huit façons d’abîmer le logo</h2>
-  <div class="interdits petit" id="cases" data-vide>
-    <figure><div class="case"><svg class="logo" style="transform:scaleX(1.55)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Étirer</b>L’épaisseur du trait change.</p></figcaption></figure>
-    <figure><div class="case"><svg class="logo" style="transform:rotate(18deg)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Pencher</b>La barre est un axe. Elle reste droite.</p></figcaption></figure>
-    <figure><div class="case"><svg class="logo vif" style="color:var(--fuchsine)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Colorer</b>La fuchsine va au trait qui avance.</p></figcaption></figure>
-    <figure><div class="case"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#axe-fil" fill="none" stroke="currentColor" stroke-width="5"/><path d="M85 0V280.5" stroke="currentColor" stroke-width="5"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Amincir</b>On ne voit plus ce qui passe dessus ou dessous.</p></figcaption></figure>
-    <figure><div class="case"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#axe-fil" fill="none" stroke="currentColor" stroke-width="16.6"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Retirer la barre</b>Le signe cent et le B disparaissent.</p></figcaption></figure>
-    <figure><div class="case"><div class="lisere"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><span>1&nbsp;200&nbsp;€</span></div><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Le poser seul près d’un montant</b>On croit lire une monnaie. Ajouter le nom.</p></figcaption></figure>
-    <figure><div class="case"><div class="recrit"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><span>LES CENTS<br>BILLIONS</span></div><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Récrire le nom</b>Ni capitales, ni gras, ni autre police.</p></figcaption></figure>
-    <figure><div class="case"><svg class="d" id="hachures" viewBox="0 0 240 240" aria-hidden="true"></svg><svg class="logo" style="position:relative" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Charger le fond</b>Le fil se perd dans les autres traits.</p></figcaption></figure>
   </div>
 </section>
 
 <section class="partie" id="polices">
-  <p class="num petit">5</p>
+  <p class="num petit">3</p>
   <h2>deux polices et leur rôle</h2>
   <div class="deux">
     <div>
@@ -756,7 +721,7 @@ a{text-decoration:none}
 </section>
 
 <section class="partie" id="couleurs">
-  <p class="num petit">6</p>
+  <p class="num petit">4</p>
   <h2>noir, blanc et un bout de fuchsine</h2>
   <div class="bandeau petit" id="bandeau">
     <div class="teinte"><div class="ech" data-k="feuille"></div><h3 class="petit">feuille</h3><button class="hex" type="button">#FFFFFF</button><p>Le fond. 90&nbsp;% de la surface ou plus.</p></div>
@@ -807,50 +772,8 @@ a{text-decoration:none}
   </div>
 </section>
 
-<section class="partie" id="images">
-  <p class="num petit">7</p>
-  <h2>tout se dessine au même trait</h2>
-  <div class="deux">
-    <div>
-      <div class="formes quadrille"><svg class="d" viewBox="-24 -24 864 216" role="img" aria-label="Cinq formes tracées d’un seul geste : le trait, l’angle rond, le repli, la boucle autour d’une barre, la gélule">
-        <path d="M600 0V17.25M600 30.75V113.25M600 126.75V168"/>
-        <path d="M0 120H96A24 24 0 0 0 120 96V72A24 24 0 0 1 144 48H192A24 24 0 0 1 216 72V96A24 24 0 0 0 240 120H300A12 12 0 0 0 312 108V36A12 12 0 0 1 336 36V132A12 12 0 0 0 360 132V30A6 6 0 0 1 372 30V138A6 6 0 0 0 384 138V30A6 6 0 0 1 396 30V141A3 3 0 0 0 402 141V27A3 3 0 0 1 408 27V141A3 3 0 0 0 414 141V27A3 3 0 0 1 420 27V108A12 12 0 0 0 432 120H624A24 24 0 0 0 624 72H606.75M593.25 72H576A24 24 0 0 1 576 24H792A24 24 0 0 1 792 72H720A24 24 0 0 0 720 120H792A24 24 0 0 0 792 72"/>
-      </svg></div>
-      <div class="noms petit"><p><b>trait</b>1,5 px</p><p><b>angle</b>rayon d’un carré</p><p><b>repli</b>serré, il fait un gris</p><p><b>boucle</b>vide de 6 px au croisement</p><p><b>gélule</b>le bouton</p></div>
-      <h3 class="espace">Une vue éclatée montre les quatre couches d’un projet</h3>
-      <div class="eclate" id="eclate">
-        <svg class="d" viewBox="0 0 834 820" role="img" aria-label="Quatre feuilles superposées, traversées par une barre : visuels, site web, automatisation, plan">
-          <path class="cote tirets" d="M24 134V662M474.3 174V702"/>
-          <g transform="matrix(.866 .5 -.866 .5 214.5 552)"><rect class="plein" width="300" height="220" rx="24"/><path d="M36 36H264V184H36ZM150 36V84M150 128V184M150 84H106A44 44 0 0 0 150 128M150 128H186M222 128H264M186 128V92A36 36 0 0 1 222 128"/></g>
-          <path d="M249.1 552V682"/>
-          <g transform="matrix(.866 .5 -.866 .5 214.5 376)"><rect class="plein" width="300" height="220" rx="24"/><path d="M96 54H124A20 20 0 0 1 144 74V90A20 20 0 0 0 164 110H196M96 110H196M96 166H124A20 20 0 0 0 144 146V130A20 20 0 0 1 164 110"/><rect x="28" y="40" width="68" height="28" rx="14"/><rect x="28" y="96" width="68" height="28" rx="14"/><rect x="28" y="152" width="68" height="28" rx="14"/><rect x="196" y="90" width="76" height="40" rx="20"/></g>
-          <path d="M249.1 376V506"/>
-          <g transform="matrix(.866 .5 -.866 .5 214.5 200)"><rect class="plein" width="300" height="220" rx="24"/><path d="M0 40H300M28 72H128A12 12 0 0 1 128 96H40A12 12 0 0 0 40 120H128A12 12 0 0 1 128 144H40A12 12 0 0 0 40 168H172V80A12 12 0 0 1 184 68H260A12 12 0 0 1 272 80V180A12 12 0 0 1 260 192H184A12 12 0 0 1 172 180V168"/></g>
-          <path d="M249.1 200V330"/>
-          <g transform="matrix(.866 .5 -.866 .5 214.5 24)"><rect class="plein" width="300" height="220" rx="24"/><path d="M78 220V104A72 72 0 0 1 222 104V220H206V104A56 56 0 0 0 94 104V220H106V104A44 44 0 0 1 194 104V220H185V104A35 35 0 0 0 115 104V220H122V104A28 28 0 0 1 178 104V220H173V104A23 23 0 0 0 127 104V220"/></g>
-          <path class="cote rappels" d="M474.3 174H544M474.3 350H544M474.3 526H544M474.3 702H544"/>
-        </svg>
-        <ol><li style="top:18.6%"><h3>visuels</h3><p class="petit">La couche que l’on voit d’abord.</p></li><li style="top:40.1%"><h3>site web</h3><p class="petit">La page qui la porte.</p></li><li style="top:61.6%"><h3>automatisation</h3><p class="petit">Les fichiers qui se parlent.</p></li><li style="top:83%"><h3>plan 3D</h3><p class="petit">Le lieu réel, coté.</p></li></ol>
-      </div>
-      <div class="trois petit espace">
-        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Plan de deux pièces, coté"><path d="M10 10H236V150H10ZM110 10V60M110 96V150M110 60H74A36 36 0 0 0 110 96M110 96H146M182 96H236M146 96V60A36 36 0 0 1 182 96"/><path class="cote" d="M10 166V178M10 172H236M236 166V178"/><text class="l" x="123" y="196" text-anchor="middle">6,20 m</text></svg><figcaption class="legende"><b>plan</b>une cote par côté utile</figcaption></figure>
-        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Coupe d’une maison avec son escalier"><path d="M0 172H204M14 172V82L100 22L186 82V172M14 124H76V132H88V140H100V148H112V156H124V164H136V172"/><path class="cote" d="M212 22H224M218 22V172M212 172H224"/><text class="l" transform="translate(242 97) rotate(-90)" text-anchor="middle">5,40 m</text></svg><figcaption class="legende"><b>coupe</b>pour montrer ce qui est caché</figcaption></figure>
-        <figure><svg class="d" viewBox="0 0 246 204" role="img" aria-label="Schéma : trois fichiers passent par un contrôle, puis donnent un rapport"><path d="M92 24H100A12 12 0 0 1 112 36V84A12 12 0 0 0 124 96H138M92 96H138M92 168H100A12 12 0 0 0 112 156V108A12 12 0 0 1 124 96M192 112V152"/><rect x="1" y="8" width="91" height="32" rx="16"/><rect x="1" y="80" width="91" height="32" rx="16"/><rect x="1" y="152" width="91" height="32" rx="16"/><rect x="138" y="80" width="107" height="32" rx="16"/><rect x="138" y="152" width="107" height="32" rx="16"/><text x="46.5" y="28" text-anchor="middle">commande</text><text x="46.5" y="100" text-anchor="middle">stock</text><text x="46.5" y="172" text-anchor="middle">facture</text><text x="191.5" y="100" text-anchor="middle">contrôle</text><text x="191.5" y="172" text-anchor="middle">rapport</text></svg><figcaption class="legende"><b>schéma de flux</b>le fil suit la donnée</figcaption></figure>
-      </div>
-    </div>
-    <div class="notes petit">
-      <p><b>1. Un seul trait</b>Il entre par un bord, construit l’image et repart. Repasser sur une ligne est permis.</p>
-      <p><b>2. Une épaisseur</b>1,5&nbsp;pixel à l’écran, 0,5&nbsp;point sur papier, à toute taille.</p>
-      <p><b>3. Rien de rempli</b>Ni aplat, ni ombre, ni dégradé. Seules les barres de Power BI restent pleines.</p>
-      <p><b>4. Trois écritures</b>Trait plein pour l’objet. Tirets pour ce qui est caché ou prévu. Points pour une limite.</p>
-      <p><b>5. Aucune photo</b>Nous montrons un plan, une coupe, un volume, une vue éclatée ou un flux.</p>
-      <p><b>6. Des mesures vraies</b>Une cote ou un code qui ne dit rien est retiré. Ici, les cotes sont des exemples.</p>
-    </div>
-  </div>
-</section>
-
 <section class="partie nuit" id="mouvement">
-  <p class="num petit">8</p>
+  <p class="num petit">5</p>
   <h2>le trait avance à vitesse constante</h2>
   <div class="deux">
     <div>
@@ -897,7 +820,7 @@ a{text-decoration:none}
 </section>
 
 <section class="partie" id="ton">
-  <p class="num petit">9</p>
+  <p class="num petit">6</p>
   <h2>nous disons ce que nous faisons</h2>
   <div class="deux">
     <div>
@@ -907,7 +830,7 @@ a{text-decoration:none}
         <thead class="petit"><tr><th scope="col">Situation</th><th scope="col">Nous disons</th><th scope="col">Nous évitons</th></tr></thead>
         <tbody>
           <tr><th scope="row" class="petit">ouvrir une page</th><td data-t="Nous disons">Nous résolvons vos problèmes informatiques. Voici comment.</td><td data-t="Nous évitons"><s>Révolutionnez votre transformation digitale.</s></td></tr>
-          <tr><th scope="row" class="petit">présenter l’équipe</th><td data-t="Nous disons">Un expert par domaine, une seule équipe.</td><td data-t="Nous évitons"><s>Une dream team de talents passionnés.</s></td></tr>
+          <tr><th scope="row" class="petit">présenter l’équipe</th><td data-t="Nous disons">Quatre spécialistes travaillent sur le même plan.</td><td data-t="Nous évitons"><s>Une dream team de talents passionnés.</s></td></tr>
           <tr><th scope="row" class="petit">donner un délai</th><td data-t="Nous disons">Vous recevez le plan jeudi, avant midi.</td><td data-t="Nous évitons"><s>Nous revenons vers vous au plus vite.</s></td></tr>
           <tr><th scope="row" class="petit">faire attendre</th><td data-t="Nous disons">Nous préparons votre plan.</td><td data-t="Nous évitons"><s>Chargement…</s></td></tr>
           <tr><th scope="row" class="petit">signaler une erreur</th><td data-t="Nous disons">Il manque votre adresse. Écrivez-la, puis renvoyez.</td><td data-t="Nous évitons"><s>Oups&nbsp;! Une erreur est survenue.</s></td></tr>
@@ -925,8 +848,138 @@ a{text-decoration:none}
   </div>
 </section>
 
-<section class="partie" id="formats">
+<section class="partie" id="logo-lecture">
+  <p class="num petit">7</p>
+  <h2>un fil, une barre</h2>
+  <p class="chapo">Le fil dessine un C. Il tourne autour de la barre. Il finit en B. Le C barré est le signe cent, le B est celui de billions. Le nom se lit dans le geste.</p>
+  <div class="deux">
+    <div class="lire petit">
+      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le signe cent, allumé dans le symbole"><use href="#logo" fill="var(--carreau)"/><use href="#l-bras"/><use href="#l-barre"/><use href="#l-c" clip-path="url(#lire-cent)"/></svg><figcaption>1. Le signe cent&nbsp;: un C et sa barre</figcaption></figure>
+      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le B, allumé dans le symbole"><use href="#logo" fill="var(--carreau)"/><g clip-path="url(#lire-b)"><use href="#l-c"/><use href="#l-panse"/><use href="#l-barre"/></g></svg><figcaption>2. Le B&nbsp;: la même barre et deux panses</figcaption></figure>
+      <figure><svg class="logo" viewBox="0 0 170 280.5" role="img" aria-label="Le fil, d’un bout à l’autre du symbole"><use href="#logo" fill="var(--carreau)"/><use class="vif" href="#axe-fil" fill="none" stroke="var(--vif)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg><figcaption>3. Le fil, d’un bout à l’autre, sans lever la main</figcaption></figure>
+    </div>
+    <div class="notes petit">
+      <p><b>Le fil</b>C’est le travail. Il passe d’un expert à l’autre sans se couper.</p>
+      <p><b>La barre</b>C’est l’équipe. Un axe commun tient toutes les formes.</p>
+      <p><b>Les croisements</b>Là où deux traits se rencontrent, l’un des deux s’interrompt. Le vide vaut un demi-trait.</p>
+      <p><b>Dessin fixé</b>Nous partons toujours des fichiers <code>logo.svg</code> et <code>petit.svg</code>. Le symbole ne se redessine jamais.</p>
+    </div>
+  </div>
+  <div class="espace versions petit">
+    <figure><div class="pose"><div class="marque" style="--h:85.3px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:250">les cents billions</b></div></div><figcaption class="legende"><b>horizontale</b>la version principale</figcaption></figure>
+    <figure><div class="pose pile"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b>les cents billions</b></div><figcaption class="legende"><b>verticale</b>couverture, affiche</figcaption></figure>
+    <figure><div class="pose"><svg class="logo" style="height:96px;width:auto" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg></div><figcaption class="legende"><b>symbole seul</b>nom déjà écrit</figcaption></figure>
+    <figure><div class="pose"><svg class="logo" style="height:32px;width:auto" viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg></div><figcaption class="legende"><b>petit modèle</b>sous 48 px</figcaption></figure>
+  </div>
+  <div class="bande nuit"><div class="marque"><svg viewBox="0 0 170 280.5" role="img" aria-label="Logo des cents billions en blanc sur noir"><use href="#logo"/></svg><b>les cents billions</b></div></div>
+</section>
+
+<section class="partie" id="zone-libre">
+  <p class="num petit">8</p>
+  <h2>une boucle de vide autour</h2>
+  <div class="deux">
+    <div>
+      <div class="zone quadrille"><svg class="d" viewBox="0 0 762 312" role="img" aria-label="Zone libre : autour du logo, un vide égal à la hauteur de la boucle, mesuré sur les quatre côtés">
+        <!-- Symbole de 176 de haut, posé en 48,5 et 68 ; boucle : 50,4 unités, soit 31,6 ici -->
+        <svg x="48.5" y="68" width="106.67" height="176" viewBox="0 0 170 280.5" fill="#0B0B0B"><use href="#logo"/></svg>
+        <text class="j" x="181.9" y="171.8" font-size="82.5" id="nom-zone">les cents billions</text>
+        <rect class="tirets" x="16.9" y="36.4" width="728.2" height="239.2"/>
+        <rect class="cote points" x="48.5" y="68" width="665" height="176"/>
+        <!-- La boucle, posée comme une règle sur les quatre côtés -->
+        <path d="M391 36.4H381A15.8 15.8 0 0 0 381 68H391M391 244H381A15.8 15.8 0 0 0 381 275.6H391M16.9 86V96A15.8 15.8 0 0 0 48.5 96V86M713.5 86V96A15.8 15.8 0 0 0 745.1 96V86"/>
+      </svg></div>
+      <p class="petit legende">Les quatre crochets ont la taille exacte de la boucle du symbole, soit 0,18&nbsp;fois la hauteur du logo.</p>
+      <h3 class="espace">La graisse du nom monte quand la taille descend</h3>
+      <div class="tailles petit" style="margin-top:calc(var(--c)*2)">
+        <figure><div class="marque" style="--h:119.4px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b>les cents billions</b></div><figcaption><b>nom de 56 px et plus</b>graisse 200</figcaption></figure>
+        <figure><div class="marque" style="--h:85.3px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:250">les cents billions</b></div><figcaption><b>40 à 55 px</b>graisse 250</figcaption></figure>
+        <figure><div class="marque" style="--h:59.7px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:300">les cents billions</b></div><figcaption><b>28 à 39 px</b>graisse 300<span class="mobile-seul">. Au-dessus&nbsp;: 250 dès 40&nbsp;px, 200 dès 56&nbsp;px</span></figcaption></figure>
+        <figure><div class="marque pt" style="--h:34.4px"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b style="font-weight:350">les cents billions</b></div><figcaption><b>20 à 27 px</b>graisse 350</figcaption></figure>
+        <figure><div class="marque pt" style="--h:24px"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b>les cents billions</b></div><figcaption><b>14 à 19 px</b>graisse 400</figcaption></figure>
+      </div>
+    </div>
+    <div class="notes petit">
+      <p><b>Zone libre</b>Rien n’entre dans ce cadre&nbsp;: ni texte, ni image, ni bord. Autour du grand symbole d’ouverture, le fil de la page laisse deux carrés, soit 48&nbsp;pixels.</p>
+      <dl><dt>logo.svg</dt><dd>dès 48 px</dd><dt>petit.svg</dt><dd>24 à 47 px</dd><dt>imprimé</dt><dd>8 mm au moins</dd></dl>
+      <p><b>Le minimum</b>24 pixels de haut avec le nom. En dessous, la boucle se bouche.</p>
+      <p><b>Photo de profil</b>Le symbole blanc sur noir, à la moitié de la hauteur. Le réseau découpe la forme, nous ne dessinons jamais de cercle.</p>
+      <p><b>Papier</b>Les 8 mm sont un calcul, pas encore un essai imprimé.</p>
+    </div>
+  </div>
+</section>
+
+<section class="partie" id="interdits">
+  <p class="num petit">9</p>
+  <h2>huit façons d’abîmer le logo</h2>
+  <div class="interdits petit" id="cases" data-vide>
+    <figure><div class="case"><svg class="logo" style="transform:scaleX(1.55)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Étirer</b>L’épaisseur du trait change.</p></figcaption></figure>
+    <figure><div class="case"><svg class="logo" style="transform:rotate(18deg)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Pencher</b>La barre est un axe. Elle reste droite.</p></figcaption></figure>
+    <figure><div class="case"><svg class="logo vif" style="color:var(--fuchsine)" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Colorer</b>La fuchsine va au trait qui avance.</p></figcaption></figure>
+    <figure><div class="case"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#axe-fil" fill="none" stroke="currentColor" stroke-width="5"/><path d="M85 0V280.5" stroke="currentColor" stroke-width="5"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Amincir</b>On ne voit plus ce qui passe dessus ou dessous.</p></figcaption></figure>
+    <figure><div class="case"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#axe-fil" fill="none" stroke="currentColor" stroke-width="16.6"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Retirer la barre</b>Le signe cent et le B disparaissent.</p></figcaption></figure>
+    <figure><div class="case"><div class="lisere"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><span>1&nbsp;200&nbsp;€</span></div><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Le poser seul près d’un montant</b>On croit lire une monnaie. Ajouter le nom.</p></figcaption></figure>
+    <figure><div class="case"><div class="recrit"><svg class="logo" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><span>LES CENTS<br>BILLIONS</span></div><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 10L10 0"/></svg></div><figcaption><p><b>Récrire le nom</b>Ni capitales, ni gras, ni autre police.</p></figcaption></figure>
+    <figure><div class="case"><svg class="d" id="hachures" viewBox="0 0 240 240" aria-hidden="true"></svg><svg class="logo" style="position:relative" viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><svg class="d" viewBox="0 0 10 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L10 10"/></svg></div><figcaption><p><b>Charger le fond</b>Le fil se perd dans les autres traits.</p></figcaption></figure>
+  </div>
+</section>
+
+<section class="partie" id="carte">
   <p class="num petit">10</p>
+  <h2>la couleur se cache dans la tranche</h2>
+  <div class="cartes-v">
+    <figure><div class="carte"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Recto de la carte : le logo sur blanc"><svg x="95" y="190" width="103" height="170" viewBox="0 0 170 280.5" fill="#0B0B0B"><use href="#logo"/></svg><text class="j" x="224" y="290.3" style="font-size:79.7px;font-weight:300">les cents billions</text></svg></div><figcaption class="petit legende"><b>recto</b>85 × 55 mm, noir sur blanc</figcaption></figure>
+    <figure><div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Verso de la carte : prénom, nom, domaine, adresse, et une maison dessinée sur le fil"><text x="60" y="98" style="font-size:44px;font-weight:300">Prénom Nom</text><text class="menu-texte" x="60" y="148">plans 3D</text><text class="l menu-texte" x="60" y="497">prenom@exemple.fr</text><path d="M0 420H850M439 420V285L533 204L695 150L790 231V366L733 385V317L685 333V401L628 420V285L790 231M733 385L685 401M533 204L628 285M561 420V366A27 27 0 0 0 507 366V420"/></svg></div><figcaption class="petit legende"><b>verso</b>le nom, le domaine et son dessin, texte d’exemple</figcaption></figure>
+  </div>
+  <div class="tranche" id="tranche"><svg class="d" viewBox="0 0 1000 42" preserveAspectRatio="none" role="img" aria-label="La carte vue de côté : une couche blanche, une âme fuchsine, une couche noire"><path d="M0 21V1H1000V21"/><rect x="0" y="22" width="1000" height="20" style="fill:var(--mine)"/><path class="vif" style="stroke-width:3px" d="M0 21H1000"/></svg></div>
+  <p class="petit legende trois-quarts"><b style="display:block">vue de côté, agrandie</b>Trois papiers collés&nbsp;: blanc, teinté fuchsine, noir. La couleur n’apparaît que dans l’épaisseur.</p>
+  <h3 class="espace">Les cartes des quatre domaines</h3>
+  <div class="serie" id="serie" data-vide="cadre">
+    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte sites web"><text x="60" y="98">sites web</text><path d="M0 420H850M240 420V192A12 12 0 0 1 252 180H588A12 12 0 0 1 600 192V216H240V252H414A12 12 0 0 1 414 276H294A12 12 0 0 0 294 300H414A12 12 0 0 1 414 324H294A12 12 0 0 0 294 348H470V420V264A12 12 0 0 1 482 252H548A12 12 0 0 1 560 264V420H600V216"/></svg></div>
+    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte plans 3D"><text x="60" y="98">plans 3D</text><path d="M0 420H850M250 420V285L344 204L506 150L601 231V366L544 385V317L496 333V401L439 420V285L601 231M544 385L496 401M344 204L439 285M372 420V366A27 27 0 0 0 318 366V420"/></svg></div>
+    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte automatisation et Power BI"><text x="60" y="98">automatisation</text><path d="M0 420H850M240 420V348C304 348 318 309 369 316C421 322 421 258 472 251C524 245 550 219 602 180V420M550 420V256A13 13 0 0 0 524 256V420M498 420V294A13 13 0 0 0 472 294V420M447 420V320A13 13 0 0 0 421 320V420M395 420V370A13 13 0 0 0 369 370V420M344 420V358A13 13 0 0 0 318 358V420M292 420V384A13 13 0 0 0 266 384V420"/></svg></div>
+    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte visuels"><text x="60" y="98">visuels</text><path d="M0 420H850M292 420V163A13 13 0 0 1 305 150H545A13 13 0 0 1 558 163V420M532 420V298A107 107 0 0 0 318 298V420M340 420V298A85 85 0 0 1 510 298V420M492 420V298A67 67 0 0 0 358 298V420M371 420V298A54 54 0 0 1 479 298V420M468 420V298A43 43 0 0 0 382 298V420M391 420V298A34 34 0 0 1 459 298V420"/></svg></div>
+  </div>
+  <p class="petit legende trois-quarts"><b>Le fil sort de chaque carte à la même hauteur.</b> Posées côte à côte, elles montrent toute l’équipe. Texte de 8&nbsp;points au moins.</p>
+</section>
+
+<section class="partie" id="devis">
+  <p class="num petit">11</p>
+  <h2>chaque prix répond à une étape</h2>
+  <div class="deux">
+    <div><div class="a4" id="a4">
+      <div class="en-tete"><div class="marque" style="--h:60px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:300">les cents billions</b></div><dl class="fiche petit"><dt>devis</dt><dd>exemple</dd><dt>date</dt><dd>4 janvier 2027</dd><dt>valable</dt><dd>30 jours</dd></dl></div>
+      <p class="objet">relier trois fichiers à un rapport</p>
+      <div class="parties petit"><p><b>Pour vous</b><br><span class="gris">Nom du client<br>Adresse, code postal, ville</span></p><p><b>Par nous</b><br><span class="gris">Les cents billions, agence à distance<br>Domaine&nbsp;: automatisation et Power BI</span></p></div>
+      <div class="etapes"><table>
+        <caption class="cache">Étapes, durées et prix du devis d’exemple</caption>
+        <thead class="petit"><tr><th scope="col">étape</th><th scope="col" class="nombre jours">jours</th><th scope="col" class="nombre unite">par jour</th><th scope="col" class="nombre">montant</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1. Nous relevons<span class="petit">les fichiers et leurs règles</span></th><td class="nombre jours">2</td><td class="nombre unite">450,00</td><td class="nombre">900,00</td></tr>
+          <tr><th scope="row">2. Nous dessinons<span class="petit">le schéma de flux et la maquette</span></th><td class="nombre jours">3</td><td class="nombre unite">450,00</td><td class="nombre">1&nbsp;350,00</td></tr>
+          <tr><th scope="row">3. Nous livrons<span class="petit">l’automatisme et le rapport</span></th><td class="nombre jours">5</td><td class="nombre unite">450,00</td><td class="nombre">2&nbsp;250,00</td></tr>
+          <tr><th scope="row">4. Nous restons<span class="petit">deux demi-journées avec vous</span></th><td class="nombre jours">1</td><td class="nombre unite">450,00</td><td class="nombre">450,00</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th scope="row">total hors taxes</th><td class="jours"></td><td class="unite"></td><td class="nombre">4&nbsp;950,00</td></tr>
+          <tr><th scope="row">TVA à 20&nbsp;%</th><td class="jours"></td><td class="unite"></td><td class="nombre">990,00</td></tr>
+          <tr><th scope="row">à payer</th><td colspan="3" class="nombre total">5&nbsp;940,00&nbsp;€</td></tr>
+        </tfoot>
+      </table></div>
+      <div class="signature petit"><p class="gris">Un acompte de 30&nbsp;%, soit 1&nbsp;782,00&nbsp;€, lance le travail. Le solde se règle à la livraison.</p><div>Date et signature</div></div>
+    </div></div>
+    <div class="notes petit">
+      <p><b>Le nom, toujours</b>Un devis parle d’argent. Le symbole n’y apparaît jamais sans «&nbsp;les cents billions&nbsp;».</p>
+      <p><b>Le fil compte</b>Il longe les étapes, puis souligne le total. Il relie le travail à son prix.</p>
+      <p><b>Noir seul</b>Un devis s’imprime souvent au bureau. Nous n’y mettons pas de fuchsine.</p>
+      <p><b>Les nombres</b>En Azeret, à droite, avec deux décimales. Dans le tableau, le signe euro n’apparaît qu’au total.</p>
+      <dl><dt>page</dt><dd>A4</dd><dt>marges</dt><dd>16 et 19 mm</dd><dt>texte</dt><dd>12 pt</dd></dl>
+      <p><b>Exemple</b>Prix, durées et client sont inventés. Les mentions légales de l’entreprise restent à ajouter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="partie" id="formats">
+  <p class="num petit">12</p>
   <h2>le même trait dans quatre formats</h2>
   <div class="planche" id="planche" data-vide="cadre">
     <figure class="f916" id="f916"><svg class="d" viewBox="0 0 1080 1920" role="img" aria-label="Visuel 9:16 : votre site, dessiné avant d’être codé. Une page de site tracée d’un seul trait.">
@@ -966,7 +1019,7 @@ a{text-decoration:none}
 </section>
 
 <section class="partie" id="site">
-  <p class="num petit">11</p>
+  <p class="num petit">13</p>
   <h2>la page se construit le long du fil</h2>
   <div class="cadre bureau" data-vide="cadre"><svg class="d" viewBox="0 0 1280 800" role="img" aria-label="Page d’accueil sur ordinateur : le titre, un paragraphe, un bouton, et les quatre domaines dessinés sur une même ligne">
     <svg x="48" y="12" width="22.5" height="32" viewBox="0 0 180 256" fill="#0B0B0B"><use href="#petit"/></svg><text class="nom" x="77" y="34" font-size="19" style="font-size:19px;font-weight:400">les cents billions</text>
@@ -976,7 +1029,7 @@ a{text-decoration:none}
     <text class="j" style="font-size:88px;font-weight:200"><tspan x="46" y="168">vos problèmes</tspan><tspan x="46" y="264">informatiques,</tspan><tspan x="46" y="360">suivis jusqu’au bout</tspan></text>
     <path d="M624 168.5H1008A24 24 0 0 1 1008 216.5H967M953 216.5H912A24 24 0 0 0 912 264.5H1232A24 24 0 0 1 1256 288.5V692A24 24 0 0 1 1232 716H968M954 716H0"/>
     <path class="vif" d="M850 168.5H1008A24 24 0 0 1 1008 216.5H967M953 216.5H912A24 24 0 0 0 895 223.5"/>
-    <text style="font-size:17.5px;font-weight:380"><tspan x="48" y="422">Nous sommes une agence à distance. Un expert par</tspan><tspan x="48" y="448">domaine, une seule équipe. Vous décrivez le problème,</tspan><tspan x="48" y="474">nous traçons la solution.</tspan></text>
+    <text style="font-size:17.5px;font-weight:380"><tspan x="48" y="422">Nous sommes une agence à distance. Quatre</tspan><tspan x="48" y="448">spécialistes travaillent sur le même plan. Vous</tspan><tspan x="48" y="474">décrivez le problème, nous traçons la solution.</tspan></text>
     <rect x="48" y="504" width="280" height="48" rx="24"/><text x="188" y="534" text-anchor="middle" style="font-size:17.5px">décrire un problème</text>
     <text style="font-size:15.5px"><tspan x="1008" y="350">1. Nous relevons.</tspan><tspan x="1008" y="374">2. Nous dessinons.</tspan><tspan x="1008" y="398">3. Nous livrons.</tspan></text>
     <!-- Les quatre dessins, posés sur le fil -->
@@ -991,7 +1044,7 @@ a{text-decoration:none}
       <div class="cadre telephone" id="tel-1"><svg class="d fil-tel" aria-hidden="true"></svg>
         <div class="haut"><div class="marque pt" style="--h:28px"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b>les cents billions</b></div><span class="petit">menu</span></div>
         <p class="titre"><span style="white-space:nowrap">vos problèmes<i id="tel-depart" style="display:inline-block"></i></span> informatiques, suivis jusqu’au bout</p>
-        <p style="margin-top:var(--c)">Un expert par domaine, une seule équipe. Vous décrivez, nous traçons.</p>
+        <p style="margin-top:var(--c)">Quatre spécialistes, un même plan. Vous décrivez, nous traçons.</p>
         <a class="bouton" href="#formulaire">décrire un problème</a>
         <div class="sol"><svg class="d" viewBox="0 0 342 180" role="img" aria-label="Une maison en volume, posée sur le fil"><g transform="translate(0 0) scale(.75)"><path d="M0 240H56V120L140 48L284 0L368 72V192L317.6 208.8V148.8L274.4 163.2V223.2L224 240V120L368 72M317.6 208.8L274.4 223.2M140 48L224 120M224 240H164V192A24 24 0 0 0 116 192V240H56M116 240H400"/></g></svg><p class="petit">plans 3D</p></div>
       </div>
@@ -1024,7 +1077,7 @@ a{text-decoration:none}
 </section>
 
 <section class="partie" id="rapport">
-  <p class="num petit">12</p>
+  <p class="num petit">14</p>
   <h2>la courbe à lire est en fuchsine</h2>
   <div class="rapport" data-vide="cadre"><div class="cadre pbi">
     <div class="tete-r"><div class="marque pt" style="--h:2.9em"><svg viewBox="0 0 180 256" aria-hidden="true"><use href="#petit"/></svg><b style="font-weight:350">les cents billions</b></div><p>données d’exemple, janvier à décembre</p></div>
@@ -1048,61 +1101,6 @@ a{text-decoration:none}
   <div class="commande" style="margin-top:calc(var(--c)*2)"><button class="bouton" id="btn-theme" type="button" style="min-width:calc(var(--c)*13)">copier le thème Power BI</button><span class="petit gris" style="max-width:46ch">Un texte à enregistrer en fichier .json, puis à importer. Écrit d’après la <a href="https://learn.microsoft.com/en-us/power-bi/create-reports/report-themes-create-custom">documentation de Microsoft</a>, pas encore essayé.</span></div>
 </section>
 
-<section class="partie" id="carte">
-  <p class="num petit">13</p>
-  <h2>la couleur se cache dans la tranche</h2>
-  <div class="cartes-v">
-    <figure><div class="carte"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Recto de la carte : le logo sur blanc"><svg x="95" y="190" width="103" height="170" viewBox="0 0 170 280.5" fill="#0B0B0B"><use href="#logo"/></svg><text class="j" x="224" y="290.3" style="font-size:79.7px;font-weight:300">les cents billions</text></svg></div><figcaption class="petit legende"><b>recto</b>85 × 55 mm, noir sur blanc</figcaption></figure>
-    <figure><div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Verso de la carte : prénom, nom, domaine, adresse, et une maison dessinée sur le fil"><text x="60" y="98" style="font-size:44px;font-weight:300">Prénom Nom</text><text class="menu-texte" x="60" y="148">plans 3D</text><text class="l menu-texte" x="60" y="497">prenom@exemple.fr</text><path d="M0 420H850M439 420V285L533 204L695 150L790 231V366L733 385V317L685 333V401L628 420V285L790 231M733 385L685 401M533 204L628 285M561 420V366A27 27 0 0 0 507 366V420"/></svg></div><figcaption class="petit legende"><b>verso</b>le nom, le domaine et son dessin, texte d’exemple</figcaption></figure>
-  </div>
-  <div class="tranche" id="tranche"><svg class="d" viewBox="0 0 1000 42" preserveAspectRatio="none" role="img" aria-label="La carte vue de côté : une couche blanche, une âme fuchsine, une couche noire"><path d="M0 21V1H1000V21"/><rect x="0" y="22" width="1000" height="20" style="fill:var(--mine)"/><path class="vif" style="stroke-width:3px" d="M0 21H1000"/></svg></div>
-  <p class="petit legende trois-quarts"><b style="display:block">vue de côté, agrandie</b>Trois papiers collés&nbsp;: blanc, teinté fuchsine, noir. La couleur n’apparaît que dans l’épaisseur.</p>
-  <h3 class="espace">Les cartes des quatre domaines</h3>
-  <div class="serie" id="serie" data-vide="cadre">
-    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte sites web"><text x="60" y="98">sites web</text><path d="M0 420H850M240 420V192A12 12 0 0 1 252 180H588A12 12 0 0 1 600 192V216H240V252H414A12 12 0 0 1 414 276H294A12 12 0 0 0 294 300H414A12 12 0 0 1 414 324H294A12 12 0 0 0 294 348H470V420V264A12 12 0 0 1 482 252H548A12 12 0 0 1 560 264V420H600V216"/></svg></div>
-    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte plans 3D"><text x="60" y="98">plans 3D</text><path d="M0 420H850M250 420V285L344 204L506 150L601 231V366L544 385V317L496 333V401L439 420V285L601 231M544 385L496 401M344 204L439 285M372 420V366A27 27 0 0 0 318 366V420"/></svg></div>
-    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte automatisation et Power BI"><text x="60" y="98">automatisation</text><path d="M0 420H850M240 420V348C304 348 318 309 369 316C421 322 421 258 472 251C524 245 550 219 602 180V420M550 420V256A13 13 0 0 0 524 256V420M498 420V294A13 13 0 0 0 472 294V420M447 420V320A13 13 0 0 0 421 320V420M395 420V370A13 13 0 0 0 369 370V420M344 420V358A13 13 0 0 0 318 358V420M292 420V384A13 13 0 0 0 266 384V420"/></svg></div>
-    <div class="carte nuit"><svg class="d" viewBox="0 0 850 550" role="img" aria-label="Carte visuels"><text x="60" y="98">visuels</text><path d="M0 420H850M292 420V163A13 13 0 0 1 305 150H545A13 13 0 0 1 558 163V420M532 420V298A107 107 0 0 0 318 298V420M340 420V298A85 85 0 0 1 510 298V420M492 420V298A67 67 0 0 0 358 298V420M371 420V298A54 54 0 0 1 479 298V420M468 420V298A43 43 0 0 0 382 298V420M391 420V298A34 34 0 0 1 459 298V420"/></svg></div>
-  </div>
-  <p class="petit legende trois-quarts"><b>Le fil sort de chaque carte à la même hauteur.</b> Posées côte à côte, elles montrent toute l’équipe. Texte de 8&nbsp;points au moins.</p>
-</section>
-
-<section class="partie" id="devis">
-  <p class="num petit">14</p>
-  <h2>chaque prix répond à une étape</h2>
-  <div class="deux">
-    <div><div class="a4" id="a4">
-      <div class="en-tete"><div class="marque" style="--h:60px"><svg viewBox="0 0 170 280.5" aria-hidden="true"><use href="#logo"/></svg><b style="font-weight:300">les cents billions</b></div><dl class="fiche petit"><dt>devis</dt><dd>exemple</dd><dt>date</dt><dd>4 janvier 2027</dd><dt>valable</dt><dd>30 jours</dd></dl></div>
-      <p class="objet">relier trois fichiers à un rapport</p>
-      <div class="parties petit"><p><b>Pour vous</b><br><span class="gris">Nom du client<br>Adresse, code postal, ville</span></p><p><b>Par nous</b><br><span class="gris">Les cents billions, agence à distance<br>Domaine&nbsp;: automatisation et Power BI</span></p></div>
-      <div class="etapes"><table>
-        <caption class="cache">Étapes, durées et prix du devis d’exemple</caption>
-        <thead class="petit"><tr><th scope="col">étape</th><th scope="col" class="nombre jours">jours</th><th scope="col" class="nombre unite">par jour</th><th scope="col" class="nombre">montant</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">1. Nous relevons<span class="petit">les fichiers et leurs règles</span></th><td class="nombre jours">2</td><td class="nombre unite">450,00</td><td class="nombre">900,00</td></tr>
-          <tr><th scope="row">2. Nous dessinons<span class="petit">le schéma de flux et la maquette</span></th><td class="nombre jours">3</td><td class="nombre unite">450,00</td><td class="nombre">1&nbsp;350,00</td></tr>
-          <tr><th scope="row">3. Nous livrons<span class="petit">l’automatisme et le rapport</span></th><td class="nombre jours">5</td><td class="nombre unite">450,00</td><td class="nombre">2&nbsp;250,00</td></tr>
-          <tr><th scope="row">4. Nous restons<span class="petit">deux demi-journées avec vous</span></th><td class="nombre jours">1</td><td class="nombre unite">450,00</td><td class="nombre">450,00</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><th scope="row">total hors taxes</th><td class="jours"></td><td class="unite"></td><td class="nombre">4&nbsp;950,00</td></tr>
-          <tr><th scope="row">TVA à 20&nbsp;%</th><td class="jours"></td><td class="unite"></td><td class="nombre">990,00</td></tr>
-          <tr><th scope="row">à payer</th><td colspan="3" class="nombre total">5&nbsp;940,00&nbsp;€</td></tr>
-        </tfoot>
-      </table></div>
-      <div class="signature petit"><p class="gris">Un acompte de 30&nbsp;%, soit 1&nbsp;782,00&nbsp;€, lance le travail. Le solde se règle à la livraison.</p><div>Date et signature</div></div>
-    </div></div>
-    <div class="notes petit">
-      <p><b>Le nom, toujours</b>Un devis parle d’argent. Le symbole n’y apparaît jamais sans «&nbsp;les cents billions&nbsp;».</p>
-      <p><b>Le fil compte</b>Il longe les étapes, puis souligne le total. Il relie le travail à son prix.</p>
-      <p><b>Noir seul</b>Un devis s’imprime souvent au bureau. Nous n’y mettons pas de fuchsine.</p>
-      <p><b>Les nombres</b>En Azeret, à droite, avec deux décimales. Dans le tableau, le signe euro n’apparaît qu’au total.</p>
-      <dl><dt>page</dt><dd>A4</dd><dt>marges</dt><dd>16 et 19 mm</dd><dt>texte</dt><dd>12 pt</dd></dl>
-      <p><b>Exemple</b>Prix, durées et client sont inventés. Les mentions légales de l’entreprise restent à ajouter.</p>
-    </div>
-  </div>
-</section>
-
 <section class="partie" id="presentation">
   <p class="num petit">15</p>
   <h2>le fil passe d’un écran à l’autre</h2>
@@ -1122,26 +1120,44 @@ a{text-decoration:none}
 
 <section class="partie" id="regles">
   <p class="num petit">16</p>
-  <h2>dix règles à garder sous la main</h2>
-  <ol class="dix petit">
-    <li><span class="chiffre">1</span><h3>Un seul trait</h3><p>1,5&nbsp;pixel, partout, à toute taille.</p></li>
-    <li><span class="chiffre">2</span><h3>Il ne s’ouvre qu’à un croisement</h3><p>Dessus, dessous, avec un vide net.</p></li>
-    <li><span class="chiffre">3</span><h3>La fuchsine à un seul endroit</h3><p>Là où la main avance, jamais en fond.</p></li>
-    <li><span class="chiffre">4</span><h3>Neuf dixièmes de blanc</h3><p>Une idée par page, le reste se tait.</p></li>
-    <li><span class="chiffre">5</span><h3>Des titres en minuscules</h3><p>Josefin Sans 200 ou 250, jamais sous 40&nbsp;pixels.</p></li>
-    <li><span class="chiffre">6</span><h3>Des chiffres en Azeret Mono</h3><p>Un signe par case, alignés à droite.</p></li>
-    <li><span class="chiffre">7</span><h3>Le nom près de l’argent</h3><p>Le symbole seul ferait penser à une monnaie.</p></li>
-    <li><span class="chiffre">8</span><h3>Plus petit, plus gras</h3><p>Le nom passe de 200 à 400 quand il rétrécit.</p></li>
-    <li><span class="chiffre">9</span><h3>Un mouvement à la fois</h3><p>Vitesse constante, sans fondu ni rebond.</p></li>
-    <li><span class="chiffre">10</span><h3>Des phrases que l’on peut vérifier</h3><p>Nous disons ce que nous faisons, au présent.</p></li>
-  </ol>
-  <h3>Ce qui reste à vérifier avant d’utiliser cette identité</h3>
-  <ul class="reste petit">
-    <li><b>Le logo est-il libre&nbsp;?</b> Une recherche officielle à l’INPI, à l’EUIPO et à l’USPTO reste à faire.</li>
-    <li><b>Comment est-il lu&nbsp;?</b> On voit d’abord «&nbsp;CB&nbsp;», puis le signe cent. Personne ne l’a encore testé auprès du public.</li>
-    <li><b>L’impression.</b> Encres, papier, trait de 0,5&nbsp;point et taille de 8&nbsp;mm sont des calculs, pas des essais.</li>
-    <li><b>Power BI.</b> Le thème n’a pas été importé dans le logiciel.</li>
-  </ul>
+  <h2>toute la charte en huit cotes</h2>
+  <div class="cotee quadrille" data-vide="cadre"><svg class="d" viewBox="0 0 1104 528" role="img" aria-label="Une page d’exemple, cotée de a à h : le trait, le carré, le vide autour du logo, le titre, le bout de fuchsine, le croisement, le blanc et le montant. Le tableau qui suit donne chaque mesure.">
+    <rect class="plein" x="96" y="72" width="912" height="384"/>
+    <rect x="24" y="192" width="24" height="24"/>
+    <svg x="144" y="120" width="65.45" height="108" viewBox="0 0 170 280.5" fill="#0B0B0B"><use href="#logo"/></svg>
+    <rect class="cote tirets" x="124.6" y="100.6" width="104.3" height="146.8"/>
+    <text class="j" x="264" y="198" font-size="72">une seule idée</text>
+    <path d="M768 72V305.25M768 318.75V401.25M768 414.75V456"/>
+    <path d="M0 312H792A24 24 0 0 1 792 360H774.75M761.25 360H744A24 24 0 0 0 744 408H1104"/>
+    <path class="vif" d="M288 312H504"/>
+    <text class="nom" x="144" y="428" font-size="24">les cents billions</text><text x="660" y="428" font-size="22" text-anchor="end">5&nbsp;940,00&nbsp;€</text>
+    <path class="cote" d="M288 324V348M504 324V348M288 336H504M396 336V378M36 216V258M124.6 120H36M456 24V138M776 352L876 252M1056 408V354M960 120H1056M600 438V504"/>
+    <circle class="point" cx="960" cy="120" r="3"/>
+    <g class="bulles"><circle cx="1056" cy="354" r="18"/><circle cx="36" cy="258" r="18"/><circle cx="36" cy="120" r="18"/><circle cx="456" cy="24" r="18"/><circle cx="396" cy="378" r="18"/><circle cx="876" cy="252" r="18"/><circle cx="1056" cy="120" r="18"/><circle cx="600" cy="504" r="18"/>
+      <text text-anchor="middle"><tspan x="1056" y="354" dy=".34em">a</tspan><tspan x="36" y="258" dy=".34em">b</tspan><tspan x="36" y="120" dy=".34em">c</tspan><tspan x="456" y="24" dy=".34em">d</tspan><tspan x="396" y="378" dy=".34em">e</tspan><tspan x="876" y="252" dy=".34em">f</tspan><tspan x="1056" y="120" dy=".34em">g</tspan><tspan x="600" y="504" dy=".34em">h</tspan></text></g>
+  </svg></div>
+  <table class="petit nomenclature">
+    <caption class="cache">Nomenclature de la planche : huit repères, leur mesure et ce qu’elle règle</caption>
+    <thead><tr><th scope="col">repère</th><th scope="col">cote</th><th scope="col">ce qu’elle règle</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">a</th><td>1,5&nbsp;px</td><td>Le trait, partout, à toute taille.</td></tr>
+      <tr><th scope="row">b</th><td>24&nbsp;px</td><td>Le côté du carré. Les autres mesures en viennent.</td></tr>
+      <tr><th scope="row">c</th><td>0,18&nbsp;h</td><td>Le vide autour du logo, h étant sa hauteur.</td></tr>
+      <tr><th scope="row">d</th><td>40&nbsp;px</td><td>Le plus petit titre, en minuscules. Plus le nom rétrécit, plus il est gras.</td></tr>
+      <tr><th scope="row">e</th><td>360&nbsp;px</td><td>Le bout de fuchsine, un seul par écran, jamais en fond.</td></tr>
+      <tr><th scope="row">f</th><td>6&nbsp;px</td><td>Le vide à chaque croisement. Ailleurs, le trait ne s’ouvre pas.</td></tr>
+      <tr><th scope="row">g</th><td>90&nbsp;%</td><td>Le blanc, au moins.</td></tr>
+      <tr><th scope="row">h</th><td>1&nbsp;case</td><td>La place d’un chiffre, aligné à droite. Le nom accompagne toujours un montant.</td></tr>
+    </tbody>
+  </table>
+  <p class="petit legende trois-quarts"><b>Deux règles ne se cotent pas.</b> Un seul mouvement à la fois, à vitesse constante. Des phrases que l’on peut vérifier.</p>
+  <dl class="cartouche petit espace">
+    <dt>état du plan</dt><dd>à vérifier avant tout dépôt</dd>
+    <dt>marque</dt><dd>recherche à faire à l’INPI, à l’EUIPO et à l’USPTO</dd>
+    <dt>lecture</dt><dd>on voit d’abord «&nbsp;CB&nbsp;», puis le signe cent&nbsp;; aucun essai auprès du public</dd>
+    <dt>impression</dt><dd>encres, papier, trait de 0,5&nbsp;point et taille de 8&nbsp;mm calculés, pas essayés</dd>
+    <dt>Power BI</dt><dd>thème écrit, pas encore importé</dd>
+  </dl>
   <div class="fin"><a class="bouton" id="btn-debut" href="#debut">reprendre au début</a><button class="hex" id="btn-imprimer" type="button">imprimer la charte</button></div>
 </section>
 </main>
@@ -1367,20 +1383,25 @@ function tracer(){
     y=m[1].b;P(B+48,y);croix.push([y,1]);P(B+48,y+48);croix.push([y+48,0]);marques.push([B+40,y+24]);P(B-48,y+48);P(B-48,m[3].b);
     P(m[3].d,m[3].b,0);ouvrir(m[3].x,m[3].b);P(m[2].d,m[2].b,0);ouvrir(m[2].x,m[2].b);P(G0,m[2].b);
   }
+  traverse(haut('images'),1);
+  traverse(haut('polices'));
+  traverse(r('#relais').y+(T?32:48),1);
+  traverse(haut('couleurs'));
+  const e1=r('.bandeau .teinte:first-child .ech'),e5=r('.bandeau .teinte:last-child .ech');
+  if(!T){P(G0,e1.b);P(e1.x+.75,e1.b,12);P(e1.x+.75,e1.b-12,0);ouvrir(e5.d,e5.b-.75);croix.push([e5.b-.75,1]);autre();P(D0,e5.b-.75)}
+  traverse(haut('mouvement')+(T?32:48));
+  traverse(haut('ton')+(T?24:48),1);
   traverse(haut('logo-lecture'));
   traverse(haut('zone-libre'),1);
   traverse(haut('interdits'));
   // Les huit erreurs : montée, descente, montée, descente
   const cases=$$('#cases .case'),rang=new Map(cases.map((e,i)=>[Math.round(r(e).x)+'/'+Math.round(r(e).y),i]));
   rangee(cases,(b,g,entre=1)=>{const monte=rang.get(Math.round(b.x)+'/'+Math.round(b.y))%2===0;return monte===(g===!!entre)?b.b:b.y});
-  traverse(haut('polices'));
-  traverse(r('#relais').y+(T?32:48),1);
-  traverse(haut('couleurs'));
-  const e1=r('.bandeau .teinte:first-child .ech'),e5=r('.bandeau .teinte:last-child .ech');
-  if(!T){P(G0,e1.b);P(e1.x+.75,e1.b,12);P(e1.x+.75,e1.b-12,0);ouvrir(e5.d,e5.b-.75);croix.push([e5.b-.75,1]);autre();P(D0,e5.b-.75)}
-  traverse(haut('images'),1);
-  traverse(haut('mouvement')+(T?32:48));
-  traverse(haut('ton')+(T?24:48),1);
+  traverse(haut('carte'));
+  rangee([$('#tranche')],b=>(b.y+b.b)/2,1);
+  rangee($$('#serie .carte'),b=>b.y+b.h*420/550);
+  traverse(haut('devis'));
+  // La planche des formats se lit à partir du bord droit : le fil doit y arriver après un nombre pair de passages
   traverse(haut('formats'));
   // La planche : 16:9, 9:16, 4:5, 1:1
   const f=[r('#f169'),r('#f916'),r('#f45'),r('#f11')],y1=f[0].y+f[0].h*900/1080,y2=f[1].y+f[1].h*794/1920,y3=f[1].y+f[1].h*1738/1920,y4=f[2].y+f[2].h*1080/1350,y5=f[3].y+f[3].h*865/1080;
@@ -1388,10 +1409,6 @@ function tracer(){
   else{P(D0,y1);P(f[0].d,y1,0);ouvrir(f[0].x,y1);P(f[1].d,y2,0);ouvrir(f[1].d,y3);P(f[2].x,y4,0);ouvrir(f[2].d,y4);P(f[3].x,y5,0);ouvrir(f[3].d,y5);P(D0,y5)}
   traverse(haut('site'),1);
   traverse(haut('rapport'));
-  traverse(haut('carte'));
-  rangee([$('#tranche')],b=>(b.y+b.b)/2,1);
-  rangee($$('#serie .carte'),b=>b.y+b.h*420/550);
-  traverse(haut('devis'));
   traverse(haut('presentation'),1);
   rangee($$('#ecrans figure'),b=>b.y+b.h*.75);
   traverse(haut('regles'));
