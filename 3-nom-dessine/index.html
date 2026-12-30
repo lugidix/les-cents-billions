@@ -645,6 +645,51 @@ footer{padding:var(--marge) var(--marge) 40px}
   .loupe-bouton{display:inline-flex;align-items:center}
   .loupe+.loupe-bouton+figcaption{margin-top:0}
   .s-ordi{--large:1000px}.s-rapport{--large:940px}.s-devis{--large:800px}.s-ecran{--large:820px}
+  /* Un support réduit qu'on ne pourrait plus lire est recadré sur l'essentiel, en plus gros. Le bouton montre le support entier */
+  .f169 .d{font-size:calc(80*var(--u));bottom:calc(56*var(--u))}
+  .ouvrir .d{font-size:calc(68*var(--u));bottom:calc(36*var(--u))}
+  .loupe:not(.grand) .s-ordi{aspect-ratio:1440/1240}
+  .loupe:not(.grand) .s-ordi :is(.menu,.papier,.nuit){display:none}
+  .loupe:not(.grand) .s-ordi .jaune{height:calc(1240*var(--u))}
+  .loupe:not(.grand) .s-ordi .nom{width:calc(560*var(--u))}
+  .loupe:not(.grand) .s-ordi .t{top:calc(200*var(--u));font-size:calc(230*var(--u))}
+  .loupe:not(.grand) .s-ordi .d{top:calc(666*var(--u));width:calc(900*var(--u));font-size:calc(64*var(--u))}
+  .loupe:not(.grand) .s-ordi .faux-bouton{height:calc(150*var(--u));padding:0 calc(64*var(--u));font-size:calc(64*var(--u));border-radius:calc(24*var(--u)) calc(24*var(--u)) calc(120*var(--u)) calc(24*var(--u))}
+  .loupe:not(.grand) .s-ordi .objet{width:calc(400*var(--u))}
+  .loupe:not(.grand) .s-rapport{aspect-ratio:1280/1500}
+  .loupe:not(.grand) .s-rapport :is(.filtres,.attentes,.mois,.g-mois){display:none}
+  .loupe:not(.grand) .s-rapport .nom{top:calc(40*var(--u));width:calc(500*var(--u))}
+  .loupe:not(.grand) .s-rapport .plan .trait{top:calc(130*var(--u))}
+  .loupe:not(.grand) .s-rapport .r-titre{top:calc(172*var(--u));right:calc(32*var(--u));font-size:calc(86*var(--u));line-height:1.15;white-space:normal;text-wrap:balance}
+  .loupe:not(.grand) .s-rapport .cles{top:calc(420*var(--u));width:auto;right:calc(32*var(--u));gap:calc(26*var(--u));font-size:calc(48*var(--u))}
+  .loupe:not(.grand) .s-rapport .cles p{padding:calc(28*var(--u)) calc(40*var(--u)) calc(34*var(--u));border-radius:calc(22*var(--u))}
+  .loupe:not(.grand) .s-rapport .cles .or{border-top-right-radius:calc(110*var(--u))}
+  .loupe:not(.grand) .s-rapport .cles b{font-size:calc(124*var(--u))}
+  .loupe:not(.grand) .s-rapport .parts{left:calc(32*var(--u));top:calc(1040*var(--u));font-size:calc(48*var(--u))}
+  .loupe:not(.grand) .s-rapport .g-parts{left:calc(32*var(--u));top:calc(1130*var(--u));width:calc(1216*var(--u));height:calc(292*var(--u))}
+  .loupe:not(.grand) .g-parts text{font-size:27px}
+  /* Les barres reculent pour laisser la place aux noms, les chiffres suivent */
+  .loupe:not(.grand) .g-parts>:is(rect,path){transform:translate(70px) scaleX(.85)}
+  .loupe:not(.grand) .g-parts .fin text{transform:translateX(-33px)}
+  .loupe:not(.grand) .g-parts .clair text:nth-child(1){transform:translateX(-22px)}
+  .loupe:not(.grand) .g-parts .clair text:nth-child(2){transform:translateX(2px)}
+  .loupe:not(.grand) .g-parts .clair text:nth-child(3){transform:translateX(5px)}
+  .loupe:not(.grand) .s-devis{aspect-ratio:2100/2540}
+  .loupe:not(.grand) .s-devis :is(.v-notes,.v-corps,.v-regle,.v-accord,.v-pied,.signe),.loupe:not(.grand) .v-table :is(span:nth-child(2),span:nth-child(3)){display:none}
+  .loupe:not(.grand) .s-devis .nom{top:calc(120*var(--u));width:calc(860*var(--u))}
+  .loupe:not(.grand) .s-devis .numero{top:calc(118*var(--u));font-size:calc(76*var(--u))}
+  .loupe:not(.grand) .s-devis .trait{top:calc(290*var(--u))}
+  .loupe:not(.grand) .v-titre{top:calc(350*var(--u));font-size:calc(180*var(--u))}
+  .loupe:not(.grand) .v-table{top:calc(850*var(--u));font-size:calc(84*var(--u))}
+  .loupe:not(.grand) .v-table p{grid-template-columns:1fr auto;padding:calc(28*var(--u)) 0}
+  .loupe:not(.grand) .v-somme{left:calc(150*var(--u));top:calc(1800*var(--u));font-size:calc(84*var(--u))}
+  .loupe:not(.grand) .v-somme .total{font-size:calc(118*var(--u));padding:calc(54*var(--u)) calc(80*var(--u)) calc(54*var(--u)) calc(60*var(--u))}
+  .loupe:not(.grand) .s-ecran .cote{display:none}
+  .loupe:not(.grand) .s-ecran ul{left:calc(48*var(--u));top:calc(400*var(--u))}
+  .loupe:not(.grand) .s-ecran li{padding:calc(44*var(--u)) 0;font-size:calc(84*var(--u))}
+  .loupe:not(.grand) .prouver svg{left:calc(48*var(--u));top:calc(400*var(--u));width:calc(1230*var(--u));height:calc(640*var(--u))}
+  .loupe:not(.grand) .prouver text{font-size:66px}
+  .loupe:not(.grand) .conclure li{grid-template-columns:calc(420*var(--u)) 1fr;font-size:calc(76*var(--u))}
   .series{grid-template-columns:1fr 1fr;gap:22px 16px}
   .cartes,.ecrans{grid-template-columns:1fr;gap:32px}
   .cinq{grid-template-columns:1fr;gap:18px}
@@ -1566,11 +1611,9 @@ footer{padding:var(--marge) var(--marge) 40px}
 const REDUIT = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
 
-/* Contrôle : les trois fichiers de la marque sont-ils vraiment chargés ? */
+/* Le bandeau prévient le lecteur si les polices de la marque manquent */
 Promise.allSettled(['400 40px "Young Serif"', '480 40px "EB Garamond"', 'italic 480 40px "EB Garamond"'].map(f => document.fonts.load(f, 'é'))).then(r => {
-  const ok = r.every(x => x.status === 'fulfilled' && x.value.length > 0);
-  $('#alerte').hidden = ok;
-
+  $('#alerte').hidden = r.every(x => x.status === 'fulfilled' && x.value.length > 0);
 });
 
 /* La courbe de la marque, calculée comme le navigateur calcule cubic-bezier(.34,1.36,.5,1) */
@@ -1773,13 +1816,13 @@ if (!REDUIT) {
   guet.observe(signe); guet.observe(nom);
 }
 
-/* ---------- La loupe : sur téléphone, un grand support s'agrandit et défile dans son cadre ---------- */
+/* ---------- La loupe : sur téléphone, un grand support est recadré ; le bouton le montre entier, agrandi, à faire défiler ---------- */
 $$('.loupe').forEach(l => {
   const b = document.createElement('button');
-  b.type = 'button'; b.className = 'lien loupe-bouton'; b.textContent = 'Agrandir'; b.setAttribute('aria-expanded', 'false');
+  b.type = 'button'; b.className = 'lien loupe-bouton'; b.textContent = 'Voir en entier'; b.setAttribute('aria-expanded', 'false');
   b.addEventListener('click', () => {
     const grand = l.classList.toggle('grand');
-    b.textContent = grand ? 'Réduire' : 'Agrandir'; b.setAttribute('aria-expanded', String(grand));
+    b.textContent = grand ? 'Réduire' : 'Voir en entier'; b.setAttribute('aria-expanded', String(grand));
     l.scrollLeft = 0;
     if (grand) { l.tabIndex = 0; l.setAttribute('role', 'region'); l.setAttribute('aria-label', 'Support agrandi, à faire défiler'); }
     else ['tabindex', 'role', 'aria-label'].forEach(a => l.removeAttribute(a));
